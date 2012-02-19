@@ -1,0 +1,26 @@
+HKCR
+{
+	img_lib2.Img.1 = s 'Img Class'
+	{
+		CLSID = s '{6D27093B-EABC-4E9B-A633-1611D80D8E7D}'
+	}
+	img_lib2.Img = s 'Img Class'
+	{
+		CLSID = s '{6D27093B-EABC-4E9B-A633-1611D80D8E7D}'
+		CurVer = s 'img_lib2.Img.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {6D27093B-EABC-4E9B-A633-1611D80D8E7D} = s 'Img Class'
+		{
+			ProgID = s 'img_lib2.Img.1'
+			VersionIndependentProgID = s 'img_lib2.Img'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			val AppID = s '%APPID%'
+			'TypeLib' = s '{885F58DA-61EC-4638-8480-C76DF4B98F26}'
+		}
+	}
+}

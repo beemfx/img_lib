@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		'%APPID%' = s 'img_lib2'
+		'img_lib2.DLL'
+		{
+			val AppID = s '%APPID%'
+		}
+	}
+}
