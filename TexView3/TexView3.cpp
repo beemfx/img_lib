@@ -211,7 +211,7 @@ void CTexView3App::OnUpdateFileSaveAs(CCmdUI *pCmdUI)
 
 BOOL CAboutDlg::OnInitDialog()
 {
-	#define TEXVIEW3_VERSION _T("1.00")
+	#define TEXVIEW3_VERSION _T("1.01")
 	CDialog::OnInitDialog();
 
 	this->SetDlgItemText(

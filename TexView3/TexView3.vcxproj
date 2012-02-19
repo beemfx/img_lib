@@ -118,7 +118,7 @@
     <PostBuildEvent>
       <Message>
       </Message>
-      <Command>copy "$(OutDir)TexView3.exe" "..\dist\TexView3W.exe"</Command>
+      <Command>xcopy /y "$(OutDir)TexView3.exe" "..\dist\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseANSI|Win32'">
