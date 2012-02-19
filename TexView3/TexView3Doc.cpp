@@ -23,18 +23,14 @@ END_MESSAGE_MAP()
 CTexView3Doc::CTexView3Doc()
 : m_pImg(NULL)
 {
-	if(FAILED(CoCreateInstance(CLSID_Img, NULL, CLSCTX_ALL, IID_IImg, (void**)&m_pImg)))
-	{
-		m_pImg=NULL;
-		//AfxMessageBox(_T("Could not initialize IImg interface!"));
-	}
+
 }
 
 CTexView3Doc::~CTexView3Doc()
 {
 	if(m_pImg)
 	{
-		m_pImg->Release();
+		IMG_Delete(m_pImg);
 		m_pImg=NULL;
 	}
 }
@@ -44,7 +40,8 @@ BOOL CTexView3Doc::OnNewDocument()
 	if (!CDocument::OnNewDocument())
 		return FALSE;
 
-	m_pImg->Close();
+	IMG_Delete(m_pImg);
+	m_pImg = NULL;
 
 	return TRUE;
 }
@@ -71,9 +68,6 @@ void CTexView3Doc::Serialize(CArchive& ar)
 			pData=(img_byte*)malloc((size_t)pFile->GetLength());
 			if(!pData)
 				throw CString(_T("Could not allocate enough memory to load image!"));
-				
-			if(!m_pImg)
-				throw CString(_T("IImg interface has not been initialized.\nIMGLIB must be installed to view images!"));
 			
 			if(!pData)
 				throw CString(_T("Could not allocate memory to open file!"));
@@ -81,7 +75,13 @@ void CTexView3Doc::Serialize(CArchive& ar)
 			if(pFile->Read(pData, (UINT)pFile->GetLength())<pFile->GetLength())
 				throw CString("Could not read ")+pFile->GetFileName();
 				
-			if(FAILED(m_pImg->Open(pData, (img_dword)pFile->GetLength())))
+			if(m_pImg)
+			{
+				IMG_Delete(m_pImg);
+				m_pImg = NULL;
+			}
+			m_pImg = IMG_OpenMemory(reinterpret_cast<img_void*>(pData), (img_dword)pFile->GetLength());
+			if(!m_pImg)
 				throw CString(_T("Could not open image, no valid image data found!"));
 		}
 		catch(CString szError)
@@ -139,15 +139,13 @@ BOOL CTexView3Doc::CreateCBitmap(CBitmap* pBM, DWORD* cx, DWORD* cy, IMGFILTER f
 	memset(&bmih, 0, sizeof(BITMAPINFOHEADER));
 	memset(&bmi, 0, sizeof(BITMAPINFO));
 
-	m_pImg->IsOpen(&bOpen);
-	
-	if(!bOpen)
+	if(!m_pImg)
 	{
 		EndWaitCursor();
 		return FALSE;
 	}
 
-	m_pImg->GetDesc(&descript);
+	IMG_GetDesc(m_pImg, &descript);
 
 	*cx=*cx?*cx:descript.Width;
 	*cy=*cy?*cy:descript.Height;
@@ -172,12 +170,7 @@ BOOL CTexView3Doc::CreateCBitmap(CBitmap* pBM, DWORD* cx, DWORD* cy, IMGFILTER f
 	rcd.rcCopy.bottom=*cy;
 	rcd.pImage=(img_void*)lpImageData;
 
-	m_pImg->CopyBits(
-		&rcd,
-		filter,
-		NULL,
-		0xFF);
-		
+	IMG_CopyBits(m_pImg, &rcd, filter, NULL, 0xFF);		
 
 	int i=0;
 	//If we want the alpha channel we simply copy the alpha

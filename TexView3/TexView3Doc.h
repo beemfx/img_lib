@@ -46,7 +46,7 @@ protected:
 protected:
 	DECLARE_MESSAGE_MAP()
 private:
-	IImg* m_pImg;
+	HIMG m_pImg;
 private:
 	//CBitmap m_bmImg;
 public:
