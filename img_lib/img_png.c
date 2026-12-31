@@ -1,8 +1,12 @@
+#include "img_private.h"
+#include "img_config.h"
+
+#if IMG_HAS_PNG
+
 #include <setjmp.h>
 #include <stdlib.h>
 #include <string.h>
 #include <png.h>
-#include "img_private.h"
 
 typedef struct _png_io
 {
@@ -131,3 +135,5 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		&end_info);
 	return pImage;	
 }
+
+#endif /* IMG_HAS_PNG */

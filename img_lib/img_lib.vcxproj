@@ -215,6 +215,7 @@
     <ClCompile Include="..\3rdParty\zlib\zutil.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="img_config.h" />
     <ClInclude Include="img_lib.h" />
     <ClInclude Include="img_lib_types.h" />
     <ClInclude Include="img_private.h" />

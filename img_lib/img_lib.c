@@ -4,6 +4,7 @@
 #include <math.h>
 #include "img_lib.h"
 #include "img_private.h"
+#include "img_config.h"
 
 /************************
 *** Public Functions. ***
@@ -13,16 +14,22 @@ HIMG IMG_FUNC IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	HIMG hImage=IMG_NULL;
 
+#if IMG_HAS_PNG
 	if(!hImage)
 		hImage=IMG_LoadPNGCallbacks(stream, lpCB);
+#endif
 	if(!hImage)
 		hImage=IMG_LoadTGACallbacks(stream, lpCB);
 	if(!hImage)
 		hImage=IMG_LoadBMPCallbacks(stream, lpCB);
+#if IMG_HAS_GIF
 	if(!hImage)
 		hImage=IMG_LoadGIFCallbacks(stream, lpCB);
+#endif
+#if IMG_HAS_JPG
 	if(!hImage)
 		hImage=IMG_LoadJPGCallbacks(stream, lpCB);
+#endif
 		
 	lpCB->close(stream);
 	return hImage;

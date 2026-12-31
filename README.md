@@ -18,13 +18,14 @@ Get the TexView3 viewer from the
 | Folder | Contents |
 | --- | --- |
 | [img_lib](img_lib) | The library. Start with `img_lib.h`. |
-| [3rdParty](3rdParty) | libjpeg 6b, libpng 1.2.16, libungif and zlib. |
+| [3rdParty](3rdParty) | zlib, libpng, giflib and libjpeg-turbo, as submodules. |
 | [Demo](Demo) | TexView3, a texture viewer built on the library. |
 
-**Warning:** the bundled libraries are very old and have known security holes.
-Don't use this code to open files you don't trust.
-
 ## Building
+
+Clone with the submodules:
+
+    git clone --recursive https://github.com/beemfx/img_lib
 
 Open `img_lib.slnx` in Visual Studio 2026 and build for Win32. The projects use
 the v145 toolset, and the demo needs MFC.
@@ -32,6 +33,18 @@ the v145 toolset, and the demo needs MFC.
 Output goes to `_BUILD/` inside the repository. Binaries and PDBs are in
 `_BUILD/<Configuration>_<Platform>/`, for example `_BUILD/Release_x86/`, and
 object files are under `_BUILD/Int/`.
+
+## Using it in another project
+
+Add the files in `img_lib/` to your project. BMP and TGA work on their own. PNG,
+GIF and JPG are built when `png.h`, `gif_lib.h` or `jpeglib.h` can be found on
+your include path, and you link those libraries yourself. No compiler defines
+are needed. To turn a format off even though its header is there, define
+`IMG_HAS_PNG`, `IMG_HAS_GIF` or `IMG_HAS_JPG` as `0`.
+
+The files in `3rdParty/config` hold the settings headers that libpng and
+libjpeg-turbo would otherwise generate. Regenerate them after updating either
+submodule.
 
 ## History
 

@@ -1,8 +1,12 @@
 /* img_gif.c - The functions for loading a GIF into an HIMG.  This uses
 	giflib.  Only the first image of an animation is loaded. */
+#include "img_private.h"
+#include "img_config.h"
+
+#if IMG_HAS_GIF
+
 #include <stdlib.h>
 #include <string.h>
-#include "img_private.h"
 #include <gif_lib.h>
 
 /* What giflib needs to read through the img_lib callbacks. */
@@ -83,3 +87,5 @@ HIMG IMG_LoadGIFCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	DGifCloseFile(pGifFile, &nError);
 	return hImage;
 }
+
+#endif /* IMG_HAS_GIF */

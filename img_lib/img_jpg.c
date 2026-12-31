@@ -1,10 +1,14 @@
 /* img_jpg.c - The functions for loading a JPG into an HIMG.  This only uses
 	the public libjpeg API, so it works with an unmodified library. */
+#include "img_private.h"
+#include "img_config.h"
+
+#if IMG_HAS_JPG
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <setjmp.h>
-#include "img_private.h"
 #include <jpeglib.h>
 
 #define JPG_BUFFER_SIZE 4096
@@ -143,3 +147,5 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	jpeg_destroy_decompress(&cinfo);
 	return pImage;
 }
+
+#endif /* IMG_HAS_JPG */
