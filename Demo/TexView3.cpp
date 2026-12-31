@@ -8,6 +8,7 @@
 #include "ChildFrm.h"
 #include "TexView3Doc.h"
 #include "TexView3View.h"
+#include "ShellRegistration.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -27,6 +28,8 @@ BEGIN_MESSAGE_MAP(CTexView3App, CWinApp)
 	ON_UPDATE_COMMAND_UI(ID_FILE_NEW, &CTexView3App::OnUpdateFileNew)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE, &CTexView3App::OnUpdateFileSave)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, &CTexView3App::OnUpdateFileSaveAs)
+	ON_COMMAND(ID_FILE_EXPLORERMENUS, &CTexView3App::OnExplorerMenus)
+	ON_UPDATE_COMMAND_UI(ID_FILE_EXPLORERMENUS, &CTexView3App::OnUpdateExplorerMenus)
 END_MESSAGE_MAP()
 
 
@@ -99,18 +102,6 @@ BOOL CTexView3App::InitInstance()
 	//  In an MDI app, this should occur immediately after setting m_pMainWnd
 	// Enable drag/drop open
 	m_pMainWnd->DragAcceptFiles();
-
-	// Enable DDE Execute open
-	EnableShellOpen();
-	RegisterShellFileTypes(TRUE);
-	
-	BOOL bUnreg=FALSE;
-	RegisterFileType(_T(".tga"), bUnreg);
-	RegisterFileType(_T(".bmp"), bUnreg);
-	RegisterFileType(_T(".jpg"), bUnreg);
-	RegisterFileType(_T(".gif"), bUnreg);
-	RegisterFileType(_T(".png"), bUnreg);
-	//SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
 
 	// Parse command line for standard shell commands, DDE, file open
 	CCommandLineInfo cmdInfo;
@@ -228,82 +219,19 @@ BOOL CAboutDlg::OnInitDialog()
 	// EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CTexView3App::RegisterFileType(LPTSTR szExt, BOOL bUnReg)
+void CTexView3App::OnExplorerMenus()
 {
-	HKEY hKey=NULL;
-	TCHAR szModPath[MAX_PATH];
-	GetModuleFileName(NULL, szModPath, MAX_PATH);
-	
-	if(szExt[0]!='.')
-		return;
-		
-	RegOpenKeyEx(HKEY_CLASSES_ROOT, szExt, 0, KEY_ALL_ACCESS, &hKey);
+	if (ShellRegistration::IsRegistered())
+	{
+		ShellRegistration::Unregister();
+	}
+	else if (!ShellRegistration::Register())
+	{
+		AfxMessageBox(_T("TexView3 could not be added to Explorer."), MB_ICONERROR);
+	}
+}
 
-	if(hKey)
-	{
-		//If the file type is already registered we will 
-		//add the command to open with texture viewer.
-		CString szKey;
-		//CString szBaseKey;
-		CString szKeyValue;
-		HKEY    hBaseKey=NULL;
-		#define MAX_KEY_LENGTH 1024
-		DWORD dwSize=MAX_KEY_LENGTH*sizeof(TCHAR);
-		DWORD dwType=0;
-		RegQueryValueEx(hKey, NULL, NULL, &dwType, (LPBYTE)szKey.GetBuffer(MAX_KEY_LENGTH), &dwSize);
-		RegCloseKey(hKey);
-		
-		//If the image is registered as a TexView3.Document we
-		//don't need to do anything.
-		if(szKey.Compare(_T("TexView3.Document"))==0)
-			return;
-			
-		CString szCommand;
-		szCommand.Format(_T("TexView3"));//_T("Open with %s"), AfxGetAppName());
-		szKey.Format(_T("%s\\shell\\%s"), szKey, szCommand);
-		RegCreateKeyEx(HKEY_CLASSES_ROOT, szKey, 0, NULL, 0, KEY_ALL_ACCESS, NULL, &hBaseKey, NULL);
-		if(!hBaseKey)
-			return;
-			
-		if(bUnReg)
-		{
-			RegDeleteKey(hBaseKey, _T("command"));
-			RegDeleteKey(hBaseKey, _T("ddeexec\\application"));
-			RegDeleteKey(hBaseKey, _T("ddeexec"));
-			RegCloseKey(hBaseKey);
-			RegDeleteKey(HKEY_CLASSES_ROOT, szKey);
-			return;
-		}	
-		//Register the command.
-		RegCreateKeyEx(hBaseKey, _T("command"), 0, NULL, 0, KEY_ALL_ACCESS, NULL, &hKey, NULL);
-		szKeyValue.Format(_T("\"%s\" \"%%1\""), szModPath);
-		RegSetValueEx(hKey, NULL, 0, REG_SZ, (LPBYTE)szKeyValue.GetBuffer(), (DWORD)(szKeyValue.GetLength()+1)*sizeof(TCHAR));
-		RegCloseKey(hKey);
-		//Register the dde open command.
-		RegCreateKeyEx(hBaseKey, _T("ddeexec"), 0, NULL, 0, KEY_ALL_ACCESS, NULL, &hKey, NULL);
-		szKeyValue.Format(_T("[open(\"%%1\")]"), szModPath);
-		RegSetValueEx(hKey, NULL, 0, REG_SZ, (LPBYTE)szKeyValue.GetBuffer(), (DWORD)(szKeyValue.GetLength()+1)*sizeof(TCHAR));
-		RegCloseKey(hKey);
-		/*
-		//Register the dde app name (optional).
-		RegCreateKeyEx(hBaseKey, _T("ddeexec\\application"), 0, NULL, 0, KEY_ALL_ACCESS, NULL, &hKey, NULL);
-		szKeyValue.Format(_T("TexView3"), szModPath);
-		RegSetValueEx(hKey, NULL, 0, REG_SZ, (LPBYTE)szKeyValue.GetBuffer(), (DWORD)(szKeyValue.GetLength()+1)*sizeof(TCHAR));
-		RegCloseKey(hKey);
-		*/
-		
-		RegCloseKey(hBaseKey);
-	}
-	else
-	{
-		if(bUnReg)
-			return;
-			
-		//If the file type hasn't been register we attach it
-		//to the TexView3.Document type.
-		RegCreateKeyEx(HKEY_CLASSES_ROOT, szExt, 0, NULL, 0, KEY_ALL_ACCESS, NULL, &hKey, NULL);
-		CString szKeyValue=_T("TexView3.Document");
-		RegSetValueEx(hKey, NULL, 0, REG_SZ, (LPBYTE)szKeyValue.GetBuffer(), (szKeyValue.GetLength()+1)*sizeof(TCHAR));
-		RegCloseKey(hKey);
-	}
+void CTexView3App::OnUpdateExplorerMenus(CCmdUI *pCmdUI)
+{
+	pCmdUI->SetCheck(ShellRegistration::IsRegistered() ? 1 : 0);
 }

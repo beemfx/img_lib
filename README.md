@@ -13,6 +13,9 @@ so other compilers may need changes to build it.
 Get the TexView3 viewer from the
 [Releases](https://github.com/beemfx/img_lib/releases) page.
 
+To open images from Explorer, turn on **File > Add to Explorer Menus** in the
+viewer. It applies to your user account only, and choosing it again removes it.
+
 ## Layout
 
 | Folder | Contents |

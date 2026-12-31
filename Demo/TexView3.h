@@ -35,7 +35,8 @@ public:
 public:
 	afx_msg void OnUpdateFileSaveAs(CCmdUI *pCmdUI);
 public:
-	void RegisterFileType(LPTSTR szExt, BOOL bUnReg=FALSE);//, LPTSTR szDesc, LPTSTR szText, DWORD nIcon);
+	afx_msg void OnExplorerMenus();
+	afx_msg void OnUpdateExplorerMenus(CCmdUI *pCmdUI);
 };
 
 extern CTexView3App theApp;
