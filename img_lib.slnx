@@ -1,5 +1,6 @@
 <Solution>
   <Configurations>
+    <Platform Name="x64" />
     <Platform Name="Win32" />
   </Configurations>
   <Project Path="Demo/TexView3.vcxproj">

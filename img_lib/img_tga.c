@@ -312,7 +312,7 @@ img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage
 			for(j=0; j<nLen; j++)
 			{
 				/* Copy the data into the appropriate length of image. */
-				memcpy((void*)((unsigned int)lpImage->pImage+nDecodePos), lpData, nBPP);
+				memcpy((void*)((img_byte*)lpImage->pImage+nDecodePos), lpData, nBPP);
 				nDecodePos+=nBPP;
 			}
 		}
@@ -322,7 +322,7 @@ img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage
 			for(j=0; j<nLen; j++)
 			{
 				lpCB->read(lpData, 1, nBPP, stream);
-				memcpy((void*)((unsigned int)lpImage->pImage+nDecodePos), lpData, nBPP);
+				memcpy((void*)((img_byte*)lpImage->pImage+nDecodePos), lpData, nBPP);
 				nDecodePos+=nBPP;
 			}
 		}

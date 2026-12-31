@@ -78,7 +78,7 @@ HIMG IMG_FUNC IMG_OpenA(char* szFilename)
 	}
 	
 	/* Read the whole file into a buffer. */
-	nRead=fread(buffer, 1, nSize, fin);
+	nRead=(img_dword)fread(buffer, 1, nSize, fin);
 	fclose(fin);
 	if(nRead<nSize)
 	{
@@ -123,7 +123,7 @@ HIMG IMG_FUNC IMG_OpenW(img_wchar* szFilename)
 	}
 	
 	/* Read the whole file into a buffer. */
-	nRead=fread(buffer, 1, nSize, fin);
+	nRead=(img_dword)fread(buffer, 1, nSize, fin);
 	fclose(fin);
 	if(nRead<nSize)
 	{
@@ -325,12 +325,12 @@ int IMG_GetPixel(
 
 	nSource*=lpImage->nBitDepth/8;//Header.nBitsPerPixel/8;
 
-	memcpy(&nSourceColor, (void*)((unsigned int)lpImage->pImage+nSource), lpImage->nBitDepth/8);
+	memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pImage+nSource), lpImage->nBitDepth/8);
 	if(lpImage->nDataFmt==IMGFMT_PALETTE)
 	{
 		nSourceCMEntry=nSourceColor;
 		nSourceColor=0;
-		memcpy(&nSourceColor, (void*)((unsigned int)lpImage->pPalette+nSourceCMEntry*(lpImage->nPaletteBitDepth/8)), (lpImage->nPaletteBitDepth/8)); 
+		memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pPalette+nSourceCMEntry*(lpImage->nPaletteBitDepth/8)), (lpImage->nPaletteBitDepth/8)); 
 		nSrcFormat=lpImage->nPaletteFmt;
 	}
 	else
@@ -543,7 +543,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 			/* We get that pixel (the function converts it to the format we want.
 				The we copy it to the destination.*/
 			IMG_GetPixelFilter(hImage, nFilterLevel, &nPix, (short)fSrcX, (short)fSrcY, pDest->nFormat, nExtra);
-			memcpy((void*)((unsigned int)pDest->pImage+nDest), &nPix, nDestBitDepth/8);
+			memcpy((void*)((img_byte*)pDest->pImage+nDest), &nPix, nDestBitDepth/8);
 		}
 	}
 

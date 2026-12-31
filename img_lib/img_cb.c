@@ -75,7 +75,7 @@ img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void
 		nBytesToRead=pFile->nSize-pFile->nPointer;
 	}
 	
-	memcpy(buffer, (void*)((img_uint)pFile->pData+pFile->nPointer), nBytesToRead);
+	memcpy(buffer, (void*)((img_byte*)pFile->pData+pFile->nPointer), nBytesToRead);
 	
 	pFile->nPointer+=nBytesToRead;
 	return nBytesToRead;

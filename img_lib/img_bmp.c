@@ -287,7 +287,7 @@ img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImag
 		//And copy it into the image data.
 		nOffset=i*lpImage->nWidth*3;
 		memcpy(
-			(void*)((int)lpImage->pImage+nOffset),
+			(void*)((img_byte*)lpImage->pImage+nOffset),
 			(int*)pTempLine,
 			lpImage->nWidth*3);
 	}
@@ -325,7 +325,7 @@ img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 		nOffset=i*lpImage->nWidth;
 	
 		memcpy(
-			(void*)((int)lpImage->pImage+nOffset),
+			(void*)((img_byte*)lpImage->pImage+nOffset),
 			(int*)pTempLine,
 			lpImage->nWidth);
 	}
@@ -431,7 +431,7 @@ img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 		{
 			img_dword nBytesToCopy=0;
 
-			memcpy(&n2Pix, (void*)((int)pTempLine+j/2), 1);
+			memcpy(&n2Pix, (void*)((img_byte*)pTempLine+j/2), 1);
 			nPix[0]=(n2Pix&0xF0)>>4;
 			nPix[1]=(n2Pix&0x0F)>>0;
 
@@ -444,7 +444,7 @@ img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 			}
 
 			memcpy(
-				(void*)((int)lpImage->pImage+nOffset+j), 
+				(void*)((img_byte*)lpImage->pImage+nOffset+j), 
 				&nPix[0],
 				nBytesToCopy);
 		}
@@ -555,7 +555,7 @@ img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 		for(j=0; j<lpImage->nWidth; j+=8)
 		{
 			img_dword nBytesToCopy=0;
-			memcpy(&n8Pix, (void*)((int)pTempLine+j/8), 1);
+			memcpy(&n8Pix, (void*)((img_byte*)pTempLine+j/8), 1);
 			nPix[0]=(n8Pix&0x80)>>7;
 			nPix[1]=(n8Pix&0x40)>>6;
 			nPix[2]=(n8Pix&0x20)>>5;
@@ -573,7 +573,7 @@ img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 				nBytesToCopy=8-(lpImage->nWidth-j);
 			}
 			memcpy(
-				(void*)((int)lpImage->pImage+nOffset+j), 
+				(void*)((img_byte*)lpImage->pImage+nOffset+j), 
 				&nPix[0],
 				nBytesToCopy);
 		}
