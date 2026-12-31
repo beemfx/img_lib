@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Shared output paths: binaries and PDBs in one folder, objects in another. -->
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)_BUILD\$(Configuration)_$(PlatformShortName)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)_BUILD\Int\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+</Project>

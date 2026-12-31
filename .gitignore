@@ -1,5 +1,5 @@
 # Build output. Binaries are published as GitHub releases.
-dist/
+_BUILD/
 *.exe
 *.dll
 *.lib

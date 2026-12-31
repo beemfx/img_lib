@@ -28,8 +28,9 @@ Don't use this code to open files you don't trust.
 Open `img_lib.slnx` in Visual Studio 2026 and build for Win32. The projects use
 the v145 toolset, and the demo needs MFC.
 
-Set the `TEXVIEW3_OUT` environment variable to an output folder before building.
-The Release build also copies `TexView3.exe` into `dist/`.
+Output goes to `_BUILD/` inside the repository. Binaries and PDBs are in
+`_BUILD/<Configuration>_<Platform>/`, for example `_BUILD/Release_x86/`, and
+object files are under `_BUILD/Int/`.
 
 ## History
 
