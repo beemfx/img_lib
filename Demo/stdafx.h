@@ -52,7 +52,7 @@
 
 
 
-#include "../img_lib2/img_lib/img_lib.h"
+#include "../img_lib/img_lib.h"
 
 
 #define MAX(v1, v2) ((v1)>(v2))?(v1):(v2)

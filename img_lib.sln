@@ -1,12 +1,12 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TexView3", "TexView3\TexView3.vcxproj", "{D5C22E0D-CCD5-4544-8346-20969B6C413A}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TexView3", "Demo\TexView3.vcxproj", "{D5C22E0D-CCD5-4544-8346-20969B6C413A}"
 	ProjectSection(ProjectDependencies) = postProject
 		{2C804A11-6C20-4FC2-A020-5C28B09424BC} = {2C804A11-6C20-4FC2-A020-5C28B09424BC}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "img_lib_base", "img_lib2\img_lib\img_lib.vcxproj", "{2C804A11-6C20-4FC2-A020-5C28B09424BC}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "img_lib_base", "img_lib\img_lib.vcxproj", "{2C804A11-6C20-4FC2-A020-5C28B09424BC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
