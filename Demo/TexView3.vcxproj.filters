@@ -70,7 +70,6 @@
     <None Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="ReadMe.txt" />
     <None Include="TexView3.reg" />
   </ItemGroup>
   <ItemGroup>

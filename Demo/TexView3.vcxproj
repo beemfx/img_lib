@@ -143,7 +143,6 @@
     <None Include="res\TexView3.rc2" />
     <None Include="res\TexView3Doc.ico" />
     <None Include="res\Toolbar.bmp" />
-    <None Include="ReadMe.txt" />
     <None Include="TexView3.reg" />
   </ItemGroup>
   <ItemGroup>
