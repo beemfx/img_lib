@@ -169,7 +169,6 @@
     <ClCompile Include="..\3rdParty\zlib\compress.c" />
     <ClCompile Include="..\3rdParty\zlib\crc32.c" />
     <ClCompile Include="..\3rdParty\zlib\deflate.c" />
-    <ClCompile Include="..\3rdParty\zlib\gzio.c" />
     <ClCompile Include="..\3rdParty\zlib\infback.c" />
     <ClCompile Include="..\3rdParty\zlib\inffast.c" />
     <ClCompile Include="..\3rdParty\zlib\inflate.c" />
@@ -206,7 +205,6 @@
     <ClInclude Include="..\3rdParty\zlib\inftrees.h" />
     <ClInclude Include="..\3rdParty\zlib\trees.h" />
     <ClInclude Include="..\3rdParty\zlib\zconf.h" />
-    <ClInclude Include="..\3rdParty\zlib\zconf.in.h" />
     <ClInclude Include="..\3rdParty\zlib\zlib.h" />
     <ClInclude Include="..\3rdParty\zlib\zutil.h" />
   </ItemGroup>
