@@ -30,7 +30,7 @@ Clone with the submodules:
 
     git clone --recursive https://github.com/beemfx/img_lib
 
-Open `img_lib.slnx` in Visual Studio 2026 and build for x64 or Win32. The projects use
+Open `img_lib.slnx` in Visual Studio 2026 and build for x64 (the default) or x86. The projects use
 the v145 toolset, and the demo needs MFC. The project files are in `VS/`.
 
 Output goes to `_BUILD/` inside the repository. Binaries and PDBs are in

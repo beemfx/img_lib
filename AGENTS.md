@@ -1,0 +1,38 @@
+# Instructions for coding agents
+
+## Git
+
+- Do not commit or push unless asked. Several changes often go into one commit, so
+  leave finished work in the working tree and say what is waiting.
+- Start commit messages with `[img_lib] ` and keep the summary to one sentence.
+- Never submit or push anywhere else, including the SourceForge mirror of the old
+  project, unless asked.
+
+## Layout
+
+- `img_lib/` holds only the library's source. Other projects copy this folder as it
+  is, so keep project files and other tooling out of it.
+- `Demo/` is TexView3, an MFC viewer. Its resource script is in `Demo/res/`.
+- `VS/` holds the Visual Studio projects and the shared `img_lib.props`. The
+  solution, `img_lib.slnx`, is at the root.
+- `3rdParty/` holds submodules. Do not edit files inside them. Generated settings
+  headers live in `3rdParty/config/` and need regenerating after a submodule update.
+
+## Code
+
+- The library must compile as both C and C++, and not only with Microsoft's
+  compiler. Guard Microsoft-only calls with `_MSC_VER`.
+- Detect optional libraries with `__has_include` (see `img_config.h`). Do not make
+  users set compiler defines.
+- Allocate memory through the library's allocator so `IMG_SetAllocator` keeps
+  working.
+- Do not change the meaning of existing public names or `IMGFMT_` values without
+  saying so: other projects depend on them.
+
+## Building and checking
+
+- Build `img_lib.slnx` with Visual Studio 2026 (v145) for x64 and x86, Debug and
+  Release. Output goes to `_BUILD/`.
+- Code in `img_lib/` and `Demo/` should add no compiler warnings.
+- There are no automated tests. After changing a loader, open images of the affected
+  formats in the viewer, including a damaged one.
