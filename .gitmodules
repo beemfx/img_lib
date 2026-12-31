@@ -4,3 +4,6 @@
 [submodule "3rdParty/libpng"]
 	path = 3rdParty/libpng
 	url = https://git.code.sf.net/p/libpng/code
+[submodule "3rdParty/giflib"]
+	path = 3rdParty/giflib
+	url = https://git.code.sf.net/p/giflib/code

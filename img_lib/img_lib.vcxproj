@@ -45,8 +45,8 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\jpeg-6b; ..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\ungif-4x;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>HAVE_CONFIG_H; HAVE_IO_H;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\jpeg-6b; ..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\giflib;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <PrecompiledHeader>
@@ -61,8 +61,8 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\jpeg-6b; ..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\ungif-4x;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>HAVE_CONFIG_H; HAVE_IO_H;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\jpeg-6b; ..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\giflib;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PrecompiledHeader>
       </PrecompiledHeader>
@@ -160,9 +160,9 @@
     <ClCompile Include="..\3rdParty\libpng\pngwrite.c" />
     <ClCompile Include="..\3rdParty\libpng\pngwtran.c" />
     <ClCompile Include="..\3rdParty\libpng\pngwutil.c" />
-    <ClCompile Include="..\3rdParty\ungif-4x\dgif_lib.c" />
-    <ClCompile Include="..\3rdParty\ungif-4x\gif_err.c" />
-    <ClCompile Include="..\3rdParty\ungif-4x\gifalloc.c" />
+    <ClCompile Include="..\3rdParty\giflib\dgif_lib.c" />
+    <ClCompile Include="..\3rdParty\giflib\gifalloc.c" />
+    <ClCompile Include="..\3rdParty\giflib\openbsd-reallocarray.c" />
     <ClCompile Include="..\3rdParty\zlib\adler32.c" />
     <ClCompile Include="..\3rdParty\zlib\compress.c" />
     <ClCompile Include="..\3rdParty\zlib\crc32.c" />
@@ -197,9 +197,9 @@
     <ClInclude Include="..\3rdParty\libpng\pnginfo.h" />
     <ClInclude Include="..\3rdParty\libpng\pngstruct.h" />
     <ClInclude Include="..\3rdParty\libpng\pngdebug.h" />
-    <ClInclude Include="..\3rdParty\ungif-4x\config.h" />
-    <ClInclude Include="..\3rdParty\ungif-4x\gif_lib.h" />
-    <ClInclude Include="..\3rdParty\ungif-4x\gif_lib_private.h" />
+    <ClInclude Include="..\3rdParty\giflib\gif_lib.h" />
+    <ClInclude Include="..\3rdParty\giflib\gif_lib_private.h" />
+    <ClInclude Include="..\3rdParty\giflib\gif_hash.h" />
     <ClInclude Include="..\3rdParty\zlib\crc32.h" />
     <ClInclude Include="..\3rdParty\zlib\deflate.h" />
     <ClInclude Include="..\3rdParty\zlib\inffast.h" />
