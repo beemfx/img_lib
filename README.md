@@ -25,8 +25,8 @@ Don't use this code to open files you don't trust.
 
 ## Building
 
-Open `img_lib.sln` in Visual Studio, retarget it to your installed toolset and
-build for Win32. The demo needs MFC.
+Open `img_lib.slnx` in Visual Studio 2026 and build for Win32. The projects use
+the v145 toolset, and the demo needs MFC.
 
 Set the `TEXVIEW3_OUT` environment variable to an output folder before building.
 The Release build also copies `TexView3.exe` into `dist/`.

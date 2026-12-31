@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Win32" />
+  </Configurations>
+  <Project Path="Demo/TexView3.vcxproj">
+    <BuildDependency Project="img_lib/img_lib.vcxproj" />
+  </Project>
+  <Project Path="img_lib/img_lib.vcxproj" />
+</Solution>
