@@ -1,79 +1,79 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Demo">
+      <UniqueIdentifier>{b13a0acf-3dd6-5ce7-83c3-a73763a6af8e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    <Filter Include="Demo\res">
+      <UniqueIdentifier>{a48eda4b-8ea4-5ab3-953a-c5ab029d26e7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Demo\ChildFrm.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Demo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Demo\ShellRegistration.cpp">
+      <Filter>Demo</Filter>
     </ClCompile>
     <ClCompile Include="..\Demo\MainFrm.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Demo</Filter>
     </ClCompile>
     <ClCompile Include="..\Demo\stdafx.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Demo</Filter>
     </ClCompile>
     <ClCompile Include="..\Demo\TexView3.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Demo</Filter>
     </ClCompile>
     <ClCompile Include="..\Demo\TexView3Doc.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Demo</Filter>
     </ClCompile>
     <ClCompile Include="..\Demo\TexView3View.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Demo</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Demo\ChildFrm.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Demo\ShellRegistration.h">
+      <Filter>Demo</Filter>
     </ClInclude>
     <ClInclude Include="..\Demo\MainFrm.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
     </ClInclude>
     <ClInclude Include="..\Demo\Resource.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
     </ClInclude>
     <ClInclude Include="..\Demo\stdafx.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
     </ClInclude>
     <ClInclude Include="..\Demo\TexView3.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
     </ClInclude>
     <ClInclude Include="..\Demo\TexView3Doc.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
     </ClInclude>
     <ClInclude Include="..\Demo\TexView3View.h">
-      <Filter>Header Files</Filter>
+      <Filter>Demo</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Demo\res\TexView3.ico">
-      <Filter>Resource Files</Filter>
+      <Filter>Demo\res</Filter>
     </None>
     <None Include="..\Demo\res\TexView3.rc2">
-      <Filter>Resource Files</Filter>
+      <Filter>Demo\res</Filter>
     </None>
     <None Include="..\Demo\res\TexView3Doc.ico">
-      <Filter>Resource Files</Filter>
+      <Filter>Demo\res</Filter>
     </None>
     <None Include="..\Demo\res\Toolbar.bmp">
-      <Filter>Resource Files</Filter>
+      <Filter>Demo\res</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\Demo\res\TexView3.rc">
-      <Filter>Resource Files</Filter>
+      <Filter>Demo\res</Filter>
     </ResourceCompile>
   </ItemGroup>
 </Project>

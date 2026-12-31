@@ -1,132 +1,698 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="3rdParty">
+      <UniqueIdentifier>{88cb5e32-615c-5224-b31e-8167c98ad70c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    <Filter Include="3rdParty\config">
+      <UniqueIdentifier>{dd6efaa4-4f2f-5d42-914a-156b0bde55d9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    <Filter Include="3rdParty\config\libjpeg-turbo">
+      <UniqueIdentifier>{909791d8-cf54-5ae4-aec2-f24c25d43107}</UniqueIdentifier>
     </Filter>
-    <Filter Include="jpeg-6b">
-      <UniqueIdentifier>{7dfe4ed4-5b58-4a99-a85a-7d46461ec4bd}</UniqueIdentifier>
+    <Filter Include="3rdParty\config\libpng">
+      <UniqueIdentifier>{462df326-7d03-5587-8764-8576cefeb35f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="jpeg-6b\Header Files">
-      <UniqueIdentifier>{51777e55-c76a-40f2-9a40-6a7ed98f895b}</UniqueIdentifier>
+    <Filter Include="3rdParty\giflib">
+      <UniqueIdentifier>{d9676fe3-ad3f-501f-ac85-e106b5186077}</UniqueIdentifier>
     </Filter>
-    <Filter Include="libpng-1.2.16">
-      <UniqueIdentifier>{d80ceaf6-e619-481e-9399-174826ed9e70}</UniqueIdentifier>
+    <Filter Include="3rdParty\libjpeg-turbo">
+      <UniqueIdentifier>{d3da5528-c21d-52d6-a81e-df0ed0893945}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ungif-4x">
-      <UniqueIdentifier>{497bd66f-7f3c-427a-8e24-0eac6d759c2a}</UniqueIdentifier>
+    <Filter Include="3rdParty\libjpeg-turbo\src">
+      <UniqueIdentifier>{000c0fe3-5bc1-52bf-a1ef-71d31ff61d1a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="zlib">
-      <UniqueIdentifier>{c253cff8-7a56-4970-a441-22b7dc058d29}</UniqueIdentifier>
+    <Filter Include="3rdParty\libjpeg-turbo\src\wrapper">
+      <UniqueIdentifier>{d3e5e3f3-7cb8-5ab2-95e5-96639419da61}</UniqueIdentifier>
     </Filter>
-    <Filter Include="zlib\Header Files">
-      <UniqueIdentifier>{f3165f6e-bfab-42a7-8346-3c7dbfee2742}</UniqueIdentifier>
+    <Filter Include="3rdParty\libpng">
+      <UniqueIdentifier>{202f9fbe-39df-5f5a-8170-0531447b1b7d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="3rdParty\zlib">
+      <UniqueIdentifier>{095596da-859d-5f66-bef2-873c6dc8b99c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="img_lib">
+      <UniqueIdentifier>{9f47a044-158f-59c2-a1ba-2efd69f58fd1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\img_lib\img_bmp.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
     </ClCompile>
     <ClCompile Include="..\img_lib\img_cb.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
     </ClCompile>
     <ClCompile Include="..\img_lib\img_gif.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
     </ClCompile>
     <ClCompile Include="..\img_lib\img_jpg.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
     </ClCompile>
     <ClCompile Include="..\img_lib\img_lib.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
     </ClCompile>
     <ClCompile Include="..\img_lib\img_png.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
     </ClCompile>
     <ClCompile Include="..\img_lib\img_tga.c">
-      <Filter>Source Files</Filter>
+      <Filter>img_lib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcapimin.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcapistd-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcapistd-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcapistd-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccoefct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccoefct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccolor-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccolor-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccolor-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdctmgr-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdctmgr-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdiffct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdiffct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdiffct-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jchuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcicc.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcinit.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jclhuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jclossls-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jclossls-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jclossls-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcmainct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcmainct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcmainct-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcmarker.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcmaster.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcomapi.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcparam.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcphuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcprepct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcprepct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcprepct-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcsample-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcsample-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcsample-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jctrans.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdapimin.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdapistd-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdapistd-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdapistd-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdatadst.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdatasrc.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcoefct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcoefct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcolor-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcolor-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcolor-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddctmgr-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddctmgr-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddiffct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddiffct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddiffct-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdhuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdicc.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdinput.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdlhuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdlossls-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdlossls-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdlossls-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmainct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmainct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmainct-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdmarker.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdmaster.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmerge-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmerge-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdphuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdpostct-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdpostct-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdpostct-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdsample-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdsample-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdsample-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdtrans.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jerror.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jfdctflt.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctfst-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctfst-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctint-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctint-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctflt-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctflt-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctfst-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctfst-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctint-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctint-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctred-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctred-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jmemmgr.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jmemnobs.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jpeg_nbits.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant1-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant1-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant2-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant2-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jutils-8.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jutils-12.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jutils-16.c">
+      <Filter>3rdParty\libjpeg-turbo\src\wrapper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jaricom.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcarith.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdarith.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\png.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngerror.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngget.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngmem.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngpread.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngread.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngrio.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngrtran.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngrutil.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngset.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngtrans.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngwio.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngwrite.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngwtran.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\libpng\pngwutil.c">
+      <Filter>3rdParty\libpng</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\giflib\dgif_lib.c">
+      <Filter>3rdParty\giflib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\giflib\gifalloc.c">
+      <Filter>3rdParty\giflib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3rdParty\giflib\openbsd-reallocarray.c">
+      <Filter>3rdParty\giflib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\adler32.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\compress.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\crc32.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\deflate.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\infback.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\inffast.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\inflate.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\inftrees.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\trees.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\uncompr.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\zutil.c">
-      <Filter>zlib</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\img_lib\img_config.h">
+      <Filter>img_lib</Filter>
+    </ClInclude>
     <ClInclude Include="..\img_lib\img_lib.h">
-      <Filter>Header Files</Filter>
+      <Filter>img_lib</Filter>
     </ClInclude>
     <ClInclude Include="..\img_lib\img_lib_types.h">
-      <Filter>Header Files</Filter>
+      <Filter>img_lib</Filter>
     </ClInclude>
     <ClInclude Include="..\img_lib\img_private.h">
-      <Filter>Header Files</Filter>
+      <Filter>img_lib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpeglib.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jmorecfg.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpegint.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jerror.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\config\libjpeg-turbo\jconfig.h">
+      <Filter>3rdParty\config\libjpeg-turbo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\config\libjpeg-turbo\jconfigint.h">
+      <Filter>3rdParty\config\libjpeg-turbo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\config\libjpeg-turbo\jversion.h">
+      <Filter>3rdParty\config\libjpeg-turbo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\config\libpng\pnglibconf.h">
+      <Filter>3rdParty\config\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libpng\png.h">
+      <Filter>3rdParty\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libpng\pngconf.h">
+      <Filter>3rdParty\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libpng\pngpriv.h">
+      <Filter>3rdParty\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libpng\pnginfo.h">
+      <Filter>3rdParty\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libpng\pngstruct.h">
+      <Filter>3rdParty\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libpng\pngdebug.h">
+      <Filter>3rdParty\libpng</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\giflib\gif_lib.h">
+      <Filter>3rdParty\giflib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\giflib\gif_lib_private.h">
+      <Filter>3rdParty\giflib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\giflib\gif_hash.h">
+      <Filter>3rdParty\giflib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\crc32.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\deflate.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\inffast.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\inffixed.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\inflate.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\inftrees.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\trees.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\zconf.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\zlib.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\zutil.h">
-      <Filter>zlib\Header Files</Filter>
+      <Filter>3rdParty\zlib</Filter>
     </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jchuff.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jcmaster.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdcoefct.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdct.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdhuff.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdmainct.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdmaster.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdmerge.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jdsample.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jinclude.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jlossls.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jmemsys.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpeg_nbits.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpegapicomp.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jsamplecomp.h">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </ClInclude>
+    <ClInclude Include="..\3rdParty\zlib\gzguts.h">
+      <Filter>3rdParty\zlib</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jcapistd.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jccoefct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jccolext.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jccolor.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jcdctmgr.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jcdiffct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jclossls.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jcmainct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jcprepct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jcsample.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdapistd.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdcoefct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdcol565.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdcolext.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdcolor.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jddctmgr.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jddiffct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdlossls.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdmainct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdmerge.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdmrg565.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdmrgext.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdpostct.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jdsample.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jfdctfst.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jfdctint.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jidctflt.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jidctfst.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jidctint.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jidctred.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jquant1.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jquant2.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jstdhuff.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
+    <None Include="..\3rdParty\libjpeg-turbo\src\jutils.c">
+      <Filter>3rdParty\libjpeg-turbo\src</Filter>
+    </None>
   </ItemGroup>
 </Project>

@@ -3,11 +3,8 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="VS/TexView3.vcxproj">
+  <Project Path="VS/TexView3.vcxproj" Id="d5c22e0d-ccd5-4544-8346-20969b6c413a">
     <BuildDependency Project="VS/img_lib.vcxproj" />
-    <Platform Solution="*|x86" Project="Win32" />
   </Project>
-  <Project Path="VS/img_lib.vcxproj">
-    <Platform Solution="*|x86" Project="Win32" />
-  </Project>
+  <Project Path="VS/img_lib.vcxproj" Id="2c804a11-6c20-4fc2-a020-5c28b09424bc" />
 </Solution>
