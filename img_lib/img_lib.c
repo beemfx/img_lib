@@ -429,7 +429,7 @@ img_bool IMG_GetPixelFilter(
 			nExtra);
 	}
 
-	if(nNumPix<=1 || !lpPixels || nSampleLevel==0)
+	if(nNumPix<=1 || nSampleLevel==0)
 	{
 		return IMG_GetPixel(
 			hImage,
