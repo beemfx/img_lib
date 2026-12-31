@@ -65,7 +65,7 @@ const char * const jpeg_std_message_table[] = {
  * You should make sure that the JPEG object is cleaned up (with jpeg_abort
  * or jpeg_destroy) at some point.
  */
-#define IMG_LIB_EXIT
+/* img_lib now installs its own handler, so IMG_LIB_EXIT is not defined. */
 #ifdef IMG_LIB_EXIT
 /* img_error_exit is an external function specific for the img_lib library.*/
 void img_error_exit (j_common_ptr cinfo);
