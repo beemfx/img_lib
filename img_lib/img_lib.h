@@ -5,7 +5,7 @@
 
 #include "img_lib_types.h"
 
-/* Insure that if a c++ app is calling the img_lib functions
+/* Ensure that if a c++ app is calling the img_lib functions
 	that it knows they were written in C.  This is for VC++
 	and is not ANSI C.*/
 #ifdef __cplusplus

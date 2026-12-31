@@ -1,4 +1,4 @@
-/* img_cb.c - Callback functions for opening the functions. */
+/* img_cb.c - Callback functions for opening images. */
 #include <stdlib.h>
 #include <string.h>
 #include "img_private.h"
@@ -25,8 +25,8 @@ img_void* img_file_open(img_void* pData, img_dword nSize)
 img_int img_file_close(img_void* stream)
 {
 	img_file* pFile=(img_file*)stream;
-	/* It isn't necessary to free pFile->nData.
-		becase that data should be freed elsewhere.*/
+	/* It isn't necessary to free pFile->pData.
+		because that data should be freed elsewhere.*/
 	if(pFile)img_free(pFile);
 	return 0;
 }

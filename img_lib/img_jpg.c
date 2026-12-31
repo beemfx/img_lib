@@ -127,7 +127,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	jpeg_start_decompress(&cinfo);
 
 	pImage->nBitDepth=24;
-	pImage->nDataFmt=IMGFMT_B8G8R8; //The RGB image format for JPEGS is backwards it is B8G8R8 in the img_lib format.
+	pImage->nDataFmt=IMGFMT_B8G8R8; //The RGB image format for JPEGs is backwards; it is B8G8R8 in the img_lib format.
 	pImage->nWidth=(img_word)cinfo.output_width;
 	pImage->nHeight=(img_word)cinfo.output_height;
 	pImage->nDataSize=pImage->nWidth*pImage->nHeight*3;

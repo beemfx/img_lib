@@ -7,7 +7,7 @@
 typedef struct _IMAGE_S
 {
 	img_word  nWidth;          //Image Width
-	img_word  nHeight;         //Image Hieght
+	img_word  nHeight;         //Image Height
 	img_byte  nBitDepth;       //Color Depth in bits per pixel
 	img_byte  nPaletteBitDepth;//Bits per pixel in the palette entries.
 	img_word  nPaletteEntries; //Number of palette entries.

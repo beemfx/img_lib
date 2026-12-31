@@ -119,8 +119,8 @@ void CTexView3Doc::Dump(CDumpContext& dc) const
 BOOL CTexView3Doc::CreateCBitmap(CBitmap* pBM, DWORD* cx, DWORD* cy, IMGFILTER filter, DWORD Flags)
 {
 	this->BeginWaitCursor();
-	/* The idea behind converting an imaged to a DDB that can be used
-	with windows is the get necessary data and use CreateDIBitmap
+	/* The idea behind converting an image to a DDB that can be used
+	with Windows is to get the necessary data and use CreateDIBitmap
 	with specified info. */
 	if(!m_pImg)
 		return FALSE;
@@ -185,7 +185,7 @@ BOOL CTexView3Doc::CreateCBitmap(CBitmap* pBM, DWORD* cx, DWORD* cy, IMGFILTER f
 		ARGBVALUE* pColVals=(ARGBVALUE*)lpImageData;
 		for(i=0; i<((*cx)*(*cy)); i++)
 		{
-			//If we want to render both the image and the alpah channel
+			//If we want to render both the image and the alpha channel
 			//we do an alpha blend.
 			if(CHECK_FLAG(Flags, BC_IMAGE))
 			{

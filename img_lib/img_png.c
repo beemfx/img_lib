@@ -52,7 +52,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	
 	img_dword i=0;
 	img_byte signature[8];
-	//The img_lib stuff;
+	//The img_lib stuff:
 	IMAGE_S* pImage=IMG_NULL;
 
 
@@ -116,7 +116,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	
 	//Start reading the image:
 	//png_read_info(png_ptr, info_ptr);
-	//We won't support 64 bit images and we'll revers the color components.
+	//We won't support 64 bit images and we'll reverse the color components.
 	//We also make sure we don't get a paletted image, and that grayscale
 	//is expanded to RGB since there is no gray pixel format.
 	png_read_png(png_ptr, info_ptr, PNG_TRANSFORM_STRIP_16|PNG_TRANSFORM_BGR|PNG_TRANSFORM_EXPAND|PNG_TRANSFORM_GRAY_TO_RGB, IMG_NULL);

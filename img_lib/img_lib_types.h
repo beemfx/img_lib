@@ -26,7 +26,7 @@ typedef wchar_t        img_wchar;
 /* A definition for the function type (all functions will be __cdecl, but
 	if for some reason that needed to be changed only the following line needs
 	to be changed.  This is not ANSI C, but to make this file ANSI C compatible
-	IMG_FUNC need only to be changed to a blank defintion.*/
+	IMG_FUNC only needs to be changed to a blank definition.*/
 #define IMG_FUNC __cdecl
 
 #ifdef __cplusplus
@@ -35,7 +35,7 @@ typedef wchar_t        img_wchar;
 #define IMG_NULL ((void*)0)
 #endif /*__cplusplus*/
 
-/* IMG_CLAMP insures that the value of v1 is within min and max.*/
+/* IMG_CLAMP ensures that the value of v1 is within min and max.*/
 #define IMG_CLAMP(v1, min, max) ( (v1)>(max)?(max):(v1)<(min)?(min):(v1) )
 
 /* HIMG is the handle for our image.  Obtained by a call
@@ -46,7 +46,7 @@ typedef void* HIMG;
 typedef void* (IMG_FUNC *IMG_MALLOC_PROC)(size_t nSize);
 typedef void (IMG_FUNC *IMG_FREE_PROC)(void* pMemory);
 
-/* The seeking parametres for the seek function.*/
+/* The seeking parameters for the seek function.*/
 #define IMG_SEEK_CUR    1
 #define IMG_SEEK_END    2
 #define IMG_SEEK_SET    0
@@ -61,7 +61,7 @@ typedef enum _IMGORIENT{
 	IMGORIENT_FORCE_DWORD=0xFFFFFFFF
 }IMGORIENT;
 
-/* The IMGFMT enumeration describes the images pixel format.*/
+/* The IMGFMT enumeration describes the image's pixel format.*/
 typedef enum _IMGFMT{
 	IMGFMT_UNKNOWN=0,
 	IMGFMT_NONE=0,
@@ -76,7 +76,7 @@ typedef enum _IMGFMT{
 }IMGFMT;
 
 /* The IMGFILTER enumeration is used to determine
-	how an images pixels are filter when calls IMG_CopyBits
+	how an image's pixels are filtered when calls to IMG_CopyBits
 	involve shrinking and stretching.*/
 typedef enum _IMGFILTER{
 	IMGFILTER_NONE=0,
@@ -87,7 +87,7 @@ typedef enum _IMGFILTER{
 
 
 /* The IMG_RECT structure is used to describe the
-	rectangluar area that is being copied from on
+	rectangular area that is being copied from on
 	the source image.*/
 typedef struct _IMG_RECT{
 	img_long left;
@@ -97,7 +97,7 @@ typedef struct _IMG_RECT{
 }IMG_RECT, *PIMG_RECT;
 
 /* The IMG_DES_RECT structure describes the destination
-	images format (size, pixel format, and area to be
+	image's format (size, pixel format, and area to be
 	copied to) for the IMG_CopyBits function.*/
 typedef struct _IMG_DEST_RECT{
 	img_dword nWidth;
@@ -109,7 +109,7 @@ typedef struct _IMG_DEST_RECT{
 	img_void*     pImage;
 }IMG_DEST_RECT, *PIMG_DEST_RECT;
 
-/* IMG_DESC is used when retreiving information
+/* IMG_DESC is used when retrieving information
 	about the image stored in an HIMG.*/
 typedef struct _IMG_DESC{
 	img_word Width;

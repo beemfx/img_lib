@@ -35,7 +35,7 @@ typedef struct _bmp_color_s{
 }bmp_color_s, *pbmp_color_s;
 
 
-/* Function prototyes for bitmap files.*/
+/* Function prototypes for bitmap files.*/
 img_bool BMP_ReadHeaders(
 	void* stream, 
 	IMG_CALLBACKS* lpCB, 
@@ -148,8 +148,8 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		}
 
 		lpCB->read(lpImage->pPalette, 1, lpImage->nPaletteSize, stream);
-		//We need to change the alpha channel on our palette images, cause
-		//by default bitmaps ar at 0 which is completely transparent.
+		//We need to change the alpha channel on our palette images, because
+		//by default bitmaps are at 0 which is completely transparent.
 		pPalette=(bmp_color_s*)lpImage->pPalette;
 		for(i=0; i<lpImage->nPaletteEntries; i++)
 		{
@@ -157,10 +157,10 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		}
 	}
 
-	//Now allocate memory for the image and read it, not that we need to convert
-	//for file formats.  (We'll allocate an extra scanline, just becuse of some 
+	//Now allocate memory for the image and read it, note that we need to convert
+	//for file formats.  (We'll allocate an extra scanline, just because of some 
 	//bitmap formats that don't line up with 1 byte wide (namely 1 bit and 4 bit
-	//bitmaps.)
+	//bitmaps).)
 	lpImage->pImage=img_malloc(lpImage->nDataSize+lpImage->nWidth*lpImage->nBitDepth/8);
 	if(!lpImage->pImage)
 	{

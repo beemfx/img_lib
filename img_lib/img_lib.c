@@ -103,7 +103,7 @@ HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 	img_void* buffer=IMG_NULL;
 	HIMG hTemp=IMG_NULL;
 	
-	/* Op the file and get it's size. */
+	/* Open the file and get its size. */
 	FILE* fin=IMG_NULL;
 #if defined(_MSC_VER)
 	fopen_s(&fin, szFilename, "rb");
@@ -132,7 +132,7 @@ HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 		return IMG_NULL;
 	}
 	
-	/* Call img open memory with buffer, and
+	/* Call IMG_OpenMemory with the buffer and
 		size as parameters to open the image.
 	*/
 	hTemp=IMG_OpenMemory(buffer, nSize);
@@ -140,8 +140,8 @@ HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 		freed in IMG_OpenMemory. */
 	img_free(buffer);
 	
-	/* If IMG_OpenMemory failed we will be returning,
-		the null from that function so we don't need
+	/* If IMG_OpenMemory failed we will be returning
+		the null from that function, so we don't need
 		to test here. */
 	return hTemp;
 }
@@ -153,7 +153,7 @@ HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 	img_void* buffer=IMG_NULL;
 	HIMG hTemp=IMG_NULL;
 	
-	/* Op the file and get it's size. */
+	/* Open the file and get its size. */
 	FILE* fin=IMG_NULL;
 	_wfopen_s(&fin, szFilename, L"rb");
 	if(!fin)
@@ -178,7 +178,7 @@ HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 		return IMG_NULL;
 	}
 	
-	/* Call img open memory with buffer, and
+	/* Call IMG_OpenMemory with the buffer and
 		size as parameters to open the image.
 	*/
 	hTemp=IMG_OpenMemory(buffer, nSize);
@@ -186,8 +186,8 @@ HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 		freed in IMG_OpenMemory. */
 	img_free(buffer);
 	
-	/* If IMG_OpenMemory failed we will be returning,
-		the null from that function so we don't need
+	/* If IMG_OpenMemory failed we will be returning
+		the null from that function, so we don't need
 		to test here. */
 	return hTemp;
 }
@@ -250,7 +250,7 @@ img_bool IMG_ChangePixelFmt(
 	switch(prevdepth)
 	{
 	case IMGFMT_X1R5G5B5:
-		/* Using floating point, for the conversion proccess, is more accurate,
+		/* Using floating point for the conversion process is more accurate,
 			but slower. */
 		a=((*color)&0x8000)>>15;
 		r=((*color)&0x7C00)>>10;
@@ -594,12 +594,12 @@ img_bool IMG_FUNC IMG_CopyBits(
 			}
 			
 			nPix=0x00000000l;
-			/* The we calculate where the source pixel would be located.*/
+			/* Then we calculate where the source pixel would be located.*/
 			fSrcX=x*fWidthRatio+rcSrc.left;
 			fSrcY=y*fHeightRatio+rcSrc.top;
 
-			/* We get that pixel (the function converts it to the format we want.
-				The we copy it to the destination.*/
+			/* We get that pixel (the function converts it to the format we want).
+				Then we copy it to the destination.*/
 			IMG_GetPixelFilter(hImage, nFilterLevel, &nPix, (short)fSrcX, (short)fSrcY, pDest->nFormat, nExtra);
 			memcpy((void*)((img_byte*)pDest->pImage+nDest), &nPix, nDestBitDepth/8);
 		}

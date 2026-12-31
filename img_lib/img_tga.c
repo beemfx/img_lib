@@ -78,7 +78,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	lpImage->nPaletteSize=Header.nNumCMEntries*Header.nCMEntrySize/8;
 
 	
-	// We assume a valid file now and read the id.
+	// We assume a valid file now and read the ID.
 	lpCB->seek(stream, 18, IMG_SEEK_SET);
 
 	lpCB->read(

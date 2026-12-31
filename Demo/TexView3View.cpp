@@ -286,7 +286,7 @@ BOOL CTexView3View::DrawBitmap(int x, int y, CDC* pDC)
 			x=(pDC->GetDeviceCaps(HORZRES)-nWidth)/2;
 			
 		//We could also center the image vertically,
-		//but i think it looks better if it is at the top of the page.
+		//but I think it looks better if it is at the top of the page.
 		//if(nHeight<pDC->GetDeviceCaps(VERTRES))
 		//	y=(pDC->GetDeviceCaps(VERTRES)-nHeight)/2;
 		

@@ -107,7 +107,7 @@ BOOL CTexView3App::InitInstance()
 	CCommandLineInfo cmdInfo;
 	ParseCommandLine(cmdInfo);
 
-	//Insure that a blank document is not created if we are not loading
+	//Ensure that a blank document is not created if we are not loading
 	//something right away.
 	if (cmdInfo.m_nShellCommand == CCommandLineInfo::FileNew)
 		cmdInfo.m_nShellCommand = CCommandLineInfo::FileNothing;
