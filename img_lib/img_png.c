@@ -1,6 +1,7 @@
 #include <setjmp.h>
-#include <malloc.h>
-#include "libpng-1.2.16\png.h"
+#include <stdlib.h>
+#include <string.h>
+#include <png.h>
 #include "img_private.h"
 
 typedef struct _png_io
@@ -95,7 +96,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	//png_read_info(png_ptr, info_ptr);
 	//We won't support 64 bit images and we'll revers the color components.
 	//We also make sure we don't get a paletted image.
-	png_read_png(png_ptr, info_ptr, PNG_TRANSFORM_STRIP_16|PNG_TRANSFORM_BGR|PNG_TRANSFORM_EXPAND, png_voidp_NULL);
+	png_read_png(png_ptr, info_ptr, PNG_TRANSFORM_STRIP_16|PNG_TRANSFORM_BGR|PNG_TRANSFORM_EXPAND, IMG_NULL);
 	
 	
 	
