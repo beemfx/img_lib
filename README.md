@@ -7,6 +7,11 @@ Copyright (c) 2006-2012 Blaine Myers / Beem Software.
 
 This is an archive of old code and is not maintained.
 
+## Download
+
+Get the TexView3 viewer from the
+[Releases](https://github.com/beemfx/img_lib/releases) page.
+
 ## Layout
 
 | Folder | Contents |
@@ -33,6 +38,7 @@ The code was first published on
 history from there is kept here. A 2015 fix for very slow image reading was
 added from the Beem.Media repository.
 
-## Licenses
+## License
 
-The libraries in `3rdParty` have their own licenses, described in their folders.
+The library and demo are MIT licensed. See [LICENSE](LICENSE). The libraries in
+`3rdParty` are not covered by it; they have their own licenses.
