@@ -95,7 +95,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	lpCB->seek(stream, 18, IMG_SEEK_SET);
 
 	lpCB->read(
-		&szImageID,
+		szImageID,
 		1,
 		Header.nIDSize,
 		stream);
@@ -224,7 +224,7 @@ img_bool TGA_ReadHeaderAndFooter(
 
 	lpCB->read(&pFooter->nExtensionOffset, 4, 1, stream);
 	lpCB->read(&pFooter->nDeveloperOffset, 4, 1, stream);
-	lpCB->read(&pFooter->szSignature, 1, 18, stream);
+	lpCB->read(pFooter->szSignature, 1, 18, stream);
 	/* If the file has the TRUEVISION-XFILE tag then it is a valid tga file.*/
 	if(_strnicmp("TRUEVISION-XFILE.", pFooter->szSignature, 17)==0)
 	{

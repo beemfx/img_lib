@@ -1,4 +1,6 @@
 /* img_cb.c - Callback functions for opening the functions. */
+#include <stdlib.h>
+#include <string.h>
 #include "img_private.h"
 
 //img_lib callback functions.

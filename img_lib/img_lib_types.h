@@ -12,7 +12,7 @@ typedef signed long    img_long;
 typedef int            img_bool;
 typedef unsigned int   img_uint;
 typedef signed int     img_int;
-typedef int            img_void;
+typedef void           img_void;
 typedef char           img_char;
 typedef unsigned short img_wchar;
 
