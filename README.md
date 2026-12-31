@@ -5,8 +5,6 @@ images from a file, from memory or through callbacks.
 
 Copyright (c) 2006-2012 Blaine Myers / Beem Software.
 
-This is an archive of old code and is not maintained.
-
 The library uses Microsoft-specific features, such as `__cdecl` and `_wfopen_s`,
 so other compilers may need changes to build it.
 
