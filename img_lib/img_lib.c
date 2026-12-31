@@ -334,15 +334,15 @@ img_bool IMG_ChangePixelFmt(
 int IMG_GetPixel(
 	HIMG hImage,
 	unsigned long* lpPix,
-	signed short x,
-	signed short y,
+	img_long x,
+	img_long y,
 	IMGFMT Format,
 	unsigned char nExtra)
 {
 	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 	IMGORIENT nSrcOrient=lpImage->nOrient;//lpImage?TGA_IMAGE_ORIGIN(lpImage->Header.nImageDesc):0;
 	IMGFMT nSrcFormat=IMGFMT_UNKNOWN;
-	unsigned short iHeight=0, iWidth=0;
+	img_long iHeight=0, iWidth=0;
 	unsigned long nSource=0;
 	unsigned long nSourceColor=0, nSourceCMEntry=0;
 
@@ -362,19 +362,20 @@ int IMG_GetPixel(
 	if(y<0)
 		y=0;
 
+	/* The offset can be too big for a signed type, so it is unsigned. */
 	switch(nSrcOrient)
 	{
 	case IMGORIENT_BOTTOMLEFT:
-		nSource=iWidth*(iHeight-y-1) + x;
+		nSource=(unsigned long)iWidth*(iHeight-y-1) + x;
 		break;
 	case IMGORIENT_BOTTOMRIGHT:
-		nSource=iWidth*(iHeight-1-y) + (iWidth-x-1);
+		nSource=(unsigned long)iWidth*(iHeight-1-y) + (iWidth-x-1);
 		break;
 	case IMGORIENT_TOPLEFT:
-		nSource=iWidth*y + x;
+		nSource=(unsigned long)iWidth*y + x;
 		break;
 	case IMGORIENT_TOPRIGHT:
-		nSource=iWidth*y + (iWidth-x-1);
+		nSource=(unsigned long)iWidth*y + (iWidth-x-1);
 		break;
 	default:
 		return 0;
@@ -404,8 +405,8 @@ img_bool IMG_GetPixelFilter(
 	HIMG hImage,
 	unsigned short nSampleLevel,
 	unsigned long* lpPix,
-	unsigned short x,
-	unsigned short y,
+	img_long x,
+	img_long y,
 	IMGFMT Format,
 	unsigned char nExtra)
 {
@@ -446,7 +447,7 @@ img_bool IMG_GetPixelFilter(
 			if(i>=nNumPix)
 				break;
 			lpPixels[i]=0;
-			IMG_GetPixel(hImage, &lpPixels[i], (short)(x+over/*-nNumPix/4*/), (short)(y+under/*-nNumPix/4*/), IMGFMT_A8R8G8B8, nExtra);
+			IMG_GetPixel(hImage, &lpPixels[i], x+over/*-nNumPix/4*/, y+under/*-nNumPix/4*/, IMGFMT_A8R8G8B8, nExtra);
 		}
 	}
 
@@ -557,7 +558,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 	//ratio so we can find out how much filtering we need to do.
 	if(Filter==IMGFILTER_LINEAR)
 	{
-		short nAveRatio=(short)(fWidthRatio+fHeightRatio)/2;
+		img_long nAveRatio=(img_long)(fWidthRatio+fHeightRatio)/2;
 		nFilterLevel=0;
 		while((nAveRatio/=2)>0)
 			nFilterLevel++;
@@ -600,7 +601,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 
 			/* We get that pixel (the function converts it to the format we want).
 				Then we copy it to the destination.*/
-			IMG_GetPixelFilter(hImage, nFilterLevel, &nPix, (short)fSrcX, (short)fSrcY, pDest->nFormat, nExtra);
+			IMG_GetPixelFilter(hImage, nFilterLevel, &nPix, (img_long)fSrcX, (img_long)fSrcY, pDest->nFormat, nExtra);
 			memcpy((void*)((img_byte*)pDest->pImage+nDest), &nPix, nDestBitDepth/8);
 		}
 	}
