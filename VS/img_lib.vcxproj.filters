@@ -33,25 +33,25 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="img_bmp.c">
+    <ClCompile Include="..\img_lib\img_bmp.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="img_cb.c">
+    <ClCompile Include="..\img_lib\img_cb.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="img_gif.c">
+    <ClCompile Include="..\img_lib\img_gif.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="img_jpg.c">
+    <ClCompile Include="..\img_lib\img_jpg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="img_lib.c">
+    <ClCompile Include="..\img_lib\img_lib.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="img_png.c">
+    <ClCompile Include="..\img_lib\img_png.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="img_tga.c">
+    <ClCompile Include="..\img_lib\img_tga.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\3rdParty\zlib\adler32.c">
@@ -89,13 +89,13 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="img_lib.h">
+    <ClInclude Include="..\img_lib\img_lib.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="img_lib_types.h">
+    <ClInclude Include="..\img_lib\img_lib_types.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="img_private.h">
+    <ClInclude Include="..\img_lib\img_private.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\3rdParty\zlib\crc32.h">

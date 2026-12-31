@@ -40,7 +40,7 @@
     <UseOfMfc>Dynamic</UseOfMfc>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <Import Project="..\img_lib.props" />
+  <Import Project="img_lib.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <ImportGroup Condition="'$(Configuration)'=='Release'" Label="PropertySheets">
@@ -126,43 +126,43 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ChildFrm.cpp" />
-    <ClCompile Include="ShellRegistration.cpp" />
-    <ClCompile Include="MainFrm.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <ClCompile Include="..\Demo\ChildFrm.cpp" />
+    <ClCompile Include="..\Demo\ShellRegistration.cpp" />
+    <ClCompile Include="..\Demo\MainFrm.cpp" />
+    <ClCompile Include="..\Demo\stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)'=='Debug'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)'=='Release'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="TexView3.cpp" />
-    <ClCompile Include="TexView3Doc.cpp" />
-    <ClCompile Include="TexView3View.cpp" />
+    <ClCompile Include="..\Demo\TexView3.cpp" />
+    <ClCompile Include="..\Demo\TexView3Doc.cpp" />
+    <ClCompile Include="..\Demo\TexView3View.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ChildFrm.h" />
-    <ClInclude Include="ShellRegistration.h" />
-    <ClInclude Include="MainFrm.h" />
-    <ClInclude Include="Resource.h" />
-    <ClInclude Include="stdafx.h" />
-    <ClInclude Include="TexView3.h" />
-    <ClInclude Include="TexView3Doc.h" />
-    <ClInclude Include="TexView3View.h" />
+    <ClInclude Include="..\Demo\ChildFrm.h" />
+    <ClInclude Include="..\Demo\ShellRegistration.h" />
+    <ClInclude Include="..\Demo\MainFrm.h" />
+    <ClInclude Include="..\Demo\Resource.h" />
+    <ClInclude Include="..\Demo\stdafx.h" />
+    <ClInclude Include="..\Demo\TexView3.h" />
+    <ClInclude Include="..\Demo\TexView3Doc.h" />
+    <ClInclude Include="..\Demo\TexView3View.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="res\TexView3.ico" />
-    <None Include="res\TexView3.rc2" />
-    <None Include="res\TexView3Doc.ico" />
-    <None Include="res\Toolbar.bmp" />
-    <None Include="TexView3.reg" />
+    <None Include="..\Demo\res\TexView3.ico" />
+    <None Include="..\Demo\res\TexView3.rc2" />
+    <None Include="..\Demo\res\TexView3Doc.ico" />
+    <None Include="..\Demo\res\Toolbar.bmp" />
+    <None Include="..\Demo\TexView3.reg" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="TexView3.rc" />
+    <ResourceCompile Include="..\Demo\TexView3.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties RESOURCE_FILE="TexView3.rc" />
+      <UserProperties RESOURCE_FILE="..\Demo\TexView3.rc" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>
