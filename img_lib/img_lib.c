@@ -36,11 +36,7 @@ void img_free(void* pMemory)
 		free(pMemory);
 }
 
-/************************
-*** Public Functions. ***
-************************/
-
-HIMG IMG_FUNC IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
+static HIMG IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	HIMG hImage=IMG_NULL;
 

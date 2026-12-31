@@ -39,7 +39,7 @@ typedef wchar_t        img_wchar;
 #define IMG_CLAMP(v1, min, max) ( (v1)>(max)?(max):(v1)<(min)?(min):(v1) )
 
 /* HIMG is the handle for our image.  Obtained by a call
-	to IMG_Open or IMG_OpenCallbacks*/
+	to IMG_Open or IMG_OpenMemory*/
 typedef void* HIMG;
 
 /* The memory functions that can be given to IMG_SetAllocator.*/
