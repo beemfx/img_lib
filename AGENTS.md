@@ -12,6 +12,7 @@
 
 - `img_lib/` holds only the library's source. Other projects copy this folder as it
   is, so keep project files and other tooling out of it.
+- `img_lib/LICENSE` is a copy of the root `LICENSE`. Keep the two identical.
 - `Demo/` is TexView3, an MFC viewer. Its resource script is in `Demo/res/`.
 - `VS/` holds the Visual Studio projects and the shared `img_lib.props`. The
   solution, `img_lib.slnx`, is at the root.

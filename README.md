@@ -1,12 +1,9 @@
 # img_lib
 
 A small image loading library written in C. It loads BMP, TGA, PNG, JPG and GIF
-images from a file, from memory or through callbacks.
+images from a file or from memory.
 
 Copyright (c) 2006-2012 Blaine Myers / Beem Software.
-
-The library uses Microsoft-specific features, such as `__cdecl` and `_wfopen_s`,
-so other compilers may need changes to build it.
 
 ## Download
 
@@ -37,34 +34,14 @@ Output goes to `_BUILD/` inside the repository. Binaries and PDBs are in
 `_BUILD/<Configuration>_<Platform>/`, for example `_BUILD/Release_x64/`, and
 object files are under `_BUILD/Int/`.
 
-## Using it in another project
-
-Add the files in `img_lib/` to your project. BMP and TGA work on their own. PNG,
-GIF and JPG are built when `png.h`, `gif_lib.h` or `jpeglib.h` can be found on
-your include path, and you link those libraries yourself. No compiler defines
-are needed. To turn a format off even though its header is there, define
-`IMG_HAS_PNG`, `IMG_HAS_GIF` or `IMG_HAS_JPG` as `0`.
-
 The files in `3rdParty/config` hold the settings headers that libpng and
 libjpeg-turbo would otherwise generate. Regenerate them after updating either
 submodule.
 
-The sources compile as C or C++, so you can add them to a C++ project as they
-are. The public functions have C linkage either way. The third-party libraries
-are still built as C.
+## Using it in another project
 
-### Memory
-
-The library uses `malloc` and `free` unless you give it something else. Call
-`IMG_SetAllocator` before opening any images:
-
-```c
-IMG_SetAllocator(my_malloc, my_free); /* Both must be __cdecl. */
-```
-
-This covers the images, the library's own working memory, and libpng and zlib.
-giflib and libjpeg have no allocator hooks, so their temporary memory still
-comes from `malloc` while an image is loading.
+Copy the `img_lib/` folder. Its [README](img_lib/README.md) explains how to add it
+to a project, what PNG, JPG and GIF need, and how to call it.
 
 ## History
 
@@ -75,5 +52,6 @@ added from the Beem.Media repository.
 
 ## License
 
-The library and demo are MIT licensed. See [LICENSE](LICENSE). The libraries in
+The library and demo are MIT licensed. See [LICENSE](LICENSE). There is a copy in
+`img_lib/`, so it goes with the source when you copy that folder. The libraries in
 `3rdParty` are not covered by it; they have their own licenses.
