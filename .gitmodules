@@ -7,3 +7,6 @@
 [submodule "3rdParty/giflib"]
 	path = 3rdParty/giflib
 	url = https://git.code.sf.net/p/giflib/code
+[submodule "3rdParty/libjpeg-turbo"]
+	path = 3rdParty/libjpeg-turbo
+	url = https://github.com/libjpeg-turbo/libjpeg-turbo

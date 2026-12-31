@@ -5,7 +5,7 @@
 #include <string.h>
 #include <setjmp.h>
 #include "img_private.h"
-#include "jpeg-6b\jpeglib.h"
+#include <jpeglib.h>
 
 #define JPG_BUFFER_SIZE 4096
 

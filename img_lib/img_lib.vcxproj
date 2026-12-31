@@ -45,7 +45,7 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\jpeg-6b; ..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\giflib;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\config\libjpeg-turbo;..\3rdParty\libjpeg-turbo\src;..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\giflib;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
@@ -61,7 +61,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\jpeg-6b; ..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\giflib;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\3rdParty;..\3rdParty\config\libjpeg-turbo;..\3rdParty\libjpeg-turbo\src;..\3rdParty\libpng;..\3rdParty\config\libpng;..\3rdParty\giflib;..\3rdParty\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PrecompiledHeader>
@@ -83,68 +83,107 @@
     <ClCompile Include="img_lib.c" />
     <ClCompile Include="img_png.c" />
     <ClCompile Include="img_tga.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcapimin.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcapistd.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jccoefct.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jccolor.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcdctmgr.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jchuff.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcinit.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcmainct.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcmarker.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcmaster.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcomapi.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcparam.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcphuff.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcprepct.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jcsample.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jctrans.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdapimin.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdapistd.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdatadst.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdatasrc.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdcoefct.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdcolor.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jddctmgr.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdhuff.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdinput.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdmainct.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdmarker.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdmaster.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdmerge.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdphuff.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdpostct.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdsample.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jdtrans.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jerror.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jfdctflt.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jfdctfst.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jfdctint.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jidctflt.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jidctfst.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jidctint.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jidctred.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jmemansi.c">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\jpeg-6b\jmemdos.c">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\jpeg-6b\jmemmac.c">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\jpeg-6b\jmemmgr.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jmemname.c">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\jpeg-6b\jmemnobs.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jquant1.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jquant2.c" />
-    <ClCompile Include="..\3rdParty\jpeg-6b\jutils.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcapimin.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcapistd-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcapistd-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcapistd-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccoefct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccoefct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccolor-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccolor-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jccolor-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdctmgr-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdctmgr-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdiffct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdiffct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcdiffct-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jchuff.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcicc.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcinit.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jclhuff.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jclossls-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jclossls-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jclossls-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcmainct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcmainct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcmainct-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcmarker.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcmaster.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcomapi.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcparam.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcphuff.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcprepct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcprepct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcprepct-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcsample-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcsample-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jcsample-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jctrans.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdapimin.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdapistd-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdapistd-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdapistd-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdatadst.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdatasrc.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcoefct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcoefct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcolor-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcolor-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdcolor-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddctmgr-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddctmgr-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddiffct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddiffct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jddiffct-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdhuff.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdicc.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdinput.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdlhuff.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdlossls-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdlossls-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdlossls-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmainct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmainct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmainct-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdmarker.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdmaster.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmerge-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdmerge-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdphuff.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdpostct-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdpostct-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdpostct-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdsample-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdsample-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jdsample-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdtrans.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jerror.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jfdctflt.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctfst-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctfst-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctint-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jfdctint-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctflt-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctflt-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctfst-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctfst-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctint-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctint-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctred-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jidctred-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jmemmgr.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jmemnobs.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jpeg_nbits.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant1-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant1-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant2-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jquant2-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jutils-8.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jutils-12.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\wrapper\jutils-16.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jaricom.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jcarith.c" />
+    <ClCompile Include="..\3rdParty\libjpeg-turbo\src\jdarith.c" />
     <ClCompile Include="..\3rdParty\libpng\png.c" />
     <ClCompile Include="..\3rdParty\libpng\pngerror.c" />
     <ClCompile Include="..\3rdParty\libpng\pngget.c" />
@@ -179,17 +218,10 @@
     <ClInclude Include="img_lib.h" />
     <ClInclude Include="img_lib_types.h" />
     <ClInclude Include="img_private.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jchuff.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jconfig.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jdct.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jdhuff.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jerror.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jinclude.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jmemsys.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jmorecfg.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jpegint.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jpeglib.h" />
-    <ClInclude Include="..\3rdParty\jpeg-6b\jversion.h" />
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpeglib.h" />
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jmorecfg.h" />
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpegint.h" />
+    <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jerror.h" />
     <ClInclude Include="..\3rdParty\config\libpng\pnglibconf.h" />
     <ClInclude Include="..\3rdParty\libpng\png.h" />
     <ClInclude Include="..\3rdParty\libpng\pngconf.h" />
