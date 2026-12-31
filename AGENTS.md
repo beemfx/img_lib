@@ -30,6 +30,17 @@
 - Do not change the meaning of existing public names or `IMGFMT_` values without
   saying so: other projects depend on them.
 
+## Source files in `img_lib/`
+
+- Start every `.c` and `.h` file with `// (c) Beem Media. All rights reserved.`
+- Do not add a header comment that gives the file name and describes the file.
+  Put explanations in or beside the code they describe.
+- Order includes as follows, each group alphabetical: `img_private.h`, then any
+  header specific to that `.c` file, then this repository's headers (`"..."`),
+  then external headers (`<...>`).
+- Where a header has to come first to compile, keep it first and say why in a
+  comment, as `img_jpg.c` does with `<stdio.h>`.
+
 ## Building and checking
 
 - Build `img_lib.slnx` with Visual Studio 2026 (v145) for x64 and x86, Debug and
