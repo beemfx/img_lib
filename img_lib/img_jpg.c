@@ -1,26 +1,27 @@
-/* img_jpg.c - The functions for loading a JPG into an HIMG.  This only uses
-	the public libjpeg API, so it works with an unmodified library. */
+// (c) Beem Media. All rights reserved.
+
 #include "img_private.h"
 #include "img_config.h"
 
 #if IMG_HAS_JPG
 
-#include <stdio.h>
+#include <stdio.h> // Must be included before jpeglib.h.
+
+#include <jerror.h>
+#include <jpeglib.h>
+#include <setjmp.h>
 #include <stdlib.h>
 #include <string.h>
-#include <setjmp.h>
-#include <jpeglib.h>
-#include <jerror.h>
 
 #define JPG_BUFFER_SIZE 4096
 
-/* libjpeg reports fatal errors through a callback which must not return. */
+// libjpeg reports fatal errors through a callback which must not return.
 typedef struct _jpg_error{
 	struct jpeg_error_mgr pub;
 	jmp_buf mark;
 }jpg_error;
 
-/* A libjpeg data source which reads through the img_lib callbacks. */
+// A libjpeg data source which reads through the img_lib callbacks.
 typedef struct _jpg_source{
 	struct jpeg_source_mgr pub;
 	img_void* stream;
@@ -35,10 +36,10 @@ static void jpg_error_exit(j_common_ptr cinfo)
 
 static void jpg_output_message(j_common_ptr cinfo)
 {
-	(void)cinfo; /* A library shouldn't be printing anything. */
+	(void)cinfo; // A library shouldn't be printing anything.
 }
 
-/* Warnings are ignored, except the one saying that image data is missing. */
+// Warnings are ignored, except the one saying that image data is missing.
 static void jpg_emit_message(j_common_ptr cinfo, int msg_level)
 {
 	if(msg_level<0 && cinfo->err->msg_code==JWRN_HIT_MARKER)
@@ -57,7 +58,7 @@ static boolean jpg_fill_input_buffer(j_decompress_ptr cinfo)
 
 	if(nRead==0)
 	{
-		/* The file is truncated. This doesn't return. */
+		// The file is truncated. This doesn't return.
 		jpg_error_exit((j_common_ptr)cinfo);
 	}
 
@@ -94,7 +95,9 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	jpg_source src;
 	IMAGE_S* pImage=IMG_NULL;
 
-	//Seek to the beginning of the file.
+	// Only the public libjpeg API is used, so this works with an unmodified library.
+
+	// Seek to the beginning of the file.
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 
 	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
@@ -108,7 +111,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	err.pub.output_message=jpg_output_message;
 	err.pub.emit_message=jpg_emit_message;
 
-	//libjpeg jumps back here if it fails.
+	// libjpeg jumps back here if it fails.
 	if(setjmp(err.mark))
 	{
 		jpeg_destroy_decompress(&cinfo);
@@ -130,14 +133,14 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	cinfo.src=&src.pub;
 
 	jpeg_read_header(&cinfo, TRUE);
-	/* The size of the decoded image must fit in 32 bits. */
+	// The size of the decoded image must fit in 32 bits.
 	if((img_dword)cinfo.image_width*cinfo.image_height>0xFFFFFFFFUL/3)
 		longjmp(err.mark, 1);
 	cinfo.out_color_space=JCS_RGB;
 	jpeg_start_decompress(&cinfo);
 
 	pImage->nBitDepth=24;
-	pImage->nDataFmt=IMGFMT_B8G8R8; //The RGB image format for JPEGs is backwards; it is B8G8R8 in the img_lib format.
+	pImage->nDataFmt=IMGFMT_B8G8R8; // The RGB image format for JPEGs is backwards; it is B8G8R8 in the img_lib format.
 	pImage->nWidth=(img_word)cinfo.output_width;
 	pImage->nHeight=(img_word)cinfo.output_height;
 	pImage->nDataSize=(img_dword)pImage->nWidth*pImage->nHeight*3;
@@ -158,4 +161,4 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	return pImage;
 }
 
-#endif /* IMG_HAS_JPG */
+#endif // IMG_HAS_JPG

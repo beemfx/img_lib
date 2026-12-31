@@ -1,11 +1,14 @@
-#include <stdio.h>
-#include <memory.h>
-#include "img_lib.h"
-#include "img_private.h"
-#include "img_config.h"
-#include <stdlib.h>
+// (c) Beem Media. All rights reserved.
 
-/* The allocator given to IMG_SetAllocator, or IMG_NULL to use the CRT.*/
+#include "img_private.h"
+#include "img_lib.h"
+#include "img_config.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// The allocator given to IMG_SetAllocator, or IMG_NULL to use the CRT.
 static IMG_MALLOC_PROC s_pMalloc=IMG_NULL;
 static IMG_FREE_PROC s_pFree=IMG_NULL;
 
@@ -40,7 +43,7 @@ static HIMG IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	HIMG hImage=IMG_NULL;
 	img_byte pSignature[8]={0};
 
-	/* The first bytes of a file tell us which loader to use. */
+	// The first bytes of a file tell us which loader to use.
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 	lpCB->read(pSignature, 1, sizeof(pSignature), stream);
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
@@ -69,7 +72,7 @@ static HIMG IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	}
 	else
 	{
-		/* TGA has no signature. */
+		// TGA has no signature.
 		hImage=IMG_LoadTGACallbacks(stream, lpCB);
 	}
 
@@ -98,8 +101,8 @@ HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
 	return IMG_OpenCallbacks(pFile, &cb);
 }
 
-/* IMG_OpenFile reads all of an open file and opens the image in it. The file
-	is closed.*/
+// IMG_OpenFile reads all of an open file and opens the image in it. The file
+// is closed.
 static HIMG IMG_OpenFile(FILE* fin)
 {
 	long nSize=0;
@@ -107,7 +110,7 @@ static HIMG IMG_OpenFile(FILE* fin)
 	img_void* buffer=IMG_NULL;
 	HIMG hTemp=IMG_NULL;
 
-	/* Get the size. This fails for files too big for a long. */
+	// Get the size. This fails for files too big for a long.
 	if(!fseek(fin, 0, SEEK_END))
 		nSize=ftell(fin);
 	if(nSize>0 && !fseek(fin, 0, SEEK_SET))
@@ -118,14 +121,14 @@ static HIMG IMG_OpenFile(FILE* fin)
 		return IMG_NULL;
 	}
 
-	/* Read the whole file into a buffer. */
+	// Read the whole file into a buffer.
 	nRead=fread(buffer, 1, (size_t)nSize, fin);
 	fclose(fin);
 	if(nRead==(size_t)nSize)
 		hTemp=IMG_OpenMemory(buffer, (img_dword)nSize);
 
-	/* The memory must be freed, because it is not
-		freed in IMG_OpenMemory. */
+	// The memory must be freed, because it is not
+	// freed in IMG_OpenMemory.
 	img_free(buffer);
 	return hTemp;
 }
@@ -156,7 +159,7 @@ HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 	_wfopen_s(&fin, szFilename, L"rb");
 	return fin?IMG_OpenFile(fin):IMG_NULL;
 }
-#endif /*_MSC_VER*/
+#endif // _MSC_VER
 
 img_bool IMG_FUNC IMG_Delete(HIMG hImage)
 {
@@ -165,12 +168,12 @@ img_bool IMG_FUNC IMG_Delete(HIMG hImage)
 	if(!lpImage)
 		return IMG_FALSE;
 
-	//Delete the image data, palette, and description.
+	// Delete the image data, palette, and description.
 	IMG_SAFE_FREE(lpImage->pImage);
 	IMG_SAFE_FREE(lpImage->pPalette);
 	IMG_SAFE_FREE(lpImage->szDescripton);
 
-	//Delete the structure.
+	// Delete the structure.
 	img_free(hImage);
 	return IMG_TRUE;
 }
@@ -186,8 +189,8 @@ img_bool IMG_FUNC IMG_GetPalette(
 
 	memcpy(
 		lpDataOut, 
-		lpImage->pPalette,//((LPTGAIMAGE)hImage)->ColorMap, 
-		lpImage->nPaletteSize);//(((LPTGAIMAGE)hImage)->Header.nCMEntrySize/8)*((LPTGAIMAGE)hImage)->Header.nNumCMEntries);
+		lpImage->pPalette,// ((LPTGAIMAGE)hImage)->ColorMap, 
+		lpImage->nPaletteSize);// (((LPTGAIMAGE)hImage)->Header.nCMEntrySize/8)*((LPTGAIMAGE)hImage)->Header.nNumCMEntries);
 	
 	return 1;
 }
@@ -214,14 +217,14 @@ static img_bool IMG_ChangePixelFmt(
 	switch(prevdepth)
 	{
 	case IMGFMT_X1R5G5B5:
-		/* Using floating point for the conversion process is more accurate,
-			but slower. */
+		// Using floating point for the conversion process is more accurate,
+		// but slower.
 		a=((*color)&0x8000)>>15;
 		r=((*color)&0x7C00)>>10;
 		g=((*color)&0x03E0)>>5;
 		b=((*color)&0x001F)>>0;
 
-		//a*=255;
+		// a*=255;
 		a=extra;
 		r=IMG_scale_float(r, 255.0f/31.0f);
 		g=IMG_scale_float(g, 255.0f/31.0f);
@@ -235,11 +238,11 @@ static img_bool IMG_ChangePixelFmt(
 
 		a = extra;
 		r=IMG_scale_float(r, 255.0f/31.0f);
-		g=(g*255)/63; /* As a float this truncates full green to 254.*/
+		g=(g*255)/63; // As a float this truncates full green to 254.
 		b=IMG_scale_float(b, 255.0f/31.0f);
 		break;
 	case IMGFMT_A8R8G8B8:
-		//Not 100% sure this is getting the right value.
+		// Not 100% sure this is getting the right value.
 		a=(char)(((*color)&0xFF000000)>>24);
 		extra=(char)a;
 	case IMGFMT_R8G8B8:
@@ -304,7 +307,7 @@ static int IMG_GetPixel(
 	unsigned char nExtra)
 {
 	IMAGE_S* lpImage=(IMAGE_S*)hImage;
-	IMGORIENT nSrcOrient=lpImage->nOrient;//lpImage?TGA_IMAGE_ORIGIN(lpImage->Header.nImageDesc):0;
+	IMGORIENT nSrcOrient=lpImage->nOrient;// lpImage?TGA_IMAGE_ORIGIN(lpImage->Header.nImageDesc):0;
 	IMGFMT nSrcFormat=IMGFMT_UNKNOWN;
 	img_long iHeight=0, iWidth=0;
 	unsigned long nSource=0;
@@ -313,8 +316,8 @@ static int IMG_GetPixel(
 	if(!lpImage)
 		return 0;
 
-	iHeight=lpImage->nHeight;//Header.nHeight;
-	iWidth=lpImage->nWidth;//Header.nWidth;
+	iHeight=lpImage->nHeight;// Header.nHeight;
+	iWidth=lpImage->nWidth;// Header.nWidth;
 
 	if(x>=iWidth)
 		x=iWidth-1;
@@ -326,7 +329,7 @@ static int IMG_GetPixel(
 	if(y<0)
 		y=0;
 
-	/* The offset can be too big for a signed type, so it is unsigned. */
+	// The offset can be too big for a signed type, so it is unsigned.
 	switch(nSrcOrient)
 	{
 	case IMGORIENT_BOTTOMLEFT:
@@ -345,12 +348,12 @@ static int IMG_GetPixel(
 		return 0;
 	}
 
-	nSource*=lpImage->nBitDepth/8;//Header.nBitsPerPixel/8;
+	nSource*=lpImage->nBitDepth/8;// Header.nBitsPerPixel/8;
 
 	memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pImage+nSource), lpImage->nBitDepth/8);
 	if(Format==IMGFMT_PALETTE)
 	{
-		/* IMG_CopyBits only allows this when the source has a palette. */
+		// IMG_CopyBits only allows this when the source has a palette.
 		if(lpPix)
 			*lpPix=nSourceColor;
 		return 1;
@@ -389,7 +392,7 @@ static img_bool IMG_GetPixelFilter(
 	if(nSampleLevel==0)
 		return IMG_GetPixel(hImage, lpPix, x, y, Format, nExtra);
 
-	/* Average a square block, no more than 32 pixels on a side. */
+	// Average a square block, no more than 32 pixels on a side.
 	nSide=1L<<(nSampleLevel<5?nSampleLevel:5);
 	nNumPix=(unsigned long)(nSide*nSide);
 
@@ -437,7 +440,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 	if(!lpImage || !pDest || !pDest->pImage)
 		return IMG_FALSE;
 
-	/* Only an image with a palette has indices to copy. */
+	// Only an image with a palette has indices to copy.
 	if(pDest->nFormat==IMGFMT_PALETTE && lpImage->nDataFmt!=IMGFMT_PALETTE)
 		return IMG_FALSE;
 
@@ -450,20 +453,20 @@ img_bool IMG_FUNC IMG_CopyBits(
 	else
 		rcSrc=*prcSrc;
 
-	//Make sure the source rectangle is valid.
+	// Make sure the source rectangle is valid.
 	rcSrc.left=IMG_CLAMP(rcSrc.left, 0, lpImage->nWidth);
 	rcSrc.right=IMG_CLAMP(rcSrc.right, 0, lpImage->nWidth);
 	rcSrc.top=IMG_CLAMP(rcSrc.top, 0, lpImage->nHeight);
 	rcSrc.bottom=IMG_CLAMP(rcSrc.bottom, 0, lpImage->nHeight);
-	//Make sure the dest rectangle is valid.
+	// Make sure the dest rectangle is valid.
 	pDest->rcCopy.left=IMG_CLAMP(pDest->rcCopy.left, 0, (img_long)pDest->nWidth);
 	pDest->rcCopy.right=IMG_CLAMP(pDest->rcCopy.right, 0, (img_long)pDest->nWidth);
 	pDest->rcCopy.top=IMG_CLAMP(pDest->rcCopy.top, 0, (img_long)pDest->nHeight);
 	pDest->rcCopy.bottom=IMG_CLAMP(pDest->rcCopy.bottom, 0, (img_long)pDest->nHeight);
 	
 
-	//We need to know the bitdepth of the destination
-	//for copying purposes.
+	// We need to know the bitdepth of the destination
+	// for copying purposes.
 	switch(pDest->nFormat)
 	{
 	case IMGFMT_PALETTE:
@@ -485,24 +488,24 @@ img_bool IMG_FUNC IMG_CopyBits(
 		return IMG_FALSE;
 	}
 
-	//If the pitch was specified as zero we are going to assume
-	//that means that the pitch is the same as the width.
+	// If the pitch was specified as zero we are going to assume
+	// that means that the pitch is the same as the width.
 	if(pDest->nPitch==0)
 		pDest->nPitch=pDest->nWidth*nDestBitDepth/8;
 
 	nSrcWidth=rcSrc.right-rcSrc.left;
 	nSrcHeight=rcSrc.bottom-rcSrc.top;
 
-	//Find the width and height ratio to determine how much stretching should be done.
-	//A destination one pixel wide or tall just gets the first one.
+	// Find the width and height ratio to determine how much stretching should be done.
+	// A destination one pixel wide or tall just gets the first one.
 	if(pDest->nWidth>1)
 		fWidthRatio=(float)(nSrcWidth-1)/(float)(pDest->nWidth-1);
 	if(pDest->nHeight>1)
 		fHeightRatio=(float)(nSrcHeight-1)/(float)(pDest->nHeight-1);
 
-	//If we are doing linear filtering we need to find the average
-	//ratio so we can find out how much filtering we need to do.
-	//Palette indices can't be averaged.
+	// If we are doing linear filtering we need to find the average
+	// ratio so we can find out how much filtering we need to do.
+	// Palette indices can't be averaged.
 	if(Filter==IMGFILTER_LINEAR && pDest->nFormat!=IMGFMT_PALETTE)
 	{
 		img_long nAveRatio=(img_long)(fWidthRatio+fHeightRatio)/2;
@@ -516,13 +519,13 @@ img_bool IMG_FUNC IMG_CopyBits(
 	}
 
 
-	/* For each pixel for the destination we do the following procedure:*/
+	// For each pixel for the destination we do the following procedure:
 	for(y=pDest->rcCopy.top; y<pDest->rcCopy.bottom; y++)
 	{
 		for(x=pDest->rcCopy.left; x<pDest->rcCopy.right; x++)
 		{	
-			/* We calculate where the destination pixel will go
-				based on what the orientation is. */
+			// We calculate where the destination pixel will go
+			// based on what the orientation is.
 			switch(pDest->nOrient)
 			{
 			case IMGORIENT_BOTTOMLEFT:
@@ -542,12 +545,12 @@ img_bool IMG_FUNC IMG_CopyBits(
 			}
 			
 			nPix=0x00000000l;
-			/* Then we calculate where the source pixel would be located.*/
+			// Then we calculate where the source pixel would be located.
 			fSrcX=x*fWidthRatio+rcSrc.left;
 			fSrcY=y*fHeightRatio+rcSrc.top;
 
-			/* We get that pixel (the function converts it to the format we want).
-				Then we copy it to the destination.*/
+			// We get that pixel (the function converts it to the format we want).
+			// Then we copy it to the destination.
 			IMG_GetPixelFilter(hImage, nFilterLevel, &nPix, (img_long)fSrcX, (img_long)fSrcY, pDest->nFormat, nExtra);
 			memcpy((void*)((img_byte*)pDest->pImage+nDest), &nPix, nDestBitDepth/8);
 		}

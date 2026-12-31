@@ -1,24 +1,22 @@
-/* img_tga.c - The functions for loading a TGA into an HIMG.
-	Copyright (C) 2006, Blaine Myers. */
+// (c) Beem Media. All rights reserved.
 
-#include <string.h>
 #include "img_private.h"
 
-/***************************************
-	Definitions and types used by TGAs.
-***************************************/
+#include <string.h>
+
+// Definitions and types used by TGAs.
 #define TGA_IMAGE_ORIGIN(p)  (((p)&0x30) >> 4)
 
-/*TGA Header*/
+// TGA Header
 typedef struct _TGAHEADER{
 	img_byte nIDSize;
 	img_byte nColorMapType;
 	img_byte nImageType;
-	/* Color Map Info. */
+	// Color Map Info.
 	img_word nFirstCMIndex;
 	img_word nNumCMEntries;
 	img_byte nCMEntrySize;
-	/* Image Specifications. */
+	// Image Specifications.
 	img_word nXOrigin;
 	img_word nYOrigin;
 	img_word nWidth;
@@ -27,9 +25,7 @@ typedef struct _TGAHEADER{
 	img_byte nImageDesc;
 }TGAHEADER, *LPTGAHEADER;
 
-/*********************************************
-	Prototypes for some private TGA functions.
-*********************************************/
+// Prototypes for some private TGA functions.
 static img_bool TGA_ReadHeader(
 	img_void* stream,
 	IMG_CALLBACKS* lpCB,
@@ -66,18 +62,18 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	memset(lpImage, 0, sizeof(IMAGE_S));
 	memset(&Header, 0, sizeof(TGAHEADER));
 
-	/* Read the header. This function also ensures that we have a
-		valid TGA file, so if it fails there is no TGA.*/
+	// Read the header. This function also ensures that we have a
+	// valid TGA file, so if it fails there is no TGA.
 	if(!TGA_ReadHeader(stream, lpCB, &Header))
 	{
 		img_free(lpImage);
 		return IMG_NULL;
 	}
 
-	//Copy the data into our image structure.
+	// Copy the data into our image structure.
 	lpImage->nWidth=Header.nWidth;
 	lpImage->nHeight=Header.nHeight;
-	/* 15 bit pixels are stored the same way as 16 bit ones. */
+	// 15 bit pixels are stored the same way as 16 bit ones.
 	if(Header.nBitsPerPixel==15)
 		Header.nBitsPerPixel=16;
 	bColorMapped=Header.nImageType==1 || Header.nImageType==9;
@@ -95,8 +91,8 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	// Now read the color map data if it exists.
 	if(bColorMapped)
 	{
-		/* Make room for every value a pixel can have, so that no pixel can
-			refer past the end. Colors the file doesn't supply are zero.*/
+		// Make room for every value a pixel can have, so that no pixel can
+		// refer past the end. Colors the file doesn't supply are zero.
 		if(Header.nCMEntrySize==15)
 			Header.nCMEntrySize=16;
 		nEntrySize=Header.nCMEntrySize/8;
@@ -112,7 +108,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		}
 		memset(lpImage->pPalette, 0, lpImage->nPaletteSize);
 
-		/* The colors in the file start at the first color map index. */
+		// The colors in the file start at the first color map index.
 		if(lpCB->read(
 			(img_byte*)lpImage->pPalette+Header.nFirstCMIndex*nEntrySize,
 			1,
@@ -125,7 +121,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	}
 	else if(Header.nColorMapType)
 	{
-		/* Other image types may carry a color map they don't use. */
+		// Other image types may carry a color map they don't use.
 		nSkip=(img_dword)Header.nNumCMEntries*((Header.nCMEntrySize+7)/8);
 		while(nSkip)
 		{
@@ -208,11 +204,11 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		break;
 	}
 
-	/* The low bits of the descriptor give the number of alpha bits. */
+	// The low bits of the descriptor give the number of alpha bits.
 	if(Header.nBitsPerPixel==32 && !(Header.nImageDesc&0x0F))
 		TGA_FixEmptyAlpha(lpImage);
 
-	/* There is no grayscale pixel format, so expand it to RGB. */
+	// There is no grayscale pixel format, so expand it to RGB.
 	if(Header.nImageType==3 || Header.nImageType==11)
 	{
 		if(!TGA_ExpandGrayscale(lpImage))
@@ -227,15 +223,13 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 
 
 
-/*************************
-*** Private Functions. ***
-*************************/
+// Private Functions.
 
-/* TGA_ReadHeader reads the header of the TGA file. Other than an optional
-	footer, TGA files have nothing that identifies them, so every field of
-	the header is checked, as well as whether the file is big enough to hold
-	the image it describes. Returns IMG_TRUE if the file can be loaded as a
-	TGA file, otherwise IMG_FALSE.*/
+// TGA_ReadHeader reads the header of the TGA file. Other than an optional
+// footer, TGA files have nothing that identifies them, so every field of
+// the header is checked, as well as whether the file is big enough to hold
+// the image it describes. Returns IMG_TRUE if the file can be loaded as a
+// TGA file, otherwise IMG_FALSE.
 static img_bool TGA_ReadHeader(
 	img_void* stream,
 	IMG_CALLBACKS* lpCB,
@@ -254,15 +248,15 @@ static img_bool TGA_ReadHeader(
 	if(nFileSize<18 || lpCB->read(h, 1, 18, stream)!=18)
 		return IMG_FALSE;
 
-	/* The values in the file are little endian. */
+	// The values in the file are little endian.
 	pHeader->nIDSize=h[0];
 	pHeader->nColorMapType=h[1];
 	pHeader->nImageType=h[2];
-	/* Color map info. */
+	// Color map info.
 	pHeader->nFirstCMIndex=(img_word)(h[3]|(h[4]<<8));
 	pHeader->nNumCMEntries=(img_word)(h[5]|(h[6]<<8));
 	pHeader->nCMEntrySize=h[7];
-	/* Image specifications. */
+	// Image specifications.
 	pHeader->nXOrigin=(img_word)(h[8]|(h[9]<<8));
 	pHeader->nYOrigin=(img_word)(h[10]|(h[11]<<8));
 	pHeader->nWidth=(img_word)(h[12]|(h[13]<<8));
@@ -270,13 +264,13 @@ static img_bool TGA_ReadHeader(
 	pHeader->nBitsPerPixel=h[16];
 	pHeader->nImageDesc=h[17];
 
-	/* The top two bits of the image descriptor must be zero. */
+	// The top two bits of the image descriptor must be zero.
 	if(!pHeader->nWidth || !pHeader->nHeight || (pHeader->nImageDesc&0xC0))
 		return IMG_FALSE;
 
 	switch(pHeader->nImageType)
 	{
-	case 1: /* Color mapped. */
+	case 1: // Color mapped.
 	case 9:
 		if(pHeader->nColorMapType!=1 || pHeader->nBitsPerPixel!=8)
 			return IMG_FALSE;
@@ -289,11 +283,11 @@ static img_bool TGA_ReadHeader(
 			pHeader->nCMEntrySize!=32)
 			return IMG_FALSE;
 		break;
-	case 2: /* True color. */
+	case 2: // True color.
 	case 10:
 		if(pHeader->nColorMapType>1)
 			return IMG_FALSE;
-		/* A color map is allowed, but its entries must make sense. */
+		// A color map is allowed, but its entries must make sense.
 		if(pHeader->nColorMapType==1 &&
 			pHeader->nCMEntrySize!=15 &&
 			pHeader->nCMEntrySize!=16 &&
@@ -306,7 +300,7 @@ static img_bool TGA_ReadHeader(
 			pHeader->nBitsPerPixel!=32)
 			return IMG_FALSE;
 		break;
-	case 3: /* Grayscale. */
+	case 3: // Grayscale.
 	case 11:
 		if(pHeader->nColorMapType!=0 || pHeader->nBitsPerPixel!=8)
 			return IMG_FALSE;
@@ -315,12 +309,12 @@ static img_bool TGA_ReadHeader(
 		return IMG_FALSE;
 	}
 
-	/* The size of the decoded image must fit in 32 bits. */
+	// The size of the decoded image must fit in 32 bits.
 	nBytesPerPixel=(pHeader->nBitsPerPixel+7)/8;
 	nPixels=(img_dword)pHeader->nWidth*pHeader->nHeight;
 	if(nPixels>0xFFFFFFFFUL/nBytesPerPixel)
 		return IMG_FALSE;
-	/* Grayscale is decoded to three bytes per pixel. */
+	// Grayscale is decoded to three bytes per pixel.
 	if((pHeader->nImageType==3 || pHeader->nImageType==11) &&
 		nPixels>0xFFFFFFFFUL/3)
 		return IMG_FALSE;
@@ -335,14 +329,14 @@ static img_bool TGA_ReadHeader(
 	if(pHeader->nImageType<9)
 		return nPixels<=nAvailable/nBytesPerPixel;
 
-	/* For RLE, one packet covers at most 128 pixels. */
+	// For RLE, one packet covers at most 128 pixels.
 	return (nPixels/128+(nPixels%128!=0))*(nBytesPerPixel+1)<=nAvailable;
 }
 
 
-/* TGA_ReadRLEData reads RLE data out of the file, decompressing it as it goes
-	along. lpImage->pImage needs to be allocated to lpImage->nDataSize bytes.
-	Returns IMG_FALSE if the data ends early or does not fit in the image.*/
+// TGA_ReadRLEData reads RLE data out of the file, decompressing it as it goes
+// along. lpImage->pImage needs to be allocated to lpImage->nDataSize bytes.
+// Returns IMG_FALSE if the data ends early or does not fit in the image.
 static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage)
 {
 	img_byte* pDest=(img_byte*)lpImage->pImage;
@@ -355,19 +349,19 @@ static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* 
 
 	while(nDecodePos<lpImage->nDataSize)
 	{
-		/* Read the encoding byte. */
+		// Read the encoding byte.
 		if(lpCB->read(&nPacket, 1, 1, stream)!=1)
 			return IMG_FALSE;
 
-		/* The length of the data is the low 7 bits plus 1. */
+		// The length of the data is the low 7 bits plus 1.
 		nBytes=((nPacket&0x7F)+1)*nBPP;
 		if(nBytes>lpImage->nDataSize-nDecodePos)
 			return IMG_FALSE;
 
-		/* The high bit is the compression mode. */
+		// The high bit is the compression mode.
 		if(nPacket&0x80)
 		{
-			/* If compressed, one pixel is repeated. */
+			// If compressed, one pixel is repeated.
 			if(lpCB->read(pPixel, 1, nBPP, stream)!=nBPP)
 				return IMG_FALSE;
 			for(i=0; i<nBytes; i+=nBPP)
@@ -375,7 +369,7 @@ static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* 
 		}
 		else
 		{
-			/* Otherwise we simply read the data. */
+			// Otherwise we simply read the data.
 			if(lpCB->read(pDest+nDecodePos, 1, nBytes, stream)!=nBytes)
 				return IMG_FALSE;
 		}
@@ -386,9 +380,9 @@ static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* 
 }
 
 
-/* TGA_ExpandGrayscale replaces the 8 bit grayscale data in lpImage with 24 bit
-	RGB data. Returns IMG_FALSE, leaving the image as it was, if there isn't
-	enough memory.*/
+// TGA_ExpandGrayscale replaces the 8 bit grayscale data in lpImage with 24 bit
+// RGB data. Returns IMG_FALSE, leaving the image as it was, if there isn't
+// enough memory.
 static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 {
 	const img_byte* pGray=(const img_byte*)lpImage->pImage;
@@ -413,10 +407,10 @@ static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 }
 
 
-/* TGA_FixEmptyAlpha makes a 32 bit image opaque if every alpha value is zero.
-	Some programs write such files, declaring no alpha bits, and they would
-	otherwise be completely transparent. Only call this when the header declares
-	no alpha bits.*/
+// TGA_FixEmptyAlpha makes a 32 bit image opaque if every alpha value is zero.
+// Some programs write such files, declaring no alpha bits, and they would
+// otherwise be completely transparent. Only call this when the header declares
+// no alpha bits.
 static void TGA_FixEmptyAlpha(IMAGE_S* lpImage)
 {
 	img_byte* pData=(img_byte*)lpImage->pImage;

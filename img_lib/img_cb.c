@@ -1,9 +1,10 @@
-/* img_cb.c - Callback functions for opening images. */
-#include <stdlib.h>
-#include <string.h>
+// (c) Beem Media. All rights reserved.
+
 #include "img_private.h"
 
-//img_lib callback functions.
+#include <stdlib.h>
+#include <string.h>
+
 typedef struct _img_file{
 	img_dword nSize;
 	img_dword nPointer;
@@ -25,8 +26,8 @@ img_void* img_file_open(img_void* pData, img_dword nSize)
 img_int img_file_close(img_void* stream)
 {
 	img_file* pFile=(img_file*)stream;
-	/* It isn't necessary to free pFile->pData.
-		because that data should be freed elsewhere.*/
+	// It isn't necessary to free pFile->pData.
+	// because that data should be freed elsewhere.
 	if(pFile)img_free(pFile);
 	return 0;
 }
@@ -52,8 +53,8 @@ img_int img_file_seek(img_void* stream, img_long offset, img_int origin)
 		return pFile->nPointer;
 	}
 
-	/* Stop at the start or end of the data. The position is unsigned, so
-		check before moving.*/
+	// Stop at the start or end of the data. The position is unsigned, so
+	// check before moving.
 	if(offset<0)
 	{
 		nDistance=(img_dword)(-(offset+1))+1;
@@ -83,8 +84,8 @@ img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void
 	if(!pFile)
 		return 0;
 		
-	/* Read no further than the end. Checked by division, since count*size
-		could overflow.*/
+	// Read no further than the end. Checked by division, since count*size
+	// could overflow.
 	nBytesToRead=pFile->nSize-pFile->nPointer;
 	if(size && count<=nBytesToRead/size)
 		nBytesToRead=(img_dword)count*size;

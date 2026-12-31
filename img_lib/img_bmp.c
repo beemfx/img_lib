@@ -1,29 +1,22 @@
-/* img_bmp.c - The functions for loading a BMP into an HIMG.
+// (c) Beem Media. All rights reserved.
 
-	Supports 1, 4, 8, 16, 24 and 32 bit images, RLE4 and RLE8 compression,
-	color masks, and bottom-up or top-down rows, with a Windows info header of
-	any version. OS/2 headers and 2 bit images are not supported.
-
-	Images with a bit depth less than 8 are converted to 8 bit. 16 bit images
-	stay 16 bit if they are 5-5-5 or 5-6-5. Other 16 and 32 bit images are
-	converted to 32 bit if they have an alpha mask, and to 24 bit if not. */
-
-#include <string.h>
 #include "img_private.h"
 
-/* Sizes of the parts of a file. */
+#include <string.h>
+
+// Sizes of the parts of a file.
 #define BMP_FILE_HEADER_SIZE 14
 #define BMP_INFO_HEADER_SIZE 40
 #define BMP_V5_HEADER_SIZE   124
 
-/* Values of the compression field. */
+// Values of the compression field.
 #define BMP_RGB            0
 #define BMP_RLE8           1
 #define BMP_RLE4           2
 #define BMP_BITFIELDS      3
 #define BMP_ALPHABITFIELDS 6
 
-/* The things we need to know about a file, taken from its headers. */
+// The things we need to know about a file, taken from its headers.
 typedef struct _bmp_info_s
 {
 	img_dword nWidth;
@@ -31,22 +24,22 @@ typedef struct _bmp_info_s
 	img_bool  bTopDown;
 	img_word  nBitCount;
 	img_dword nCompression;
-	img_dword nDataOffset;    /* Where the pixel data starts. */
-	img_dword nPaletteOffset; /* Where the palette starts. */
-	img_dword nFileColors;    /* Palette entries stored in the file. */
-	img_dword nMask[4];       /* Red, green, blue and alpha. */
-	img_dword nRowBytes;      /* Bytes of pixels in an uncompressed row. */
-	img_dword nStride;        /* The same, with the padding. */
+	img_dword nDataOffset;    // Where the pixel data starts.
+	img_dword nPaletteOffset; // Where the palette starts.
+	img_dword nFileColors;    // Palette entries stored in the file.
+	img_dword nMask[4];       // Red, green, blue and alpha.
+	img_dword nRowBytes;      // Bytes of pixels in an uncompressed row.
+	img_dword nStride;        // The same, with the padding.
 }bmp_info_s;
 
 
-/* Function prototypes for bitmap files.*/
+// Function prototypes for bitmap files.
 static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_s* pInfo);
 static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage);
 static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage);
 static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage);
 
-/* Values in the file are little endian. */
+// Values in the file are little endian.
 static img_dword BMP_Word(const img_byte* p)
 {
 	return (img_dword)p[0]|((img_dword)p[1]<<8);
@@ -62,13 +55,21 @@ static img_bool BMP_Read(img_void* stream, IMG_CALLBACKS* lpCB, img_void* pBuffe
 	return lpCB->read(pBuffer, 1, nSize, stream)==nSize;
 }
 
-/* The loading function.*/
+// The loading function.
 HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	IMAGE_S* lpImage=IMG_NULL;
 	bmp_info_s Info;
 	img_dword nBytesPerPixel=0;
 	img_bool bRead=IMG_FALSE;
+
+	// Supports 1, 4, 8, 16, 24 and 32 bit images, RLE4 and RLE8 compression,
+	// color masks, and bottom-up or top-down rows, with a Windows info header of
+	// any version. OS/2 headers and 2 bit images are not supported.
+	//
+	// Images with a bit depth less than 8 are converted to 8 bit. 16 bit images
+	// stay 16 bit if they are 5-5-5 or 5-6-5. Other 16 and 32 bit images are
+	// converted to 32 bit if they have an alpha mask, and to 24 bit if not.
 
 	memset(&Info, 0, sizeof(bmp_info_s));
 	if(!BMP_ReadHeaders(stream, lpCB, &Info))
@@ -112,7 +113,7 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		lpImage->nDataFmt=Info.nMask[3]?IMGFMT_A8R8G8B8:IMGFMT_R8G8B8;
 	}
 
-	/* The size of the image must fit in 32 bits. */
+	// The size of the image must fit in 32 bits.
 	nBytesPerPixel=lpImage->nBitDepth/8;
 	if(Info.nWidth*Info.nHeight>0xFFFFFFFFUL/nBytesPerPixel)
 	{
@@ -149,9 +150,9 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	return (HIMG)lpImage;
 }
 
-/* BMP_ReadHeaders reads and checks the headers. It returns IMG_FALSE if the
-	file is not a bitmap we can load, or is too small to hold the image it
-	describes.*/
+// BMP_ReadHeaders reads and checks the headers. It returns IMG_FALSE if the
+// file is not a bitmap we can load, or is too small to hold the image it
+// describes.
 static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_s* pInfo)
 {
 	img_byte pFile[BMP_FILE_HEADER_SIZE];
@@ -173,7 +174,7 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 		return IMG_FALSE;
 	pInfo->nDataOffset=BMP_DWord(pFile+10);
 
-	/* The header starts with its own size, which tells us its version. */
+	// The header starts with its own size, which tells us its version.
 	if(!BMP_Read(stream, lpCB, pHeader, 4))
 		return IMG_FALSE;
 	nHeaderSize=BMP_DWord(pHeader);
@@ -185,14 +186,14 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 
 	pInfo->nWidth=BMP_DWord(pHeader+4);
 	nHeight=BMP_DWord(pHeader+8);
-	/* A negative height means the rows are stored from the top down. */
+	// A negative height means the rows are stored from the top down.
 	pInfo->bTopDown=(nHeight&0x80000000UL)!=0;
 	pInfo->nHeight=pInfo->bTopDown?(0xFFFFFFFFUL-nHeight)+1:nHeight;
 	pInfo->nBitCount=(img_word)BMP_Word(pHeader+14);
 	pInfo->nCompression=BMP_DWord(pHeader+16);
 	nColors=BMP_DWord(pHeader+32);
 
-	/* A negative width shows up here as a very large one. */
+	// A negative width shows up here as a very large one.
 	if(BMP_Word(pHeader+12)!=1 ||
 		!pInfo->nWidth || pInfo->nWidth>0xFFFF ||
 		!pInfo->nHeight || pInfo->nHeight>0xFFFF)
@@ -208,7 +209,7 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 		break;
 	case BMP_RLE8:
 	case BMP_RLE4:
-		/* Compressed bitmaps can't be top-down. */
+		// Compressed bitmaps can't be top-down.
 		if(pInfo->nBitCount!=(pInfo->nCompression==BMP_RLE8?8:4) || pInfo->bTopDown)
 			return IMG_FALSE;
 		break;
@@ -221,12 +222,12 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 		return IMG_FALSE;
 	}
 
-	/* Color masks. */
+	// Color masks.
 	if(pInfo->nCompression==BMP_BITFIELDS || pInfo->nCompression==BMP_ALPHABITFIELDS)
 	{
 		if(nHeaderSize==BMP_INFO_HEADER_SIZE)
 		{
-			/* The masks follow the header. */
+			// The masks follow the header.
 			nMaskBytes=pInfo->nCompression==BMP_ALPHABITFIELDS?16:12;
 			if(!BMP_Read(stream, lpCB, pMasks, nMaskBytes))
 				return IMG_FALSE;
@@ -235,7 +236,7 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 		}
 		else
 		{
-			/* The masks are part of the header. Alpha needs 56 bytes. */
+			// The masks are part of the header. Alpha needs 56 bytes.
 			for(i=0; i<(nHeaderSize>=56?4u:3u); i++)
 				pInfo->nMask[i]=BMP_DWord(pHeader+40+i*4);
 		}
@@ -250,7 +251,7 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 	}
 	else if(pInfo->nBitCount==32)
 	{
-		/* The fourth byte is unused without masks, so there is no alpha. */
+		// The fourth byte is unused without masks, so there is no alpha.
 		pInfo->nMask[0]=0x00FF0000UL;
 		pInfo->nMask[1]=0x0000FF00UL;
 		pInfo->nMask[2]=0x000000FFUL;
@@ -263,8 +264,8 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 
 	if(pInfo->nBitCount<=8)
 	{
-		/* Zero colors means all of them. The palette can't run into the
-			pixel data.*/
+		// Zero colors means all of them. The palette can't run into the
+		// pixel data.
 		nMaxColors=1u<<pInfo->nBitCount;
 		if(!nColors || nColors>nMaxColors)
 			nColors=nMaxColors;
@@ -275,12 +276,12 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 		pInfo->nFileColors=nColors;
 	}
 
-	/* Rows are padded to a multiple of four bytes. */
+	// Rows are padded to a multiple of four bytes.
 	pInfo->nRowBytes=(pInfo->nWidth*pInfo->nBitCount+7)/8;
 	pInfo->nStride=(pInfo->nRowBytes+3)&~(img_dword)3;
 
-	/* Uncompressed pixels must all be there, though the last row may lack its
-		padding.*/
+	// Uncompressed pixels must all be there, though the last row may lack its
+	// padding.
 	if(pInfo->nCompression!=BMP_RLE8 && pInfo->nCompression!=BMP_RLE4)
 	{
 		nAvailable=(img_dword)nFileSize-pInfo->nDataOffset;
@@ -297,7 +298,7 @@ static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp
 	img_byte* pPalette=IMG_NULL;
 	img_dword i=0;
 
-	/* There is an entry for every value a pixel can have. */
+	// There is an entry for every value a pixel can have.
 	lpImage->nPaletteEntries=(img_word)(1u<<pInfo->nBitCount);
 	lpImage->nPaletteBitDepth=32;
 	lpImage->nPaletteFmt=IMGFMT_A8R8G8B8;
@@ -311,8 +312,8 @@ static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp
 	if(!BMP_Read(stream, lpCB, lpImage->pPalette, pInfo->nFileColors*4))
 		return IMG_FALSE;
 
-	/* We need to change the alpha channel on our palette images, because
-		by default bitmaps are at 0 which is completely transparent.*/
+	// We need to change the alpha channel on our palette images, because
+	// by default bitmaps are at 0 which is completely transparent.
 	pPalette=(img_byte*)lpImage->pPalette;
 	for(i=0; i<lpImage->nPaletteEntries; i++)
 		pPalette[i*4+3]=0xFF;
@@ -320,7 +321,7 @@ static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp
 	return IMG_TRUE;
 }
 
-/* BMP_Channel picks one channel out of a pixel and scales it to 8 bits. */
+// BMP_Channel picks one channel out of a pixel and scales it to 8 bits.
 static img_byte BMP_Channel(img_dword nPixel, img_dword nMask)
 {
 	img_dword nMax=nMask, nValue=nPixel&nMask;
@@ -341,7 +342,7 @@ static img_byte BMP_Channel(img_dword nPixel, img_dword nMask)
 	return (img_byte)((nValue*255+nMax/2)/nMax);
 }
 
-/* BMP_ConvertRow converts a row from the file into a row of the image. */
+// BMP_ConvertRow converts a row from the file into a row of the image.
 static void BMP_ConvertRow(const img_byte* pSrc, img_byte* pDest, const bmp_info_s* pInfo, const IMAGE_S* lpImage)
 {
 	img_dword x=0;
@@ -362,8 +363,8 @@ static void BMP_ConvertRow(const img_byte* pSrc, img_byte* pDest, const bmp_info
 	case 24:
 		memcpy(pDest, pSrc, pInfo->nRowBytes);
 		break;
-	default: /* 16 and 32 bit. */
-		/* 5-5-5 and 5-6-5 are copied as they are. */
+	default: // 16 and 32 bit.
+		// 5-5-5 and 5-6-5 are copied as they are.
 		if(lpImage->nBitDepth==16)
 		{
 			memcpy(pDest, pSrc, pInfo->nRowBytes);
@@ -382,8 +383,8 @@ static void BMP_ConvertRow(const img_byte* pSrc, img_byte* pDest, const bmp_info
 	}
 }
 
-/* BMP_ReadRows reads uncompressed pixels. The rows are kept in the order they
-	have in the file.*/
+// BMP_ReadRows reads uncompressed pixels. The rows are kept in the order they
+// have in the file.
 static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage)
 {
 	img_dword y=0;
@@ -409,16 +410,16 @@ static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_in
 	return y==pInfo->nHeight;
 }
 
-/* BMP_DecodeRLE decodes RLE4 and RLE8 data. Pixels which the data skips over
-	are given the first color. Returns IMG_FALSE if the data ends early or
-	goes outside the image.*/
+// BMP_DecodeRLE decodes RLE4 and RLE8 data. Pixels which the data skips over
+// are given the first color. Returns IMG_FALSE if the data ends early or
+// goes outside the image.
 static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage)
 {
 	img_byte* pImage=(img_byte*)lpImage->pImage;
 	img_bool b4Bit=pInfo->nCompression==BMP_RLE4;
 	img_byte pCode[2];
 	img_byte pData[256];
-	img_dword x=0, y=0; /* Where the next pixel goes. */
+	img_dword x=0, y=0; // Where the next pixel goes.
 	img_dword nCount=0, nBytes=0, i=0;
 	img_byte* pDest=IMG_NULL;
 
@@ -427,7 +428,7 @@ static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_i
 	while(BMP_Read(stream, lpCB, pCode, 2))
 	{
 		nCount=pCode[0];
-		if(nCount) /* A run of one value, or of two alternating ones. */
+		if(nCount) // A run of one value, or of two alternating ones.
 		{
 			if(y>=pInfo->nHeight || nCount>pInfo->nWidth-x)
 				return IMG_FALSE;
@@ -441,16 +442,16 @@ static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_i
 			}
 			x+=nCount;
 		}
-		else if(pCode[1]==0) /* End of line. */
+		else if(pCode[1]==0) // End of line.
 		{
 			x=0;
 			y++;
 		}
-		else if(pCode[1]==1) /* End of bitmap. */
+		else if(pCode[1]==1) // End of bitmap.
 		{
 			return IMG_TRUE;
 		}
-		else if(pCode[1]==2) /* Skip ahead. */
+		else if(pCode[1]==2) // Skip ahead.
 		{
 			if(!BMP_Read(stream, lpCB, pCode, 2))
 				return IMG_FALSE;
@@ -459,11 +460,11 @@ static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_i
 			if(x>pInfo->nWidth || y>pInfo->nHeight)
 				return IMG_FALSE;
 		}
-		else /* Absolute mode, the pixels are stored as they are. */
+		else // Absolute mode, the pixels are stored as they are.
 		{
 			nCount=pCode[1];
 			nBytes=b4Bit?(nCount+1)/2:nCount;
-			/* The data is padded to an even number of bytes. */
+			// The data is padded to an even number of bytes.
 			if(!BMP_Read(stream, lpCB, pData, nBytes+nBytes%2))
 				return IMG_FALSE;
 			if(y>=pInfo->nHeight || nCount>pInfo->nWidth-x)
@@ -480,6 +481,6 @@ static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_i
 		}
 	}
 
-	/* Some files leave out the end of bitmap marker. */
+	// Some files leave out the end of bitmap marker.
 	return y>=pInfo->nHeight || (y==pInfo->nHeight-1 && x==pInfo->nWidth);
 }
