@@ -51,12 +51,6 @@ HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename);
 // hImage is null.
 img_bool IMG_FUNC IMG_Delete(HIMG hImage);
 
-#ifdef _UNICODE
-#define IMG_Open IMG_OpenW
-#else
-#define IMG_Open IMG_OpenA
-#endif
-
 // Describes an image as it is stored, which may differ from how it was stored in
 // its file. Returns IMG_FALSE if either argument is null.
 //

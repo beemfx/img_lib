@@ -59,8 +59,7 @@ if (image)
 To stretch or shrink the image, give the destination a different size.
 `IMGFILTER_LINEAR` smooths the result when shrinking.
 
-On Microsoft's compiler `IMG_OpenW` takes a wide file name, and `IMG_Open`
-follows `_UNICODE`.
+On Microsoft's compiler `IMG_OpenW` takes a wide file name.
 
 ## Memory
 
