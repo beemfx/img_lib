@@ -265,14 +265,15 @@ img_bool IMG_ChangePixelFmt(
 		break;
 	case IMGFMT_R5G6B5:
 		a = extra;
-		r = ((*color)&0xF800)>>10;
+		r = ((*color)&0xF800)>>11;
 		g = ((*color)&0x07E0)>>5;
 		b = ((*color)&0x001F)>>0;
 
 		a = extra;
 		r=IMG_scale_float(r, 255.0f/31.0f);
-		g=IMG_scale_float(g, 255.0f/63.0f);
+		g=(g*255)/63; /* As a float this truncates full green to 254.*/
 		b=IMG_scale_float(b, 255.0f/31.0f);
+		break;
 	case IMGFMT_A8R8G8B8:
 		//Not 100% sure this is getting the right value.
 		a=(char)(((*color)&0xFF000000)>>24);
