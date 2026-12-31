@@ -49,6 +49,19 @@ The files in `3rdParty/config` hold the settings headers that libpng and
 libjpeg-turbo would otherwise generate. Regenerate them after updating either
 submodule.
 
+### Memory
+
+The library uses `malloc` and `free` unless you give it something else. Call
+`IMG_SetAllocator` before opening any images:
+
+```c
+IMG_SetAllocator(my_malloc, my_free); /* Both must be __cdecl. */
+```
+
+This covers the images, the library's own working memory, and libpng and zlib.
+giflib and libjpeg have no allocator hooks, so their temporary memory still
+comes from `malloc` while an image is loading.
+
 ## History
 
 The code was first published on

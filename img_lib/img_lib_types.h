@@ -2,6 +2,8 @@
 #define __IMG_LIB_TYPES_H__
 
 
+#include <stddef.h>
+
 /* Some types that we will use.*/
 typedef unsigned char  img_byte;
 typedef signed char    img_sbyte;
@@ -33,14 +35,16 @@ typedef unsigned short img_wchar;
 #define IMG_NULL ((void*)0)
 #endif /*__cplusplus*/
 
-/* IMG_SAFE_FREE safely frees memory allocated using malloc (or calloc, etc).
-	IMG_CLAMP insures that the value of v1 is within min and max.*/
-#define IMG_SAFE_FREE(p) if(p){free(p);p=IMG_NULL;}
+/* IMG_CLAMP insures that the value of v1 is within min and max.*/
 #define IMG_CLAMP(v1, min, max) ( (v1)>(max)?(max):(v1)<(min)?(min):(v1) )
 
 /* HIMG is the handle for our image.  Obtained by a call
 	to IMG_Open or IMG_OpenCallbacks*/
 typedef void* HIMG;
+
+/* The memory functions that can be given to IMG_SetAllocator.*/
+typedef void* (IMG_FUNC *IMG_MALLOC_PROC)(size_t nSize);
+typedef void (IMG_FUNC *IMG_FREE_PROC)(void* pMemory);
 
 /* The seeking parametres for the seek function.*/
 #define IMG_SEEK_CUR    1

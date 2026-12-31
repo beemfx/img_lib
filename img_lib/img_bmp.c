@@ -54,6 +54,7 @@ img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
 HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	IMAGE_S* lpImage=IMG_NULL;
+	img_bool bRead=IMG_TRUE;
 
 	bmp_header_s Header;
 	bmp_info_header_s InfoHeader;
@@ -66,7 +67,7 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!BMP_ReadHeaders(stream, lpCB, &Header, &InfoHeader))
 		return IMG_FALSE;
 
-	lpImage=malloc(sizeof(IMAGE_S));
+	lpImage=img_malloc(sizeof(IMAGE_S));
 
 	if(!lpImage)
 		return IMG_NULL;
@@ -127,7 +128,7 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 
 	if(lpImage->nPaletteFmt==IMGFMT_UNKNOWN && lpImage->nDataFmt==IMGFMT_UNKNOWN)
 	{
-		free(lpImage);
+		img_free(lpImage);
 		return IMG_NULL;
 	}
 
@@ -140,10 +141,10 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		bmp_color_s* pPalette=IMG_NULL;
 		img_dword i=0;
 		
-		lpImage->pPalette=malloc(lpImage->nPaletteSize);
+		lpImage->pPalette=img_malloc(lpImage->nPaletteSize);
 		if(!lpImage->pPalette)
 		{
-			free(lpImage);
+			img_free(lpImage);
 			return IMG_NULL;
 		}
 
@@ -161,11 +162,11 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	//for file formats.  (We'll allocate an extra scanline, just becuse of some 
 	//bitmap formats that don't line up with 1 byte wide (namely 1 bit and 4 bit
 	//bitmaps.)
-	lpImage->pImage=malloc(lpImage->nDataSize+lpImage->nWidth*lpImage->nBitDepth/8);
+	lpImage->pImage=img_malloc(lpImage->nDataSize+lpImage->nWidth*lpImage->nBitDepth/8);
 	if(!lpImage->pImage)
 	{
 		IMG_SAFE_FREE(lpImage->pPalette);
-		free(lpImage);
+		img_free(lpImage);
 		return IMG_FALSE;
 	}
 	
@@ -176,26 +177,33 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	switch(InfoHeader.biBitCount)
 	{
 	case 24:
-		BMP_Read24BitData(stream, lpCB, lpImage);
+		bRead=BMP_Read24BitData(stream, lpCB, lpImage);
 		break;
 	case 8:
 		if(InfoHeader.biCompression==1)
 			BMP_DecodeRLE8(stream, lpCB, lpImage);
 		else
-			BMP_Read8BitData(stream, lpCB, lpImage);
+			bRead=BMP_Read8BitData(stream, lpCB, lpImage);
 			
 		break;
 	case 4:
 		if(InfoHeader.biCompression==2)
 			BMP_DecodeRLE4(stream, lpCB, lpImage);
 		else
-			BMP_Read4BitData(stream, lpCB, lpImage);
+			bRead=BMP_Read4BitData(stream, lpCB, lpImage);
 		break;
 	case 2:
 		break;
 	case 1:
-		BMP_Read1BitData(stream, lpCB, lpImage);
+		bRead=BMP_Read1BitData(stream, lpCB, lpImage);
 		break;
+	}
+
+	//The readers fail if they can't allocate their line buffer.
+	if(!bRead)
+	{
+		IMG_Delete(lpImage);
+		return IMG_NULL;
 	}
 
 	return (HIMG)lpImage;
@@ -276,7 +284,7 @@ img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImag
 	while(nLineWidth%4)
 		nLineWidth++;
 
-	pTempLine=malloc(nLineWidth);
+	pTempLine=img_malloc(nLineWidth);
 	if(!pTempLine)
 		return IMG_FALSE;
 
@@ -311,7 +319,7 @@ img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 	while(nLineWidth%4)
 		nLineWidth++;
 
-	pTempLine=malloc(nLineWidth);
+	pTempLine=img_malloc(nLineWidth);
 	
 	if(!pTempLine)
 		return IMG_FALSE;
@@ -416,7 +424,7 @@ img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 	while(nLineWidth%4)
 		nLineWidth++;
 
-	pTempLine=malloc(nLineWidth);
+	pTempLine=img_malloc(nLineWidth);
 	if(!pTempLine)
 		return IMG_FALSE;
 
@@ -541,7 +549,7 @@ img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 	while(nLineWidth%4)
 		nLineWidth++;
 
-	pTempLine=malloc(nLineWidth);
+	pTempLine=img_malloc(nLineWidth);
 	if(!pTempLine)
 		return IMG_FALSE;
 

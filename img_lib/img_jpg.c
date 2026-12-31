@@ -91,7 +91,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	//Seek to the beginning of the file.
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 
-	pImage=(IMAGE_S*)malloc(sizeof(IMAGE_S));
+	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
 	if(!pImage)
 		return IMG_NULL;
 	memset(pImage, 0, sizeof(IMAGE_S));
@@ -132,7 +132,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	pImage->nHeight=(img_word)cinfo.output_height;
 	pImage->nDataSize=pImage->nWidth*pImage->nHeight*3;
 	pImage->nOrient=IMGORIENT_TOPLEFT;
-	pImage->pImage=malloc(pImage->nDataSize);
+	pImage->pImage=img_malloc(pImage->nDataSize);
 
 	if(!pImage->pImage)
 		longjmp(err.mark, 1);

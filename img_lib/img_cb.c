@@ -12,7 +12,7 @@ typedef struct _img_file{
 
 img_void* img_file_open(img_void* pData, img_dword nSize)
 {
-	img_file* pFile=malloc(sizeof(img_file));
+	img_file* pFile=img_malloc(sizeof(img_file));
 	if(!pFile)
 		return IMG_NULL;
 		
@@ -27,7 +27,7 @@ img_int img_file_close(img_void* stream)
 	img_file* pFile=stream;
 	/* It isn't necessary to free pFile->nData.
 		becase that data should be freed elsewhere.*/
-	if(pFile)free(pFile);
+	if(pFile)img_free(pFile);
 	return 0;
 }
 

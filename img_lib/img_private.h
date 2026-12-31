@@ -30,6 +30,11 @@ typedef struct _IMG_CALLBACKS{
 	img_uint (IMG_FUNC *read)(img_void* buffer, img_uint size, img_uint count, img_void* stream);
 }IMG_CALLBACKS, *PIMG_CALLBACKS;
 
+/* All memory the library allocates goes through these.*/
+void* img_malloc(size_t nSize);
+void img_free(void* pMemory);
+#define IMG_SAFE_FREE(p) if(p){img_free(p);p=IMG_NULL;}
+
 HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
 HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
 HIMG IMG_LoadGIFCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);

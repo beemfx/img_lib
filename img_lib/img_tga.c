@@ -64,7 +64,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		return NULL;
 
 
-	lpImage=malloc(sizeof(IMAGE_S));
+	lpImage=img_malloc(sizeof(IMAGE_S));
 	if(!lpImage)
 		return IMG_NULL;
 
@@ -76,7 +76,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		we have a valid tga file, so if it fails there is no TGA.*/
 	if(!TGA_ReadHeaderAndFooter(stream, lpCB, &Header, &Footer))
 	{
-		free(lpImage);
+		img_free(lpImage);
 		return IMG_NULL;
 	}
 
@@ -103,10 +103,10 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	// Now read the color map data if it exists.
 	if(Header.nColorMapType)
 	{
-		lpImage->pPalette=malloc(lpImage->nPaletteEntries*lpImage->nPaletteBitDepth/8);
+		lpImage->pPalette=img_malloc(lpImage->nPaletteEntries*lpImage->nPaletteBitDepth/8);
 		if(lpImage->pPalette==IMG_NULL)
 		{
-			free(lpImage);
+			img_free(lpImage);
 			return NULL;
 		}
 
@@ -118,7 +118,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	}
 
 	// Read the image data.
-	lpImage->pImage=malloc(lpImage->nWidth*lpImage->nHeight*lpImage->nBitDepth/8);
+	lpImage->pImage=img_malloc(lpImage->nWidth*lpImage->nHeight*lpImage->nBitDepth/8);
 	if(!lpImage->pImage)
 	{
 		IMG_SAFE_FREE(lpImage->pPalette);
@@ -128,7 +128,11 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	// Read the data.  If the data is compressed we need to decode.
 	if((Header.nImageType >= 9) && (Header.nImageType <=11))
 	{
-		TGA_ReadRLEData(stream, lpCB, lpImage);
+		if(!TGA_ReadRLEData(stream, lpCB, lpImage))
+		{
+			IMG_Delete(lpImage);
+			return IMG_NULL;
+		}
 	}
 	else
 	{
@@ -291,7 +295,7 @@ img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage
 	nBPP=lpImage->nBitDepth/8;
 
 	/* Allocate some memory for the input data. */
-	lpData=malloc(nBPP);
+	lpData=img_malloc(nBPP);
 	if(!lpData)
 		return IMG_FALSE;
 
@@ -329,6 +333,6 @@ img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage
 	}
 
 	/* Free the memory from the input. */
-	free(lpData);
+	img_free(lpData);
 	return IMG_TRUE;
 }

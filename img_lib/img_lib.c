@@ -5,6 +5,37 @@
 #include "img_lib.h"
 #include "img_private.h"
 #include "img_config.h"
+#include <stdlib.h>
+
+/* The allocator given to IMG_SetAllocator, or IMG_NULL to use the CRT.*/
+static IMG_MALLOC_PROC s_pMalloc=IMG_NULL;
+static IMG_FREE_PROC s_pFree=IMG_NULL;
+
+img_bool IMG_FUNC IMG_SetAllocator(IMG_MALLOC_PROC pMalloc, IMG_FREE_PROC pFree)
+{
+	if((pMalloc==IMG_NULL)!=(pFree==IMG_NULL))
+		return IMG_FALSE;
+
+	s_pMalloc=pMalloc;
+	s_pFree=pFree;
+	return IMG_TRUE;
+}
+
+void* img_malloc(size_t nSize)
+{
+	return s_pMalloc?s_pMalloc(nSize):malloc(nSize);
+}
+
+void img_free(void* pMemory)
+{
+	if(!pMemory)
+		return;
+
+	if(s_pFree)
+		s_pFree(pMemory);
+	else
+		free(pMemory);
+}
 
 /************************
 *** Public Functions. ***
@@ -70,7 +101,7 @@ HIMG IMG_FUNC IMG_OpenA(char* szFilename)
 	nSize=ftell(fin);
 	fseek(fin, 0, SEEK_SET);
 
-	buffer=malloc(nSize);
+	buffer=img_malloc(nSize);
 	if(!buffer)
 	{
 		fclose(fin);
@@ -82,7 +113,7 @@ HIMG IMG_FUNC IMG_OpenA(char* szFilename)
 	fclose(fin);
 	if(nRead<nSize)
 	{
-		free(buffer);
+		img_free(buffer);
 		return IMG_NULL;
 	}
 	
@@ -92,7 +123,7 @@ HIMG IMG_FUNC IMG_OpenA(char* szFilename)
 	hTemp=IMG_OpenMemory(buffer, nSize);
 	/* The memory must be freed, because it is not
 		freed in IMG_OpenMemory. */
-	free(buffer);
+	img_free(buffer);
 	
 	/* If IMG_OpenMemory failed we will be returning,
 		the null from that function so we don't need
@@ -115,7 +146,7 @@ HIMG IMG_FUNC IMG_OpenW(img_wchar* szFilename)
 	nSize=ftell(fin);
 	fseek(fin, 0, SEEK_SET);
 
-	buffer=malloc(nSize);
+	buffer=img_malloc(nSize);
 	if(!buffer)
 	{
 		fclose(fin);
@@ -127,7 +158,7 @@ HIMG IMG_FUNC IMG_OpenW(img_wchar* szFilename)
 	fclose(fin);
 	if(nRead<nSize)
 	{
-		free(buffer);
+		img_free(buffer);
 		return IMG_NULL;
 	}
 	
@@ -137,7 +168,7 @@ HIMG IMG_FUNC IMG_OpenW(img_wchar* szFilename)
 	hTemp=IMG_OpenMemory(buffer, nSize);
 	/* The memory must be freed, because it is not
 		freed in IMG_OpenMemory. */
-	free(buffer);
+	img_free(buffer);
 	
 	/* If IMG_OpenMemory failed we will be returning,
 		the null from that function so we don't need
@@ -158,7 +189,7 @@ img_bool IMG_FUNC IMG_Delete(HIMG hImage)
 	IMG_SAFE_FREE(lpImage->szDescripton);
 
 	//Delete the structure.
-	free(hImage);
+	img_free(hImage);
 	return IMG_TRUE;
 }
 

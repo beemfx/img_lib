@@ -35,7 +35,7 @@ static HIMG gif_to_image(const GifFileType* pGifFile)
 	if(!pCM)
 		return IMG_NULL;
 
-	pImage=(IMAGE_S*)malloc(sizeof(IMAGE_S));
+	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
 	if(!pImage)
 		return IMG_NULL;
 
@@ -50,8 +50,8 @@ static HIMG gif_to_image(const GifFileType* pGifFile)
 	pImage->nPaletteEntries=(img_word)pCM->ColorCount;
 	pImage->nPaletteSize=pImage->nPaletteEntries*pImage->nPaletteBitDepth/8;
 	pImage->nDataSize=pImage->nWidth*pImage->nHeight*pImage->nBitDepth/8;
-	pImage->pImage=malloc(pImage->nDataSize);
-	pImage->pPalette=malloc(pImage->nPaletteSize);
+	pImage->pImage=img_malloc(pImage->nDataSize);
+	pImage->pPalette=img_malloc(pImage->nPaletteSize);
 
 	if(!pImage->pImage || !pImage->pPalette)
 	{

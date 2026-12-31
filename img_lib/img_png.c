@@ -25,6 +25,15 @@ void user_warning_fn(png_structp png_ptr, png_const_charp warning_msg)
 }
 
 
+static png_voidp user_malloc(png_structp png_ptr, png_alloc_size_t nSize)
+{
+	return img_malloc(nSize);
+}
+static void user_free(png_structp png_ptr, png_voidp pMemory)
+{
+	img_free(pMemory);
+}
+
 void user_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
 {
 	png_io_ptr pio=png_get_io_ptr(png_ptr);
@@ -48,11 +57,14 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 	//Create the png_struct.
-	png_ptr = png_create_read_struct(
+	png_ptr = png_create_read_struct_2(
 		PNG_LIBPNG_VER_STRING, 
 		IMG_NULL,//(png_voidp)user_error_ptr,
 		user_error_fn, 
-		user_warning_fn);
+		user_warning_fn,
+		IMG_NULL,
+		user_malloc,
+		user_free);
 		
 	if (!png_ptr)
 		return IMG_NULL;
@@ -105,7 +117,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	
 	
 	//Allocate memory for the image:	
-	pImage=malloc(sizeof(IMAGE_S));
+	pImage=img_malloc(sizeof(IMAGE_S));
 	if(!pImage)
 		longjmp(png_jmpbuf(png_ptr), 1);
 	memset(pImage, 0, sizeof(IMAGE_S));	
@@ -115,7 +127,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	pImage->nDataFmt=pImage->nBitDepth==32?IMGFMT_A8R8G8B8:IMGFMT_R8G8B8;
 	pImage->nDataSize=pImage->nWidth*pImage->nHeight*pImage->nBitDepth/8;
 	pImage->nOrient=IMGORIENT_TOPLEFT;
-	pImage->pImage=malloc(pImage->nDataSize);
+	pImage->pImage=img_malloc(pImage->nDataSize);
 	if(!pImage->pImage)
 		longjmp(png_jmpbuf(png_ptr), 1);
 	
