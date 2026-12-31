@@ -70,7 +70,6 @@
     <None Include="..\Demo\res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="..\Demo\TexView3.reg" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\Demo\TexView3.rc">

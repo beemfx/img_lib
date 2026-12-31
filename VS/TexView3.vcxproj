@@ -152,7 +152,6 @@
     <None Include="..\Demo\res\TexView3.rc2" />
     <None Include="..\Demo\res\TexView3Doc.ico" />
     <None Include="..\Demo\res\Toolbar.bmp" />
-    <None Include="..\Demo\TexView3.reg" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\Demo\TexView3.rc" />
