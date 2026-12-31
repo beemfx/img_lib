@@ -353,7 +353,7 @@ img_bool IMG_GetPixelFilter(
 
 	nNumPix=(img_dword)pow((double)2, (double)(nSampleLevel+1));
 
-	if( nNumPix > countof(lpPixels))
+	if( nNumPix > (sizeof(lpPixels)/sizeof(lpPixels[0])))
 	{
 		return IMG_GetPixel(
 			hImage,
