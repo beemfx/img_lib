@@ -238,7 +238,6 @@ img_bool IMG_ChangePixelFmt(
 	img_byte extra)
 {
 	unsigned long r=0, g=0, b=0, a=0;
-	unsigned long newcolor=0x00000000l;
 
 	if(!color)
 		return 0;
