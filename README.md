@@ -1,0 +1,38 @@
+# img_lib
+
+A small image loading library written in C. It loads BMP, TGA, PNG, JPG and GIF
+images from a file, from memory or through callbacks.
+
+Copyright (c) 2006-2012 Blaine Myers / Beem Software.
+
+This is an archive of old code and is not maintained.
+
+## Layout
+
+| Folder | Contents |
+| --- | --- |
+| [img_lib](img_lib) | The library. Start with `img_lib.h`. |
+| [3rdParty](3rdParty) | libjpeg 6b, libpng 1.2.16, libungif and zlib. |
+| [Demo](Demo) | TexView3, a texture viewer built on the library. |
+
+**Warning:** the bundled libraries are very old and have known security holes.
+Don't use this code to open files you don't trust.
+
+## Building
+
+Open `img_lib.sln` in Visual Studio, retarget it to your installed toolset and
+build for Win32. The demo needs MFC.
+
+Set the `TEXVIEW3_OUT` environment variable to an output folder before building.
+The Release build also copies `TexView3.exe` into `dist/`.
+
+## History
+
+The code was first published on
+[SourceForge](https://sourceforge.net/projects/texview3/) in 2012, and its
+history from there is kept here. A 2015 fix for very slow image reading was
+added from the Beem.Media repository.
+
+## Licenses
+
+The libraries in `3rdParty` have their own licenses, described in their folders.

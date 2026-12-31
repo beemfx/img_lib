@@ -1,0 +1,10 @@
+# Build output. Binaries are published as GitHub releases.
+dist/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.user
+*.suo
+.vs/
