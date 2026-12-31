@@ -2,7 +2,6 @@
 	Copyright (C) 2006, Blaine Myers. */
 
 #include <string.h>
-#include <malloc.h>
 #include "img_private.h"
 
 /***************************************
@@ -230,7 +229,11 @@ img_bool TGA_ReadHeaderAndFooter(
 	lpCB->read(&pFooter->nDeveloperOffset, 4, 1, stream);
 	lpCB->read(pFooter->szSignature, 1, 18, stream);
 	/* If the file has the TRUEVISION-XFILE tag then it is a valid tga file.*/
+#if defined(_MSC_VER)
 	if(_strnicmp("TRUEVISION-XFILE.", pFooter->szSignature, 17)==0)
+#else
+	if(strncmp("TRUEVISION-XFILE.", pFooter->szSignature, 17)==0)
+#endif
 	{
 		bHasFooter=IMG_TRUE;
 		bValid=IMG_TRUE;

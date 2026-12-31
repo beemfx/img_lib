@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <memory.h>
-#include <malloc.h>
 #include <math.h>
 #include "img_lib.h"
 #include "img_private.h"
@@ -45,22 +44,35 @@ HIMG IMG_FUNC IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	HIMG hImage=IMG_NULL;
 
+	/* TGA goes after the formats that have a magic number, since it is the
+		easiest to mistake something else for.*/
 #if IMG_HAS_PNG
-	if(!hImage)
-		hImage=IMG_LoadPNGCallbacks(stream, lpCB);
+	hImage=IMG_LoadPNGCallbacks(stream, lpCB);
 #endif
 	if(!hImage)
-		hImage=IMG_LoadTGACallbacks(stream, lpCB);
-	if(!hImage)
+	{
+		lpCB->seek(stream, 0, IMG_SEEK_SET);
 		hImage=IMG_LoadBMPCallbacks(stream, lpCB);
+	}
 #if IMG_HAS_GIF
 	if(!hImage)
+	{
+		lpCB->seek(stream, 0, IMG_SEEK_SET);
 		hImage=IMG_LoadGIFCallbacks(stream, lpCB);
+	}
 #endif
 #if IMG_HAS_JPG
 	if(!hImage)
+	{
+		lpCB->seek(stream, 0, IMG_SEEK_SET);
 		hImage=IMG_LoadJPGCallbacks(stream, lpCB);
+	}
 #endif
+	if(!hImage)
+	{
+		lpCB->seek(stream, 0, IMG_SEEK_SET);
+		hImage=IMG_LoadTGACallbacks(stream, lpCB);
+	}
 		
 	lpCB->close(stream);
 	return hImage;
@@ -94,7 +106,11 @@ HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 	
 	/* Op the file and get it's size. */
 	FILE* fin=IMG_NULL;
+#if defined(_MSC_VER)
 	fopen_s(&fin, szFilename, "rb");
+#else
+	fin=fopen(szFilename, "rb");
+#endif
 	if(!fin)
 		return IMG_NULL;
 	fseek(fin, 0, SEEK_END);
@@ -131,6 +147,7 @@ HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 	return hTemp;
 }
 
+#if defined(_MSC_VER)
 HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 {
 	img_dword nSize=0, nRead=0;
@@ -175,6 +192,7 @@ HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 		to test here. */
 	return hTemp;
 }
+#endif /*_MSC_VER*/
 
 img_bool IMG_FUNC IMG_Delete(HIMG hImage)
 {
@@ -280,8 +298,8 @@ img_bool IMG_ChangePixelFmt(
 		r=((*color)&0x000000FF)>>0;
 		break;
 	case IMGFMT_PALETTE:
+	default:
 		return 0;
-		break;
 	}
 
 	switch(newdepth)
@@ -308,6 +326,8 @@ img_bool IMG_ChangePixelFmt(
 		case IMGFMT_A8B8G8R8:
 			*color=(a<<24)|(b<<16)|(g<<8)|(r<<0);
 			break;
+		default:
+			return 0;
 	}
 	return 1;
 }
@@ -513,6 +533,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 		nDestBitDepth=16;
 		break;
 	case IMGFMT_R8G8B8:
+	case IMGFMT_B8G8R8:
 		nDestBitDepth=24;
 		break;
 	case IMGFMT_A8B8G8R8:

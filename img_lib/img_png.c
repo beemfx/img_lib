@@ -14,12 +14,12 @@ typedef struct _png_io
 	IMG_CALLBACKS* pCB;
 }png_io, *png_io_ptr;
 
-void user_error_fn(png_structp png_ptr, png_const_charp error_msg)
+static void user_error_fn(png_structp png_ptr, png_const_charp error_msg)
 {
 	//OutputDebugStringA(error_msg);
 	//OutputDebugStringA("\n");
 }
-void user_warning_fn(png_structp png_ptr, png_const_charp warning_msg)
+static void user_warning_fn(png_structp png_ptr, png_const_charp warning_msg)
 {
 	//We don't care...
 }
@@ -34,7 +34,7 @@ static void user_free(png_structp png_ptr, png_voidp pMemory)
 	img_free(pMemory);
 }
 
-void user_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
+static void user_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
 {
 	png_io_ptr pio=(png_io_ptr)png_get_io_ptr(png_ptr);
 	if(!pio)
@@ -51,11 +51,17 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	png_io io_ptr={IMG_NULL, IMG_NULL};
 	
 	img_dword i=0;
+	img_byte signature[8];
 	//The img_lib stuff;
 	IMAGE_S* pImage=IMG_NULL;
 
 
+	//Check the signature first, so libpng only sees PNG files.
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
+	if(lpCB->read(signature, 1, sizeof(signature), stream)!=sizeof(signature) || png_sig_cmp(signature, 0, sizeof(signature)))
+		return IMG_NULL;
+	lpCB->seek(stream, 0, IMG_SEEK_SET);
+
 	//Create the png_struct.
 	png_ptr = png_create_read_struct_2(
 		PNG_LIBPNG_VER_STRING, 

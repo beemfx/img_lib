@@ -121,4 +121,4 @@ typedef struct _IMG_DESC{
 	IMGFMT   PaletteFormat;
 }IMG_DESC, *PIMG_DESC;
 
-#endif __IMG_LIB_TYPES_H__
+#endif /*__IMG_LIB_TYPES_H__*/

@@ -1,4 +1,3 @@
-#include <malloc.h>
 #include <memory.h>
 #include "img_private.h"
 

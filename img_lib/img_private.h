@@ -48,4 +48,4 @@ img_int img_file_seek(img_void* stream, img_long offset, img_int origin);
 img_long img_file_tell(img_void* stream);
 img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void* stream);
 
-#endif __IMG_PRIVATE_H__
+#endif /*__IMG_PRIVATE_H__*/
