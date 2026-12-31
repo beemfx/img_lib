@@ -16,8 +16,8 @@ typedef struct _png_io
 
 static void user_error_fn(png_structp png_ptr, png_const_charp error_msg)
 {
-	//OutputDebugStringA(error_msg);
-	//OutputDebugStringA("\n");
+	/* This must not return, or libpng prints the error itself. */
+	png_longjmp(png_ptr, 1);
 }
 static void user_warning_fn(png_structp png_ptr, png_const_charp warning_msg)
 {
@@ -37,9 +37,8 @@ static void user_free(png_structp png_ptr, png_voidp pMemory)
 static void user_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
 {
 	png_io_ptr pio=(png_io_ptr)png_get_io_ptr(png_ptr);
-	if(!pio)
-		return;
-	pio->pCB->read((img_void*)data, 1, (img_uint)length, pio->file);
+	if(!pio || pio->pCB->read((img_void*)data, 1, (img_uint)length, pio->file)!=(img_uint)length)
+		png_error(png_ptr, "The file ends early.");
 }
 
 
@@ -53,7 +52,10 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	img_dword i=0;
 	img_byte signature[8];
 	//The img_lib stuff:
-	IMAGE_S* pImage=IMG_NULL;
+	/* Volatile, since it changes after setjmp and is used if longjmp is called. */
+	IMAGE_S* volatile pImage=IMG_NULL;
+	png_uint_32 nWidth=0, nHeight=0;
+	img_dword nBytesPerPixel=0;
 
 
 	//Check the signature first, so libpng only sees PNG files.
@@ -82,8 +84,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 			&png_ptr,
 			(png_infopp)NULL, 
 			(png_infopp)NULL);
-			
-		IMG_SAFE_FREE(pImage);
+
 		return IMG_NULL;
 	}
 	//If the png reading functions fail at
@@ -112,8 +113,11 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	//png_set_read_user_chunk_fn(png_ptr, &io_ptr, user_read_data);
 	//png_set_sig_bytes(png_ptr, 0);
 	
-	//Get the image dimensions:
-	
+#ifdef PNG_SET_USER_LIMITS_SUPPORTED
+	/* Images are limited to 65535 pixels wide and tall. */
+	png_set_user_limits(png_ptr, 0xFFFF, 0xFFFF);
+#endif
+
 	//Start reading the image:
 	//png_read_info(png_ptr, info_ptr);
 	//We won't support 64 bit images and we'll reverse the color components.
@@ -123,16 +127,24 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	
 	
 	
-	//Allocate memory for the image:	
+	/* Check that the image fits, and that its size fits in 32 bits. */
+	nWidth=png_get_image_width(png_ptr, info_ptr);
+	nHeight=png_get_image_height(png_ptr, info_ptr);
+	nBytesPerPixel=png_get_channels(png_ptr, info_ptr);
+	if(nWidth>0xFFFF || nHeight>0xFFFF ||
+		(img_dword)nWidth*nHeight>0xFFFFFFFFUL/nBytesPerPixel)
+		longjmp(png_jmpbuf(png_ptr), 1);
+
+	//Allocate memory for the image:
 	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
 	if(!pImage)
 		longjmp(png_jmpbuf(png_ptr), 1);
 	memset(pImage, 0, sizeof(IMAGE_S));	
-	pImage->nWidth=(img_word)png_get_image_width(png_ptr, info_ptr);
-	pImage->nHeight=(img_word)png_get_image_height(png_ptr, info_ptr);
+	pImage->nWidth=(img_word)nWidth;
+	pImage->nHeight=(img_word)nHeight;
 	pImage->nBitDepth=(img_byte)png_get_bit_depth(png_ptr, info_ptr)*png_get_channels(png_ptr, info_ptr);
 	pImage->nDataFmt=pImage->nBitDepth==32?IMGFMT_A8R8G8B8:IMGFMT_R8G8B8;
-	pImage->nDataSize=pImage->nWidth*pImage->nHeight*pImage->nBitDepth/8;
+	pImage->nDataSize=(img_dword)nWidth*nHeight*nBytesPerPixel;
 	pImage->nOrient=IMGORIENT_TOPLEFT;
 	pImage->pImage=img_malloc(pImage->nDataSize);
 	if(!pImage->pImage)
@@ -140,7 +152,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	
 	{
 	png_bytepp row_pointers=png_get_rows(png_ptr, info_ptr);
-	img_dword row_length=pImage->nWidth*pImage->nBitDepth/8;
+	img_dword row_length=(img_dword)nWidth*nBytesPerPixel;
 	for(i=0; i<pImage->nHeight; i++)
 	{
 		memcpy((img_byte*)pImage->pImage+i*row_length, row_pointers[i], row_length);

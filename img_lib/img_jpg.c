@@ -10,6 +10,7 @@
 #include <string.h>
 #include <setjmp.h>
 #include <jpeglib.h>
+#include <jerror.h>
 
 #define JPG_BUFFER_SIZE 4096
 
@@ -37,6 +38,13 @@ static void jpg_output_message(j_common_ptr cinfo)
 	(void)cinfo; /* A library shouldn't be printing anything. */
 }
 
+/* Warnings are ignored, except the one saying that image data is missing. */
+static void jpg_emit_message(j_common_ptr cinfo, int msg_level)
+{
+	if(msg_level<0 && cinfo->err->msg_code==JWRN_HIT_MARKER)
+		jpg_error_exit(cinfo);
+}
+
 static void jpg_init_source(j_decompress_ptr cinfo)
 {
 	(void)cinfo;
@@ -49,10 +57,8 @@ static boolean jpg_fill_input_buffer(j_decompress_ptr cinfo)
 
 	if(nRead==0)
 	{
-		/* Out of data, so supply an end of image marker. */
-		src->buffer[0]=(JOCTET)0xFF;
-		src->buffer[1]=(JOCTET)JPEG_EOI;
-		nRead=2;
+		/* The file is truncated. This doesn't return. */
+		jpg_error_exit((j_common_ptr)cinfo);
 	}
 
 	src->pub.next_input_byte=src->buffer;
@@ -100,6 +106,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	cinfo.err=jpeg_std_error(&err.pub);
 	err.pub.error_exit=jpg_error_exit;
 	err.pub.output_message=jpg_output_message;
+	err.pub.emit_message=jpg_emit_message;
 
 	//libjpeg jumps back here if it fails.
 	if(setjmp(err.mark))
@@ -123,6 +130,9 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	cinfo.src=&src.pub;
 
 	jpeg_read_header(&cinfo, TRUE);
+	/* The size of the decoded image must fit in 32 bits. */
+	if((img_dword)cinfo.image_width*cinfo.image_height>0xFFFFFFFFUL/3)
+		longjmp(err.mark, 1);
 	cinfo.out_color_space=JCS_RGB;
 	jpeg_start_decompress(&cinfo);
 
@@ -130,7 +140,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	pImage->nDataFmt=IMGFMT_B8G8R8; //The RGB image format for JPEGs is backwards; it is B8G8R8 in the img_lib format.
 	pImage->nWidth=(img_word)cinfo.output_width;
 	pImage->nHeight=(img_word)cinfo.output_height;
-	pImage->nDataSize=pImage->nWidth*pImage->nHeight*3;
+	pImage->nDataSize=(img_dword)pImage->nWidth*pImage->nHeight*3;
 	pImage->nOrient=IMGORIENT_TOPLEFT;
 	pImage->pImage=img_malloc(pImage->nDataSize);
 

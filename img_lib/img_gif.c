@@ -47,9 +47,12 @@ static HIMG gif_to_image(const GifFileType* pGifFile)
 	pImage->nOrient=IMGORIENT_TOPLEFT;
 	pImage->nPaletteBitDepth=24;
 	pImage->nPaletteFmt=IMGFMT_B8G8R8;
-	pImage->nPaletteEntries=(img_word)pCM->ColorCount;
-	pImage->nPaletteSize=pImage->nPaletteEntries*pImage->nPaletteBitDepth/8;
-	pImage->nDataSize=pImage->nWidth*pImage->nHeight*pImage->nBitDepth/8;
+	/* A pixel can have a value past the end of the color map, so there is an
+		entry for every value. Those the file doesn't supply are black.*/
+	pImage->nPaletteEntries=256;
+	pImage->nPaletteSize=256*sizeof(GifColorType);
+	/* giflib rejects images with more than INT_MAX pixels. */
+	pImage->nDataSize=(img_dword)pImage->nWidth*pImage->nHeight;
 	pImage->pImage=img_malloc(pImage->nDataSize);
 	pImage->pPalette=img_malloc(pImage->nPaletteSize);
 
@@ -59,7 +62,9 @@ static HIMG gif_to_image(const GifFileType* pGifFile)
 		return IMG_NULL;
 	}
 
-	memcpy(pImage->pPalette, pCM->Colors, pImage->nPaletteSize);
+	memset(pImage->pPalette, 0, pImage->nPaletteSize);
+	memcpy(pImage->pPalette, pCM->Colors,
+		(pCM->ColorCount<256?pCM->ColorCount:256)*sizeof(GifColorType));
 	//giflib has already de-interlaced the image.
 	memcpy(pImage->pImage, pFrame->RasterBits, pImage->nDataSize);
 	return pImage;
