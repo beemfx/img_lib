@@ -273,6 +273,12 @@ img_bool IMG_ChangePixelFmt(
 		g=((*color)&0x0000FF00)>>8;
 		r=((*color)&0x000000FF)>>0;
 		break;
+	case IMGFMT_A8B8G8R8:
+		a=((*color)&0xFF000000)>>24;
+		b=((*color)&0x00FF0000)>>16;
+		g=((*color)&0x0000FF00)>>8;
+		r=((*color)&0x000000FF)>>0;
+		break;
 	case IMGFMT_PALETTE:
 		return 0;
 		break;
@@ -299,6 +305,7 @@ img_bool IMG_ChangePixelFmt(
 			*color=(a<<24)|(r<<16)|(g<<8)|(b<<0);
 			break;
 		case IMGFMT_B8G8R8:
+		case IMGFMT_A8B8G8R8:
 			*color=(a<<24)|(b<<16)|(g<<8)|(r<<0);
 			break;
 	}
@@ -508,7 +515,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 	case IMGFMT_R8G8B8:
 		nDestBitDepth=24;
 		break;
-	case IMGFMT_R8G8B8A8:
+	case IMGFMT_A8B8G8R8:
 	case IMGFMT_A8R8G8B8:
 		nDestBitDepth=32;
 		break;
