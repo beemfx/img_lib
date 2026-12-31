@@ -30,19 +30,19 @@ typedef struct _TGAHEADER{
 /*********************************************
 	Prototypes for some private TGA functions.
 *********************************************/
-img_bool TGA_ReadHeader(
+static img_bool TGA_ReadHeader(
 	img_void* stream,
 	IMG_CALLBACKS* lpCB,
 	TGAHEADER* pHeader);
 
-img_bool TGA_ReadRLEData(
+static img_bool TGA_ReadRLEData(
 	img_void* stream,
 	IMG_CALLBACKS* lpCB,
 	IMAGE_S* lpImage);
 
-img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage);
+static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage);
 
-void TGA_FixEmptyAlpha(IMAGE_S* lpImage);
+static void TGA_FixEmptyAlpha(IMAGE_S* lpImage);
 
 HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
@@ -236,7 +236,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	the header is checked, as well as whether the file is big enough to hold
 	the image it describes. Returns IMG_TRUE if the file can be loaded as a
 	TGA file, otherwise IMG_FALSE.*/
-img_bool TGA_ReadHeader(
+static img_bool TGA_ReadHeader(
 	img_void* stream,
 	IMG_CALLBACKS* lpCB,
 	TGAHEADER* pHeader)
@@ -343,7 +343,7 @@ img_bool TGA_ReadHeader(
 /* TGA_ReadRLEData reads RLE data out of the file, decompressing it as it goes
 	along. lpImage->pImage needs to be allocated to lpImage->nDataSize bytes.
 	Returns IMG_FALSE if the data ends early or does not fit in the image.*/
-img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage)
+static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage)
 {
 	img_byte* pDest=(img_byte*)lpImage->pImage;
 	img_byte pPixel[4];
@@ -389,7 +389,7 @@ img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage
 /* TGA_ExpandGrayscale replaces the 8 bit grayscale data in lpImage with 24 bit
 	RGB data. Returns IMG_FALSE, leaving the image as it was, if there isn't
 	enough memory.*/
-img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
+static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 {
 	const img_byte* pGray=(const img_byte*)lpImage->pImage;
 	img_dword nPixels=lpImage->nDataSize;
@@ -417,7 +417,7 @@ img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 	Some programs write such files, declaring no alpha bits, and they would
 	otherwise be completely transparent. Only call this when the header declares
 	no alpha bits.*/
-void TGA_FixEmptyAlpha(IMAGE_S* lpImage)
+static void TGA_FixEmptyAlpha(IMAGE_S* lpImage)
 {
 	img_byte* pData=(img_byte*)lpImage->pImage;
 	img_dword i=0;

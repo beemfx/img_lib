@@ -36,18 +36,18 @@ typedef struct _bmp_color_s{
 
 
 /* Function prototypes for bitmap files.*/
-img_bool BMP_ReadHeaders(
+static img_bool BMP_ReadHeaders(
 	void* stream, 
 	IMG_CALLBACKS* lpCB, 
 	bmp_header_s* pHeader, 
 	bmp_info_header_s* pIH);
 
-img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
-img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
-img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
-img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
-img_bool BMP_DecodeRLE8(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
-img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
+static img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
+static img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
+static img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
+static img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
+static img_bool BMP_DecodeRLE8(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
+static img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage);
 
 /* The loading function.*/
 HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
@@ -210,7 +210,7 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 
 /* BMP_ReadHeaders reads the headers, returns IMG_FALSE if the data read
 	is not a valid bitmap file.*/
-img_bool BMP_ReadHeaders(
+static img_bool BMP_ReadHeaders(
 	img_void* stream, 
 	IMG_CALLBACKS* lpCB, 
 	bmp_header_s* pHeader, 
@@ -270,7 +270,7 @@ img_bool BMP_ReadHeaders(
 	they assume that the file pointer for stream is at the beginning
 	of the data.  Note that images with a bitdepth less than 8 are
 	converted to 8 bit.*/
-img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
+static img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
 	img_dword i=0, nOffset=0;
 	
@@ -304,7 +304,7 @@ img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImag
 }
 
 
-img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
+static img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
 	img_dword i=0, nOffset=0;
 	
@@ -343,7 +343,7 @@ img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 
 //The following code is not solid and could easily cause a crash if
 //corrupted data is input.
-img_bool BMP_DecodeRLE8(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
+static img_bool BMP_DecodeRLE8(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
 	img_byte* pDest=(img_byte*)lpImage->pImage;
 	img_byte nCount=0, nCode=0;
@@ -401,7 +401,7 @@ img_bool BMP_DecodeRLE8(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 }
 
 
-img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
+static img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
 	img_dword i=0, j=0, nOffset=0;
 	
@@ -461,7 +461,7 @@ img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 	return IMG_TRUE;
 }
 
-img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
+static img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
 	img_byte* pDest=(img_byte*)lpImage->pImage;
 	img_byte nCount=0, nCode=0;
@@ -524,7 +524,7 @@ img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 	return IMG_TRUE;
 }
 
-img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
+static img_bool BMP_Read1BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
 	img_dword i=0, j=0, nOffset=0;
 	

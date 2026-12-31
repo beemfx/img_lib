@@ -230,7 +230,7 @@ img_bool IMG_FUNC IMG_GetPalette(
 #define IMG_scale_float(value, scale) (long)(((float)value)*(scale))
 #define IMG_scale_int(value, scale) (long)((((long)value)*(scale))
 
-img_bool IMG_ChangePixelFmt(
+static img_bool IMG_ChangePixelFmt(
 	unsigned long* color, 
 	IMGFMT prevdepth, 
 	IMGFMT newdepth, 
@@ -331,7 +331,7 @@ img_bool IMG_ChangePixelFmt(
 	return 1;
 }
 
-int IMG_GetPixel(
+static int IMG_GetPixel(
 	HIMG hImage,
 	unsigned long* lpPix,
 	img_long x,
@@ -401,7 +401,7 @@ int IMG_GetPixel(
 }
 
 
-img_bool IMG_GetPixelFilter(
+static img_bool IMG_GetPixelFilter(
 	HIMG hImage,
 	unsigned short nSampleLevel,
 	unsigned long* lpPix,
