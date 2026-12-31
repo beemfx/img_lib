@@ -42,6 +42,8 @@ img_bool TGA_ReadRLEData(
 
 img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage);
 
+void TGA_FixEmptyAlpha(IMAGE_S* lpImage);
+
 HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	IMAGE_S* lpImage=NULL;
@@ -49,6 +51,9 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	char szImageID[255];
 	img_dword nEntrySize=0;
 	img_dword nFileColors=0;
+	img_dword nSkip=0;
+	img_dword nChunk=0;
+	img_bool bColorMapped=IMG_FALSE;
 
 	if(!stream || !lpCB)
 		return NULL;
@@ -72,6 +77,10 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	//Copy the data into our image structure.
 	lpImage->nWidth=Header.nWidth;
 	lpImage->nHeight=Header.nHeight;
+	/* 15 bit pixels are stored the same way as 16 bit ones. */
+	if(Header.nBitsPerPixel==15)
+		Header.nBitsPerPixel=16;
+	bColorMapped=Header.nImageType==1 || Header.nImageType==9;
 	lpImage->nBitDepth=Header.nBitsPerPixel;
 	lpImage->nOrient=(IMGORIENT)TGA_IMAGE_ORIGIN(Header.nImageDesc);
 	lpImage->nDataSize=(img_dword)Header.nWidth*Header.nHeight*(Header.nBitsPerPixel/8);
@@ -84,10 +93,12 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	}
 
 	// Now read the color map data if it exists.
-	if(Header.nColorMapType)
+	if(bColorMapped)
 	{
 		/* Make room for every value a pixel can have, so that no pixel can
 			refer past the end. Colors the file doesn't supply are zero.*/
+		if(Header.nCMEntrySize==15)
+			Header.nCMEntrySize=16;
 		nEntrySize=Header.nCMEntrySize/8;
 		nFileColors=Header.nNumCMEntries*nEntrySize;
 		lpImage->nPaletteBitDepth=Header.nCMEntrySize;
@@ -110,6 +121,21 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		{
 			IMG_Delete(lpImage);
 			return IMG_NULL;
+		}
+	}
+	else if(Header.nColorMapType)
+	{
+		/* Other image types may carry a color map they don't use. */
+		nSkip=(img_dword)Header.nNumCMEntries*((Header.nCMEntrySize+7)/8);
+		while(nSkip)
+		{
+			nChunk=nSkip<sizeof(szImageID)?nSkip:(img_dword)sizeof(szImageID);
+			if(lpCB->read(szImageID, 1, nChunk, stream)!=nChunk)
+			{
+				IMG_Delete(lpImage);
+				return IMG_NULL;
+			}
+			nSkip-=nChunk;
 		}
 	}
 
@@ -182,6 +208,10 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		break;
 	}
 
+	/* The low bits of the descriptor give the number of alpha bits. */
+	if(Header.nBitsPerPixel==32 && !(Header.nImageDesc&0x0F))
+		TGA_FixEmptyAlpha(lpImage);
+
 	/* There is no grayscale pixel format, so expand it to RGB. */
 	if(Header.nImageType==3 || Header.nImageType==11)
 	{
@@ -253,16 +283,25 @@ img_bool TGA_ReadHeader(
 		if(!pHeader->nNumCMEntries ||
 			pHeader->nFirstCMIndex+pHeader->nNumCMEntries>256)
 			return IMG_FALSE;
-		if(pHeader->nCMEntrySize!=16 &&
+		if(pHeader->nCMEntrySize!=15 &&
+			pHeader->nCMEntrySize!=16 &&
 			pHeader->nCMEntrySize!=24 &&
 			pHeader->nCMEntrySize!=32)
 			return IMG_FALSE;
 		break;
 	case 2: /* True color. */
 	case 10:
-		if(pHeader->nColorMapType!=0)
+		if(pHeader->nColorMapType>1)
 			return IMG_FALSE;
-		if(pHeader->nBitsPerPixel!=16 &&
+		/* A color map is allowed, but its entries must make sense. */
+		if(pHeader->nColorMapType==1 &&
+			pHeader->nCMEntrySize!=15 &&
+			pHeader->nCMEntrySize!=16 &&
+			pHeader->nCMEntrySize!=24 &&
+			pHeader->nCMEntrySize!=32)
+			return IMG_FALSE;
+		if(pHeader->nBitsPerPixel!=15 &&
+			pHeader->nBitsPerPixel!=16 &&
 			pHeader->nBitsPerPixel!=24 &&
 			pHeader->nBitsPerPixel!=32)
 			return IMG_FALSE;
@@ -277,7 +316,7 @@ img_bool TGA_ReadHeader(
 	}
 
 	/* The size of the decoded image must fit in 32 bits. */
-	nBytesPerPixel=pHeader->nBitsPerPixel/8;
+	nBytesPerPixel=(pHeader->nBitsPerPixel+7)/8;
 	nPixels=(img_dword)pHeader->nWidth*pHeader->nHeight;
 	if(nPixels>0xFFFFFFFFUL/nBytesPerPixel)
 		return IMG_FALSE;
@@ -288,7 +327,7 @@ img_bool TGA_ReadHeader(
 
 	nDataOffset=18+pHeader->nIDSize;
 	if(pHeader->nColorMapType)
-		nDataOffset+=(img_dword)pHeader->nNumCMEntries*(pHeader->nCMEntrySize/8);
+		nDataOffset+=(img_dword)pHeader->nNumCMEntries*((pHeader->nCMEntrySize+7)/8);
 	if(nDataOffset>(img_dword)nFileSize)
 		return IMG_FALSE;
 	nAvailable=(img_dword)nFileSize-nDataOffset;
@@ -371,4 +410,24 @@ img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 	lpImage->nPaletteFmt=IMGFMT_NONE;
 
 	return IMG_TRUE;
+}
+
+
+/* TGA_FixEmptyAlpha makes a 32 bit image opaque if every alpha value is zero.
+	Some programs write such files, declaring no alpha bits, and they would
+	otherwise be completely transparent. Only call this when the header declares
+	no alpha bits.*/
+void TGA_FixEmptyAlpha(IMAGE_S* lpImage)
+{
+	img_byte* pData=(img_byte*)lpImage->pImage;
+	img_dword i=0;
+
+	for(i=3; i<lpImage->nDataSize; i+=4)
+	{
+		if(pData[i])
+			return;
+	}
+
+	for(i=3; i<lpImage->nDataSize; i+=4)
+		pData[i]=255;
 }
