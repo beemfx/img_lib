@@ -154,14 +154,14 @@
     <None Include="..\Demo\res\Toolbar.bmp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="..\Demo\TexView3.rc" />
+    <ResourceCompile Include="..\Demo\res\TexView3.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties RESOURCE_FILE="..\Demo\TexView3.rc" />
+      <UserProperties RESOURCE_FILE="..\Demo\res\TexView3.rc" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>
