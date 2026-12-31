@@ -7,8 +7,8 @@ Copyright (c) 2006-2012 Blaine Myers / Beem Software.
 
 This is an archive of old code and is not maintained.
 
-The library is almost ANSI C. The exception is that its functions are explicitly
-declared `__cdecl`, which may be specific to Microsoft compilers.
+The library uses Microsoft-specific features, such as `__cdecl` and `_wfopen_s`,
+so other compilers may need changes to build it.
 
 ## Download
 
