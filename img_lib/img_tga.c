@@ -64,7 +64,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		return NULL;
 
 
-	lpImage=img_malloc(sizeof(IMAGE_S));
+	lpImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
 	if(!lpImage)
 		return IMG_NULL;
 
@@ -85,7 +85,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	lpImage->nHeight=Header.nHeight;
 	lpImage->nBitDepth=Header.nBitsPerPixel;
 	lpImage->nPaletteBitDepth=Header.nCMEntrySize;
-	lpImage->nOrient=TGA_IMAGE_ORIGIN(Header.nImageDesc);
+	lpImage->nOrient=(IMGORIENT)TGA_IMAGE_ORIGIN(Header.nImageDesc);
 	lpImage->nPaletteEntries=Header.nNumCMEntries;
 	lpImage->nDataSize=Header.nWidth*Header.nHeight*Header.nBitsPerPixel/8;
 	lpImage->nPaletteSize=Header.nNumCMEntries*Header.nCMEntrySize/8;

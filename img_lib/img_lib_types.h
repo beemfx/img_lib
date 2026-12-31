@@ -16,7 +16,7 @@ typedef unsigned int   img_uint;
 typedef signed int     img_int;
 typedef void           img_void;
 typedef char           img_char;
-typedef unsigned short img_wchar;
+typedef wchar_t        img_wchar;
 
 /* A few definitions. */
 #define IMG_TRUE  (1)

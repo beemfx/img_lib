@@ -67,7 +67,7 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!BMP_ReadHeaders(stream, lpCB, &Header, &InfoHeader))
 		return IMG_FALSE;
 
-	lpImage=img_malloc(sizeof(IMAGE_S));
+	lpImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
 
 	if(!lpImage)
 		return IMG_NULL;
@@ -346,7 +346,7 @@ img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 //corrupted data is input.
 img_bool BMP_DecodeRLE8(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
-	img_byte* pDest=lpImage->pImage;
+	img_byte* pDest=(img_byte*)lpImage->pImage;
 	img_byte nCount=0, nCode=0;
 	img_dword i=0;
 	img_word nLine=0;
@@ -464,7 +464,7 @@ img_bool BMP_Read4BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage
 
 img_bool BMP_DecodeRLE4(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
-	img_byte* pDest=lpImage->pImage;
+	img_byte* pDest=(img_byte*)lpImage->pImage;
 	img_byte nCount=0, nCode=0;
 	img_dword i=0;
 	img_word nLine=0;

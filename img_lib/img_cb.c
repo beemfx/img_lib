@@ -12,7 +12,7 @@ typedef struct _img_file{
 
 img_void* img_file_open(img_void* pData, img_dword nSize)
 {
-	img_file* pFile=img_malloc(sizeof(img_file));
+	img_file* pFile=(img_file*)img_malloc(sizeof(img_file));
 	if(!pFile)
 		return IMG_NULL;
 		
@@ -24,7 +24,7 @@ img_void* img_file_open(img_void* pData, img_dword nSize)
 }
 img_int img_file_close(img_void* stream)
 {
-	img_file* pFile=stream;
+	img_file* pFile=(img_file*)stream;
 	/* It isn't necessary to free pFile->nData.
 		becase that data should be freed elsewhere.*/
 	if(pFile)img_free(pFile);
@@ -33,7 +33,7 @@ img_int img_file_close(img_void* stream)
 
 img_int img_file_seek(img_void* stream, img_long offset, img_int origin)
 {
-	img_file* pFile=stream;
+	img_file* pFile=(img_file*)stream;
 	if(!pFile)
 		return 0;
 	switch(origin)
@@ -55,7 +55,7 @@ img_int img_file_seek(img_void* stream, img_long offset, img_int origin)
 
 img_long img_file_tell(img_void* stream)
 {
-	img_file* pFile=stream;
+	img_file* pFile=(img_file*)stream;
 	if(!pFile)
 		return 0;
 	return pFile->nPointer;
@@ -65,7 +65,7 @@ img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void
 {
 	img_dword nBytesToRead=0;
 	
-	img_file* pFile=stream;
+	img_file* pFile=(img_file*)stream;
 	if(!pFile)
 		return 0;
 		

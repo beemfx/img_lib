@@ -36,7 +36,7 @@ static void user_free(png_structp png_ptr, png_voidp pMemory)
 
 void user_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
 {
-	png_io_ptr pio=png_get_io_ptr(png_ptr);
+	png_io_ptr pio=(png_io_ptr)png_get_io_ptr(png_ptr);
 	if(!pio)
 		return;
 	pio->pCB->read((img_void*)data, 1, (img_uint)length, pio->file);
@@ -117,7 +117,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	
 	
 	//Allocate memory for the image:	
-	pImage=img_malloc(sizeof(IMAGE_S));
+	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
 	if(!pImage)
 		longjmp(png_jmpbuf(png_ptr), 1);
 	memset(pImage, 0, sizeof(IMAGE_S));	

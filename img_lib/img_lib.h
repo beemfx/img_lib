@@ -27,8 +27,8 @@ extern "C"{
 img_bool IMG_FUNC IMG_SetAllocator(IMG_MALLOC_PROC pMalloc, IMG_FREE_PROC pFree);
 
 HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize);
-HIMG IMG_FUNC IMG_OpenA(img_char* szFilename);
-HIMG IMG_FUNC IMG_OpenW(img_wchar* szFilename);
+HIMG IMG_FUNC IMG_OpenA(const img_char* szFilename);
+HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename);
 img_bool IMG_FUNC IMG_Delete(HIMG hImage);
 
 #ifdef _UNICODE

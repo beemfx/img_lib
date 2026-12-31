@@ -49,6 +49,10 @@ The files in `3rdParty/config` hold the settings headers that libpng and
 libjpeg-turbo would otherwise generate. Regenerate them after updating either
 submodule.
 
+The sources compile as C or C++, so you can add them to a C++ project as they
+are. The public functions have C linkage either way. The third-party libraries
+are still built as C.
+
 ### Memory
 
 The library uses `malloc` and `free` unless you give it something else. Call

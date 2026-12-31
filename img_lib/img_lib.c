@@ -86,7 +86,7 @@ HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
 	return IMG_OpenCallbacks(pFile, &cb);
 }
 
-HIMG IMG_FUNC IMG_OpenA(char* szFilename)
+HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 {
 	img_dword nSize=0, nRead=0;
 	img_void* buffer=IMG_NULL;
@@ -131,7 +131,7 @@ HIMG IMG_FUNC IMG_OpenA(char* szFilename)
 	return hTemp;
 }
 
-HIMG IMG_FUNC IMG_OpenW(img_wchar* szFilename)
+HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 {
 	img_dword nSize=0, nRead=0;
 	img_void* buffer=IMG_NULL;
@@ -313,9 +313,9 @@ int IMG_GetPixel(
 	IMGFMT Format,
 	unsigned char nExtra)
 {
-	IMAGE_S* lpImage=hImage;
+	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 	IMGORIENT nSrcOrient=lpImage->nOrient;//lpImage?TGA_IMAGE_ORIGIN(lpImage->Header.nImageDesc):0;
-	IMGFMT nSrcFormat=0;
+	IMGFMT nSrcFormat=IMGFMT_UNKNOWN;
 	unsigned short iHeight=0, iWidth=0;
 	unsigned long nSource=0;
 	unsigned long nSourceColor=0, nSourceCMEntry=0;
@@ -587,7 +587,7 @@ img_bool IMG_FUNC IMG_GetDesc(
 	HIMG hImage, 
 	IMG_DESC* lpDescript)
 {
-	IMAGE_S* lpImage=hImage;
+	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 	if(!lpImage || !lpDescript)
 		return 0;
 
