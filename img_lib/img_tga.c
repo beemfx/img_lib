@@ -47,6 +47,8 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	IMAGE_S* lpImage=NULL;
 	TGAHEADER Header;
 	char szImageID[255];
+	img_dword nEntrySize=0;
+	img_dword nFileColors=0;
 
 	if(!stream || !lpCB)
 		return NULL;
@@ -71,45 +73,51 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	lpImage->nWidth=Header.nWidth;
 	lpImage->nHeight=Header.nHeight;
 	lpImage->nBitDepth=Header.nBitsPerPixel;
-	lpImage->nPaletteBitDepth=Header.nCMEntrySize;
 	lpImage->nOrient=(IMGORIENT)TGA_IMAGE_ORIGIN(Header.nImageDesc);
-	lpImage->nPaletteEntries=Header.nNumCMEntries;
 	lpImage->nDataSize=(img_dword)Header.nWidth*Header.nHeight*(Header.nBitsPerPixel/8);
-	lpImage->nPaletteSize=Header.nNumCMEntries*Header.nCMEntrySize/8;
 
-	
-	// We assume a valid file now and read the ID.
-	lpCB->seek(stream, 18, IMG_SEEK_SET);
-
-	lpCB->read(
-		szImageID,
-		1,
-		Header.nIDSize,
-		stream);
+	// The header has been read, so the image ID is next.
+	if(lpCB->read(szImageID, 1, Header.nIDSize, stream)!=Header.nIDSize)
+	{
+		IMG_Delete(lpImage);
+		return IMG_NULL;
+	}
 
 	// Now read the color map data if it exists.
 	if(Header.nColorMapType)
 	{
-		lpImage->pPalette=img_malloc(lpImage->nPaletteEntries*lpImage->nPaletteBitDepth/8);
-		if(lpImage->pPalette==IMG_NULL)
+		/* Make room for every value a pixel can have, so that no pixel can
+			refer past the end. Colors the file doesn't supply are zero.*/
+		nEntrySize=Header.nCMEntrySize/8;
+		nFileColors=Header.nNumCMEntries*nEntrySize;
+		lpImage->nPaletteBitDepth=Header.nCMEntrySize;
+		lpImage->nPaletteEntries=256;
+		lpImage->nPaletteSize=256*nEntrySize;
+		lpImage->pPalette=img_malloc(lpImage->nPaletteSize);
+		if(!lpImage->pPalette)
 		{
-			img_free(lpImage);
-			return NULL;
+			IMG_Delete(lpImage);
+			return IMG_NULL;
 		}
+		memset(lpImage->pPalette, 0, lpImage->nPaletteSize);
 
-		lpCB->read(
-			lpImage->pPalette,
-			1, 
-			lpImage->nPaletteEntries*lpImage->nPaletteBitDepth/8,
-			stream);
+		/* The colors in the file start at the first color map index. */
+		if(lpCB->read(
+			(img_byte*)lpImage->pPalette+Header.nFirstCMIndex*nEntrySize,
+			1,
+			nFileColors,
+			stream)!=nFileColors)
+		{
+			IMG_Delete(lpImage);
+			return IMG_NULL;
+		}
 	}
 
 	// Read the image data.
 	lpImage->pImage=img_malloc(lpImage->nDataSize);
 	if(!lpImage->pImage)
 	{
-		IMG_SAFE_FREE(lpImage->pPalette);
-		IMG_SAFE_FREE(lpImage);
+		IMG_Delete(lpImage);
 		return IMG_NULL;
 	}
 	// Read the data.  If the data is compressed we need to decode.
@@ -123,11 +131,15 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	}
 	else
 	{
-		lpCB->read(
+		if(lpCB->read(
 			lpImage->pImage,
 			1,
 			lpImage->nDataSize,
-			stream);
+			stream)!=lpImage->nDataSize)
+		{
+			IMG_Delete(lpImage);
+			return IMG_NULL;
+		}
 	}
 
 	switch(Header.nBitsPerPixel)
@@ -357,10 +369,6 @@ img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 	lpImage->nBitDepth=24;
 	lpImage->nDataFmt=IMGFMT_R8G8B8;
 	lpImage->nPaletteFmt=IMGFMT_NONE;
-	/* Grayscale files have no color map, whatever the header says. */
-	lpImage->nPaletteBitDepth=0;
-	lpImage->nPaletteEntries=0;
-	lpImage->nPaletteSize=0;
 
 	return IMG_TRUE;
 }
