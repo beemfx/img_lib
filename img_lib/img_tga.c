@@ -55,9 +55,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	IMAGE_S* lpImage=NULL;
 	TGAHEADER Header;
 	TGAFOOTER Footer;
-	int bValid=0;
 	char szImageID[255];
-	int bFooter=0;
 
 	if(!stream || !lpCB)
 		return NULL;

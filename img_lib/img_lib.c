@@ -80,7 +80,6 @@ HIMG IMG_FUNC IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 
 HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
 {
-	HIMG hImage=IMG_NULL;
 	img_void* pFile=IMG_NULL;
 	IMG_CALLBACKS cb;
 	
@@ -491,7 +490,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 	img_short nFilterLevel=0;
 	img_long x=0, y=0;
 	img_dword nDest=0;
-	img_dword nPix=0, nCMEntry=0;
+	img_dword nPix=0;
 	float fSrcX=0.0f, fSrcY=0.0f;
 
 	IMG_RECT rcSrc;

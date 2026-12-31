@@ -272,7 +272,7 @@ img_bool BMP_ReadHeaders(
 	converted to 8 bit.*/
 img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
-	img_dword i=0, j=0, nOffset=0;
+	img_dword i=0, nOffset=0;
 	
 	img_dword nLineWidth=0;
 	void* pTempLine=IMG_NULL;
@@ -306,7 +306,7 @@ img_bool BMP_Read24BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImag
 
 img_bool BMP_Read8BitData(img_void* stream, IMG_CALLBACKS* pCB, IMAGE_S* lpImage)
 {
-	img_dword i=0, j=0, nOffset=0;
+	img_dword i=0, nOffset=0;
 	
 	img_dword nLineWidth=0;
 	void* pTempLine=IMG_NULL;
