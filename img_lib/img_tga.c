@@ -23,7 +23,7 @@ typedef struct _TGAHEADER{
 	img_word nHeight;
 	img_byte nBitsPerPixel;
 	img_byte nImageDesc;
-}TGAHEADER, *LPTGAHEADER;
+}TGAHEADER;
 
 // Prototypes for some private TGA functions.
 static img_bool TGA_ReadHeader(

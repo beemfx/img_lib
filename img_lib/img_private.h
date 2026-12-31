@@ -21,8 +21,7 @@ typedef struct _IMAGE_S
 	IMGFMT    nPaletteFmt;     // Image Palette Format
 	void*     pImage;          // Image Data.
 	void*     pPalette;        // Palette Data.
-	char*     szDescripton;    // Some user space to put a description of the image.
-}IMAGE_S, *PIMAGE_S;
+}IMAGE_S;
 
 // The structure for the callback functions used when opening the
 // image.
@@ -31,7 +30,7 @@ typedef struct _IMG_CALLBACKS{
 	img_int (IMG_FUNC *seek)(img_void* stream, img_long offset, img_int origin);
 	img_long (IMG_FUNC *tell)(img_void* stream);
 	img_uint (IMG_FUNC *read)(img_void* buffer, img_uint size, img_uint count, img_void* stream);
-}IMG_CALLBACKS, *PIMG_CALLBACKS;
+}IMG_CALLBACKS;
 
 // All memory the library allocates goes through these.
 void* img_malloc(size_t nSize);

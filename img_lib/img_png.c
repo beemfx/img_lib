@@ -14,7 +14,7 @@ typedef struct _png_io
 {
 	img_void* file;
 	IMG_CALLBACKS* pCB;
-}png_io, *png_io_ptr;
+}png_io;
 
 static void user_error_fn(png_structp png_ptr, png_const_charp error_msg)
 {
@@ -38,7 +38,7 @@ static void user_free(png_structp png_ptr, png_voidp pMemory)
 
 static void user_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
 {
-	png_io_ptr pio=(png_io_ptr)png_get_io_ptr(png_ptr);
+	png_io* pio=(png_io*)png_get_io_ptr(png_ptr);
 	if(!pio || pio->pCB->read((img_void*)data, 1, (img_uint)length, pio->file)!=(img_uint)length)
 		png_error(png_ptr, "The file ends early.");
 }
@@ -48,7 +48,6 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	png_structp png_ptr=IMG_NULL;
 	png_infop info_ptr=IMG_NULL;
-	png_infop end_info=IMG_NULL;
 	png_io io_ptr={IMG_NULL, IMG_NULL};
 	
 	img_dword i=0;
@@ -69,7 +68,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	// Create the png_struct.
 	png_ptr = png_create_read_struct_2(
 		PNG_LIBPNG_VER_STRING, 
-		IMG_NULL,// (png_voidp)user_error_ptr,
+		IMG_NULL,
 		user_error_fn, 
 		user_warning_fn,
 		IMG_NULL,
@@ -97,7 +96,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		png_destroy_read_struct(
 			&png_ptr,
 			&info_ptr,
-			&end_info);
+			(png_infopp)NULL);
 		// If the image has been allocated, we'll free any memory.
 		if(pImage)
 		{
@@ -112,8 +111,6 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	io_ptr.pCB=lpCB;
 	// Set up the reading callbacks...
 	png_set_read_fn(png_ptr, &io_ptr, user_read_data);
-	// png_set_read_user_chunk_fn(png_ptr, &io_ptr, user_read_data);
-	// png_set_sig_bytes(png_ptr, 0);
 	
 #ifdef PNG_SET_USER_LIMITS_SUPPORTED
 	// Images are limited to 65535 pixels wide and tall.
@@ -121,7 +118,6 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 #endif
 
 	// Start reading the image:
-	// png_read_info(png_ptr, info_ptr);
 	// We won't support 64 bit images and we'll reverse the color components.
 	// We also make sure we don't get a paletted image, and that grayscale
 	// is expanded to RGB since there is no gray pixel format.
@@ -165,7 +161,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	png_destroy_read_struct(
 		&png_ptr,
 		&info_ptr,
-		&end_info);
+		(png_infopp)NULL);
 	return pImage;	
 }
 

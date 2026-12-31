@@ -168,10 +168,9 @@ img_bool IMG_FUNC IMG_Delete(HIMG hImage)
 	if(!lpImage)
 		return IMG_FALSE;
 
-	// Delete the image data, palette, and description.
+	// Delete the image data and palette.
 	IMG_SAFE_FREE(lpImage->pImage);
 	IMG_SAFE_FREE(lpImage->pPalette);
-	IMG_SAFE_FREE(lpImage->szDescripton);
 
 	// Delete the structure.
 	img_free(hImage);
@@ -189,8 +188,8 @@ img_bool IMG_FUNC IMG_GetPalette(
 
 	memcpy(
 		lpDataOut, 
-		lpImage->pPalette,// ((LPTGAIMAGE)hImage)->ColorMap, 
-		lpImage->nPaletteSize);// (((LPTGAIMAGE)hImage)->Header.nCMEntrySize/8)*((LPTGAIMAGE)hImage)->Header.nNumCMEntries);
+		lpImage->pPalette, 
+		lpImage->nPaletteSize);
 	
 	return 1;
 }
@@ -219,12 +218,10 @@ static img_bool IMG_ChangePixelFmt(
 	case IMGFMT_X1R5G5B5:
 		// Using floating point for the conversion process is more accurate,
 		// but slower.
-		a=((*color)&0x8000)>>15;
 		r=((*color)&0x7C00)>>10;
 		g=((*color)&0x03E0)>>5;
 		b=((*color)&0x001F)>>0;
 
-		// a*=255;
 		a=extra;
 		r=IMG_scale_float(r, 255.0f/31.0f);
 		g=IMG_scale_float(g, 255.0f/31.0f);
@@ -236,7 +233,6 @@ static img_bool IMG_ChangePixelFmt(
 		g = ((*color)&0x07E0)>>5;
 		b = ((*color)&0x001F)>>0;
 
-		a = extra;
 		r=IMG_scale_float(r, 255.0f/31.0f);
 		g=(g*255)/63; // As a float this truncates full green to 254.
 		b=IMG_scale_float(b, 255.0f/31.0f);
@@ -307,7 +303,7 @@ static int IMG_GetPixel(
 	unsigned char nExtra)
 {
 	IMAGE_S* lpImage=(IMAGE_S*)hImage;
-	IMGORIENT nSrcOrient=lpImage->nOrient;// lpImage?TGA_IMAGE_ORIGIN(lpImage->Header.nImageDesc):0;
+	IMGORIENT nSrcOrient=lpImage->nOrient;
 	IMGFMT nSrcFormat=IMGFMT_UNKNOWN;
 	img_long iHeight=0, iWidth=0;
 	unsigned long nSource=0;
@@ -316,8 +312,8 @@ static int IMG_GetPixel(
 	if(!lpImage)
 		return 0;
 
-	iHeight=lpImage->nHeight;// Header.nHeight;
-	iWidth=lpImage->nWidth;// Header.nWidth;
+	iHeight=lpImage->nHeight;
+	iWidth=lpImage->nWidth;
 
 	if(x>=iWidth)
 		x=iWidth-1;
@@ -348,7 +344,7 @@ static int IMG_GetPixel(
 		return 0;
 	}
 
-	nSource*=lpImage->nBitDepth/8;// Header.nBitsPerPixel/8;
+	nSource*=lpImage->nBitDepth/8;
 
 	memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pImage+nSource), lpImage->nBitDepth/8);
 	if(Format==IMGFMT_PALETTE)

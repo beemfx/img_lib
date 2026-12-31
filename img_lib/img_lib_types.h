@@ -7,7 +7,6 @@
 
 // Some types that we will use.
 typedef unsigned char  img_byte;
-typedef signed char    img_sbyte;
 typedef unsigned short img_word;
 typedef signed short   img_short;
 typedef unsigned long  img_dword;
@@ -97,7 +96,7 @@ typedef struct _IMG_RECT{
 	img_long top;
 	img_long right;
 	img_long bottom;
-}IMG_RECT, *PIMG_RECT;
+}IMG_RECT;
 
 // The IMG_DEST_RECT structure describes the destination
 // image's format (size, pixel format, and area to be
@@ -110,7 +109,7 @@ typedef struct _IMG_DEST_RECT{
 	IMGORIENT nOrient;
 	IMG_RECT  rcCopy;
 	img_void*     pImage;
-}IMG_DEST_RECT, *PIMG_DEST_RECT;
+}IMG_DEST_RECT;
 
 // IMG_DESC is used when retrieving information
 // about the image stored in an HIMG.
@@ -122,6 +121,6 @@ typedef struct _IMG_DESC{
 	img_word NumPaletteEntries;
 	img_byte PaletteBitDepth;
 	IMGFMT   PaletteFormat;
-}IMG_DESC, *PIMG_DESC;
+}IMG_DESC;
 
 #endif // __IMG_LIB_TYPES_H__
