@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <memory.h>
-#include <math.h>
 #include "img_lib.h"
 #include "img_private.h"
 #include "img_config.h"
@@ -39,37 +38,41 @@ void img_free(void* pMemory)
 static HIMG IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	HIMG hImage=IMG_NULL;
+	img_byte pSignature[8]={0};
 
-	/* TGA goes after the formats that have a magic number, since it is the
-		easiest to mistake something else for.*/
-#if IMG_HAS_PNG
-	hImage=IMG_LoadPNGCallbacks(stream, lpCB);
-#endif
-	if(!hImage)
+	/* The first bytes of a file tell us which loader to use. */
+	lpCB->seek(stream, 0, IMG_SEEK_SET);
+	lpCB->read(pSignature, 1, sizeof(pSignature), stream);
+	lpCB->seek(stream, 0, IMG_SEEK_SET);
+
+	if(!memcmp(pSignature, "\x89PNG\r\n\x1a\n", 8))
 	{
-		lpCB->seek(stream, 0, IMG_SEEK_SET);
+#if IMG_HAS_PNG
+		hImage=IMG_LoadPNGCallbacks(stream, lpCB);
+#endif
+	}
+	else if(!memcmp(pSignature, "BM", 2))
+	{
 		hImage=IMG_LoadBMPCallbacks(stream, lpCB);
 	}
+	else if(!memcmp(pSignature, "GIF87a", 6) || !memcmp(pSignature, "GIF89a", 6))
+	{
 #if IMG_HAS_GIF
-	if(!hImage)
-	{
-		lpCB->seek(stream, 0, IMG_SEEK_SET);
 		hImage=IMG_LoadGIFCallbacks(stream, lpCB);
-	}
 #endif
+	}
+	else if(!memcmp(pSignature, "\xFF\xD8\xFF", 3))
+	{
 #if IMG_HAS_JPG
-	if(!hImage)
-	{
-		lpCB->seek(stream, 0, IMG_SEEK_SET);
 		hImage=IMG_LoadJPGCallbacks(stream, lpCB);
-	}
 #endif
-	if(!hImage)
+	}
+	else
 	{
-		lpCB->seek(stream, 0, IMG_SEEK_SET);
+		/* TGA has no signature. */
 		hImage=IMG_LoadTGACallbacks(stream, lpCB);
 	}
-		
+
 	lpCB->close(stream);
 	return hImage;
 }
@@ -78,114 +81,80 @@ HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
 {
 	img_void* pFile=IMG_NULL;
 	IMG_CALLBACKS cb;
-	
+
+	if(!pData || !nSize)
+		return IMG_NULL;
+
 	pFile=img_file_open(pData, nSize);
-	
+
 	if(!pFile)
 		return IMG_NULL;
-		
-	
+
 	cb.close=img_file_close;
 	cb.read=img_file_read;
 	cb.seek=img_file_seek;
 	cb.tell=img_file_tell;
-	
+
 	return IMG_OpenCallbacks(pFile, &cb);
+}
+
+/* IMG_OpenFile reads all of an open file and opens the image in it. The file
+	is closed.*/
+static HIMG IMG_OpenFile(FILE* fin)
+{
+	long nSize=0;
+	size_t nRead=0;
+	img_void* buffer=IMG_NULL;
+	HIMG hTemp=IMG_NULL;
+
+	/* Get the size. This fails for files too big for a long. */
+	if(!fseek(fin, 0, SEEK_END))
+		nSize=ftell(fin);
+	if(nSize>0 && !fseek(fin, 0, SEEK_SET))
+		buffer=img_malloc((size_t)nSize);
+	if(!buffer)
+	{
+		fclose(fin);
+		return IMG_NULL;
+	}
+
+	/* Read the whole file into a buffer. */
+	nRead=fread(buffer, 1, (size_t)nSize, fin);
+	fclose(fin);
+	if(nRead==(size_t)nSize)
+		hTemp=IMG_OpenMemory(buffer, (img_dword)nSize);
+
+	/* The memory must be freed, because it is not
+		freed in IMG_OpenMemory. */
+	img_free(buffer);
+	return hTemp;
 }
 
 HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
 {
-	img_dword nSize=0, nRead=0;
-	img_void* buffer=IMG_NULL;
-	HIMG hTemp=IMG_NULL;
-	
-	/* Open the file and get its size. */
 	FILE* fin=IMG_NULL;
+
+	if(!szFilename)
+		return IMG_NULL;
+
 #if defined(_MSC_VER)
 	fopen_s(&fin, szFilename, "rb");
 #else
 	fin=fopen(szFilename, "rb");
 #endif
-	if(!fin)
-		return IMG_NULL;
-	fseek(fin, 0, SEEK_END);
-	nSize=ftell(fin);
-	fseek(fin, 0, SEEK_SET);
-
-	buffer=img_malloc(nSize);
-	if(!buffer)
-	{
-		fclose(fin);
-		return IMG_NULL;
-	}
-	
-	/* Read the whole file into a buffer. */
-	nRead=(img_dword)fread(buffer, 1, nSize, fin);
-	fclose(fin);
-	if(nRead<nSize)
-	{
-		img_free(buffer);
-		return IMG_NULL;
-	}
-	
-	/* Call IMG_OpenMemory with the buffer and
-		size as parameters to open the image.
-	*/
-	hTemp=IMG_OpenMemory(buffer, nSize);
-	/* The memory must be freed, because it is not
-		freed in IMG_OpenMemory. */
-	img_free(buffer);
-	
-	/* If IMG_OpenMemory failed we will be returning
-		the null from that function, so we don't need
-		to test here. */
-	return hTemp;
+	return fin?IMG_OpenFile(fin):IMG_NULL;
 }
 
 #if defined(_MSC_VER)
 HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 {
-	img_dword nSize=0, nRead=0;
-	img_void* buffer=IMG_NULL;
-	HIMG hTemp=IMG_NULL;
-	
-	/* Open the file and get its size. */
 	FILE* fin=IMG_NULL;
-	_wfopen_s(&fin, szFilename, L"rb");
-	if(!fin)
-		return IMG_NULL;
-	fseek(fin, 0, SEEK_END);
-	nSize=ftell(fin);
-	fseek(fin, 0, SEEK_SET);
 
-	buffer=img_malloc(nSize);
-	if(!buffer)
-	{
-		fclose(fin);
+	if(!szFilename)
 		return IMG_NULL;
-	}
-	
-	/* Read the whole file into a buffer. */
-	nRead=(img_dword)fread(buffer, 1, nSize, fin);
-	fclose(fin);
-	if(nRead<nSize)
-	{
-		img_free(buffer);
-		return IMG_NULL;
-	}
-	
-	/* Call IMG_OpenMemory with the buffer and
-		size as parameters to open the image.
-	*/
-	hTemp=IMG_OpenMemory(buffer, nSize);
-	/* The memory must be freed, because it is not
-		freed in IMG_OpenMemory. */
-	img_free(buffer);
-	
-	/* If IMG_OpenMemory failed we will be returning
-		the null from that function, so we don't need
-		to test here. */
-	return hTemp;
+
+	_wfopen_s(&fin, szFilename, L"rb");
+	return fin?IMG_OpenFile(fin):IMG_NULL;
 }
 #endif /*_MSC_VER*/
 
@@ -212,7 +181,7 @@ img_bool IMG_FUNC IMG_GetPalette(
 {
 	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 
-	if(!lpDataOut || !lpImage->pPalette)
+	if(!lpImage || !lpDataOut || !lpImage->pPalette)
 		return 0;
 
 	memcpy(
@@ -224,7 +193,6 @@ img_bool IMG_FUNC IMG_GetPalette(
 }
 
 #define IMG_scale_float(value, scale) (long)(((float)value)*(scale))
-#define IMG_scale_int(value, scale) (long)((((long)value)*(scale))
 
 static img_bool IMG_ChangePixelFmt(
 	unsigned long* color, 
@@ -380,6 +348,13 @@ static int IMG_GetPixel(
 	nSource*=lpImage->nBitDepth/8;//Header.nBitsPerPixel/8;
 
 	memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pImage+nSource), lpImage->nBitDepth/8);
+	if(Format==IMGFMT_PALETTE)
+	{
+		/* IMG_CopyBits only allows this when the source has a palette. */
+		if(lpPix)
+			*lpPix=nSourceColor;
+		return 1;
+	}
 	if(lpImage->nDataFmt==IMGFMT_PALETTE)
 	{
 		nSourceCMEntry=nSourceColor;
@@ -406,68 +381,34 @@ static img_bool IMG_GetPixelFilter(
 	IMGFMT Format,
 	unsigned char nExtra)
 {
-	unsigned long lpPixels[1024];
-	unsigned short over=0, under=0;
-	unsigned long i=0;
+	unsigned long nPixel=0;
 	unsigned long nCTR=0, nCTG=0, nCTB=0, nCTA=0;
-	img_dword nNumPix=0;
+	img_long nSide=0, over=0, under=0;
+	unsigned long nNumPix=0;
 
-	nNumPix=(img_dword)pow((double)2, (double)(nSampleLevel+1));
+	if(nSampleLevel==0)
+		return IMG_GetPixel(hImage, lpPix, x, y, Format, nExtra);
 
-	if( nNumPix > (sizeof(lpPixels)/sizeof(lpPixels[0])))
+	/* Average a square block, no more than 32 pixels on a side. */
+	nSide=1L<<(nSampleLevel<5?nSampleLevel:5);
+	nNumPix=(unsigned long)(nSide*nSide);
+
+	for(under=0; under<nSide; under++)
 	{
-		return IMG_GetPixel(
-			hImage,
-			lpPix,
-			x,
-			y,
-			Format,
-			nExtra);
-	}
-
-	if(nNumPix<=1 || nSampleLevel==0)
-	{
-		return IMG_GetPixel(
-			hImage,
-			lpPix,
-			x,
-			y,
-			Format,
-			nExtra);
-	}
-
-	for(under=0, i=0; under<(nNumPix/2); under++)
-	{
-		for(over=0; over<(nNumPix/2); over++, i++)
+		for(over=0; over<nSide; over++)
 		{
-			if(i>=nNumPix)
-				break;
-			lpPixels[i]=0;
-			IMG_GetPixel(hImage, &lpPixels[i], x+over/*-nNumPix/4*/, y+under/*-nNumPix/4*/, IMGFMT_A8R8G8B8, nExtra);
+			nPixel=0;
+			IMG_GetPixel(hImage, &nPixel, x+over, y+under, IMGFMT_A8R8G8B8, nExtra);
+			nCTA+=(0xFF000000&nPixel)>>24;
+			nCTR+=(0x00FF0000&nPixel)>>16;
+			nCTG+=(0x0000FF00&nPixel)>>8;
+			nCTB+=(0x000000FF&nPixel)>>0;
 		}
 	}
 
-	for(i=0; i<(nNumPix); i++)
-	{
-		nCTA+=(0xFF000000&lpPixels[i])>>24;
-		nCTR+=(0x00FF0000&lpPixels[i])>>16;
-		nCTG+=(0x0000FF00&lpPixels[i])>>8;
-		nCTB+=(0x000000FF&lpPixels[i])>>0;
-	}
-
-	nCTA/=(nNumPix);
-	nCTR/=(nNumPix);
-	nCTG/=(nNumPix);
-	nCTB/=(nNumPix);
-	
-	nCTA<<=24;
-	nCTR<<=16;
-	nCTG<<=8;
-	nCTB<<=0;
-
 	if(lpPix)
 	{
-		*lpPix=(nCTA|nCTR|nCTG|nCTB);
+		*lpPix=((nCTA/nNumPix)<<24)|((nCTR/nNumPix)<<16)|((nCTG/nNumPix)<<8)|(nCTB/nNumPix);
 		IMG_ChangePixelFmt(lpPix, IMGFMT_A8R8G8B8, Format, nExtra);
 	}
 	return 1;
@@ -493,7 +434,11 @@ img_bool IMG_FUNC IMG_CopyBits(
 
 	IMG_RECT rcSrc;
 
-	if(!lpImage)
+	if(!lpImage || !pDest || !pDest->pImage)
+		return IMG_FALSE;
+
+	/* Only an image with a palette has indices to copy. */
+	if(pDest->nFormat==IMGFMT_PALETTE && lpImage->nDataFmt!=IMGFMT_PALETTE)
 		return IMG_FALSE;
 
 	if(!prcSrc)
@@ -536,6 +481,8 @@ img_bool IMG_FUNC IMG_CopyBits(
 	case IMGFMT_A8R8G8B8:
 		nDestBitDepth=32;
 		break;
+	default:
+		return IMG_FALSE;
 	}
 
 	//If the pitch was specified as zero we are going to assume
@@ -547,12 +494,16 @@ img_bool IMG_FUNC IMG_CopyBits(
 	nSrcHeight=rcSrc.bottom-rcSrc.top;
 
 	//Find the width and height ratio to determine how much stretching should be done.
-	fWidthRatio=(float)(nSrcWidth-1)/(float)(pDest->nWidth-1);
-	fHeightRatio=(float)(nSrcHeight-1)/(float)(pDest->nHeight-1);
+	//A destination one pixel wide or tall just gets the first one.
+	if(pDest->nWidth>1)
+		fWidthRatio=(float)(nSrcWidth-1)/(float)(pDest->nWidth-1);
+	if(pDest->nHeight>1)
+		fHeightRatio=(float)(nSrcHeight-1)/(float)(pDest->nHeight-1);
 
 	//If we are doing linear filtering we need to find the average
 	//ratio so we can find out how much filtering we need to do.
-	if(Filter==IMGFILTER_LINEAR)
+	//Palette indices can't be averaged.
+	if(Filter==IMGFILTER_LINEAR && pDest->nFormat!=IMGFMT_PALETTE)
 	{
 		img_long nAveRatio=(img_long)(fWidthRatio+fHeightRatio)/2;
 		nFilterLevel=0;
@@ -624,13 +575,3 @@ img_bool IMG_FUNC IMG_GetDesc(
 	lpDescript->PaletteFormat=lpImage->nPaletteFmt;
 	return 1;
 }
-
-
-/*
-typedef struct _IMG_CALLBACKS{
-	img_int (IMG_FUNC *close)(img_void* stream);
-	img_int (IMG_FUNC *seek)(img_void* stream, img_long offset, img_int origin);
-	img_long (IMG_FUNC *tell)(img_void* stream);
-	img_uint (IMG_FUNC *read)(img_void* buffer, img_uint size, img_uint count, img_void* stream);
-}IMG_CALLBACKS, *PIMG_CALLBACKS;
-*/
