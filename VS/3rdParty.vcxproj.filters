@@ -420,6 +420,9 @@
     <ClCompile Include="..\3rdParty\zlib\zutil.c">
       <Filter>zlib</Filter>
     </ClCompile>
+    <ClCompile Include="..\3rdParty\config\libjpeg-turbo\jsimd_built.c">
+      <Filter>config\libjpeg-turbo</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpeglib.h">

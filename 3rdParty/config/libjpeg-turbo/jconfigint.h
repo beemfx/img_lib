@@ -75,9 +75,17 @@
 #define D_ARITH_CODING_SUPPORTED 1
 
 /* Use accelerated SIMD routines. */
-/* #undef WITH_SIMD */
-
+/* IMG_JPEG_SIMD is set by VS/jpeg_simd.targets when NASM is installed. */
+#ifdef IMG_JPEG_SIMD
+#define WITH_SIMD 1
+#ifdef _WIN64
+#define SIMD_ARCHITECTURE  X86_64
+#else
+#define SIMD_ARCHITECTURE  I386
+#endif
+#else
 #define SIMD_ARCHITECTURE  NONE
+#endif
 
 /* #undef WITH_SIMDE */
 

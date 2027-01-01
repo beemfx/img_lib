@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    Builds libjpeg-turbo's SIMD routines when NASM is installed. Without it the
+    library still builds, but JPGs load more slowly. NASM is looked for in the
+    NasmDir property or environment variable, then on the PATH, then in the
+    folders its installer uses.
+  -->
+  <PropertyGroup>
+    <JpegSimdDir>$(MSBuildThisFileDirectory)..\3rdParty\libjpeg-turbo\simd\</JpegSimdDir>
+    <JpegSimdArch Condition="'$(Platform)'=='x64'">x86_64</JpegSimdArch>
+    <JpegSimdArch Condition="'$(Platform)'=='Win32'">i386</JpegSimdArch>
+    <NasmFlags Condition="'$(Platform)'=='x64'">-fwin64 -DWIN64 -D__x86_64__</NasmFlags>
+    <NasmFlags Condition="'$(Platform)'=='Win32'">-fwin32 -DWIN32</NasmFlags>
+    <NasmFlags Condition="'$(Configuration)'=='Debug'">$(NasmFlags) -gcv8</NasmFlags>
+  </PropertyGroup>
+
+  <!-- The other .asm files in these folders are included by the ones listed here. -->
+  <ItemGroup Condition="'$(Platform)'=='x64'">
+    <NasmSource Include="$(JpegSimdDir)x86_64\jsimdcpu.asm;$(JpegSimdDir)x86_64\jfdctflt-sse.asm" />
+    <NasmSource Include="$(JpegSimdDir)x86_64\jccolor-sse2.asm;$(JpegSimdDir)x86_64\jcgray-sse2.asm;$(JpegSimdDir)x86_64\jchuff-sse2.asm;$(JpegSimdDir)x86_64\jcphuff-sse2.asm;$(JpegSimdDir)x86_64\jcsample-sse2.asm;$(JpegSimdDir)x86_64\jdcolor-sse2.asm;$(JpegSimdDir)x86_64\jdmerge-sse2.asm;$(JpegSimdDir)x86_64\jdsample-sse2.asm;$(JpegSimdDir)x86_64\jfdctfst-sse2.asm;$(JpegSimdDir)x86_64\jfdctint-sse2.asm;$(JpegSimdDir)x86_64\jidctflt-sse2.asm;$(JpegSimdDir)x86_64\jidctfst-sse2.asm;$(JpegSimdDir)x86_64\jidctint-sse2.asm;$(JpegSimdDir)x86_64\jidctred-sse2.asm;$(JpegSimdDir)x86_64\jquantf-sse2.asm;$(JpegSimdDir)x86_64\jquanti-sse2.asm" />
+    <NasmSource Include="$(JpegSimdDir)x86_64\jccolor-avx2.asm;$(JpegSimdDir)x86_64\jcgray-avx2.asm;$(JpegSimdDir)x86_64\jcsample-avx2.asm;$(JpegSimdDir)x86_64\jdcolor-avx2.asm;$(JpegSimdDir)x86_64\jdmerge-avx2.asm;$(JpegSimdDir)x86_64\jdsample-avx2.asm;$(JpegSimdDir)x86_64\jfdctint-avx2.asm;$(JpegSimdDir)x86_64\jidctint-avx2.asm;$(JpegSimdDir)x86_64\jquanti-avx2.asm" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Platform)'=='Win32'">
+    <NasmSource Include="$(JpegSimdDir)i386\jsimdcpu.asm;$(JpegSimdDir)i386\jfdctflt-3dn.asm;$(JpegSimdDir)i386\jidctflt-3dn.asm;$(JpegSimdDir)i386\jquantf-3dn.asm" />
+    <NasmSource Include="$(JpegSimdDir)i386\jccolor-mmx.asm;$(JpegSimdDir)i386\jcgray-mmx.asm;$(JpegSimdDir)i386\jcsample-mmx.asm;$(JpegSimdDir)i386\jdcolor-mmx.asm;$(JpegSimdDir)i386\jdmerge-mmx.asm;$(JpegSimdDir)i386\jdsample-mmx.asm;$(JpegSimdDir)i386\jfdctfst-mmx.asm;$(JpegSimdDir)i386\jfdctint-mmx.asm;$(JpegSimdDir)i386\jidctfst-mmx.asm;$(JpegSimdDir)i386\jidctint-mmx.asm;$(JpegSimdDir)i386\jidctred-mmx.asm;$(JpegSimdDir)i386\jquanti-mmx.asm" />
+    <NasmSource Include="$(JpegSimdDir)i386\jfdctflt-sse.asm;$(JpegSimdDir)i386\jidctflt-sse.asm;$(JpegSimdDir)i386\jquantf-sse.asm" />
+    <NasmSource Include="$(JpegSimdDir)i386\jccolor-sse2.asm;$(JpegSimdDir)i386\jcgray-sse2.asm;$(JpegSimdDir)i386\jchuff-sse2.asm;$(JpegSimdDir)i386\jcphuff-sse2.asm;$(JpegSimdDir)i386\jcsample-sse2.asm;$(JpegSimdDir)i386\jdcolor-sse2.asm;$(JpegSimdDir)i386\jdmerge-sse2.asm;$(JpegSimdDir)i386\jdsample-sse2.asm;$(JpegSimdDir)i386\jfdctfst-sse2.asm;$(JpegSimdDir)i386\jfdctint-sse2.asm;$(JpegSimdDir)i386\jidctflt-sse2.asm;$(JpegSimdDir)i386\jidctfst-sse2.asm;$(JpegSimdDir)i386\jidctint-sse2.asm;$(JpegSimdDir)i386\jidctred-sse2.asm;$(JpegSimdDir)i386\jquantf-sse2.asm;$(JpegSimdDir)i386\jquanti-sse2.asm" />
+    <NasmSource Include="$(JpegSimdDir)i386\jccolor-avx2.asm;$(JpegSimdDir)i386\jcgray-avx2.asm;$(JpegSimdDir)i386\jcsample-avx2.asm;$(JpegSimdDir)i386\jdcolor-avx2.asm;$(JpegSimdDir)i386\jdmerge-avx2.asm;$(JpegSimdDir)i386\jdsample-avx2.asm;$(JpegSimdDir)i386\jfdctint-avx2.asm;$(JpegSimdDir)i386\jidctint-avx2.asm;$(JpegSimdDir)i386\jquanti-avx2.asm" />
+  </ItemGroup>
+
+  <!-- Files the sources may include, so that changing one assembles them again. -->
+  <ItemGroup>
+    <NasmInclude Include="$(JpegSimdDir)nasm\*.inc;$(JpegSimdDir)$(JpegSimdArch)\*.asm" />
+  </ItemGroup>
+
+  <!--
+    jsimd.c has to be listed here, not added by a target, or MSBuild compiles it
+    as C++. It is only built when NASM is found.
+  -->
+  <ItemGroup>
+    <ClCompile Include="$(JpegSimdDir)jsimd.c">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
+  </ItemGroup>
+
+  <!-- Runs first, because the C sources need to know whether NASM was found. -->
+  <Target Name="FindNasm" BeforeTargets="PrepareForBuild">
+    <ItemGroup>
+      <NasmSearchDir Include="$(NasmDir);$(PATH);$(LOCALAPPDATA)\bin\NASM;$(ProgramFiles)\NASM;$(ProgramW6432)\NASM" />
+      <NasmFound Include="@(NasmSearchDir->'%(Identity)\nasm.exe')" />
+      <NasmMissing Include="@(NasmFound)" Condition="!Exists('%(Identity)')" />
+      <NasmFound Remove="@(NasmMissing)" />
+    </ItemGroup>
+    <PropertyGroup>
+      <NasmList>@(NasmFound)</NasmList>
+      <NasmExe Condition="'$(NasmList)'!=''">$(NasmList.Split(';')[0])</NasmExe>
+    </PropertyGroup>
+    <Warning Condition="'$(NasmExe)'==''" Text="NASM was not found, so libjpeg-turbo is being built without SIMD and JPGs will load more slowly. To fix this, run 'winget install NASM.NASM' and rebuild." />
+    <ItemGroup Condition="'$(NasmExe)'!=''">
+      <ClCompile Condition="'%(Filename)'=='jsimd'">
+        <ExcludedFromBuild>false</ExcludedFromBuild>
+      </ClCompile>
+      <ClCompile>
+        <PreprocessorDefinitions>IMG_JPEG_SIMD;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      </ClCompile>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="AssembleJpegSimd" AfterTargets="ClCompile" DependsOnTargets="FindNasm" Condition="'$(NasmExe)'!=''"
+          Inputs="@(NasmSource);@(NasmInclude);$(MSBuildThisFileFullPath)"
+          Outputs="@(NasmSource->'$(IntDir)simd\%(Filename).obj')">
+    <MakeDir Directories="$(IntDir)simd" />
+    <!-- The include folders end in a forward slash, which NASM needs and which does not escape the quote. -->
+    <Exec Command="&quot;$(NasmExe)&quot; $(NasmFlags) &quot;-I$(JpegSimdDir)nasm/&quot; &quot;-I$(JpegSimdDir)$(JpegSimdArch)/&quot; -o &quot;$(IntDir)simd\%(NasmSource.Filename).obj&quot; &quot;%(NasmSource.FullPath)&quot;" />
+  </Target>
+
+  <Target Name="AddJpegSimdObjects" BeforeTargets="Lib" DependsOnTargets="FindNasm">
+    <ItemGroup Condition="'$(NasmExe)'!=''">
+      <Lib Include="@(NasmSource->'$(IntDir)simd\%(Filename).obj')" />
+    </ItemGroup>
+  </Target>
+</Project>

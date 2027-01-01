@@ -14,6 +14,9 @@
 #include <string>
 #include <vector>
 
+// In 3rdParty.lib. Nonzero if libjpeg-turbo was built with its SIMD code.
+extern "C" int jpeg_built_with_simd(void);
+
 // Use the current look of the common controls.
 #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
@@ -573,10 +576,12 @@ namespace
 
 	void ShowAbout()
 	{
-		TaskDialog(g_viewer.frame, GetModuleHandleW(nullptr), L"About ImgView", APP_NAME,
-			L"Version 2.0\nA basic image viewer built on img_lib.\n(c) 2006-2026 Beem Media. All rights reserved.\n\n"
+		std::wstring text = L"Version 2.2026.12\nA basic image viewer built on img_lib.\n(c) 2006-2026 Beem Media. All rights reserved.\n\n"
 			L"Uses zlib, libpng, giflib and libjpeg-turbo.\n"
-			L"This software is based in part on the work of the Independent JPEG Group.", TDCBF_OK_BUTTON, MAKEINTRESOURCEW(ICON_ID), nullptr);
+			L"This software is based in part on the work of the Independent JPEG Group.\n\n";
+		text += jpeg_built_with_simd() ? L"JPEG decoding: SIMD" : L"JPEG decoding: no SIMD";
+		TaskDialog(g_viewer.frame, GetModuleHandleW(nullptr), L"About ImgView", APP_NAME, text.c_str(), TDCBF_OK_BUTTON,
+			MAKEINTRESOURCEW(ICON_ID), nullptr);
 	}
 
 	void OnCommand(int command)

@@ -32,6 +32,16 @@
 - Do not change the meaning of existing public names or `IMGFMT_` values without
   saying so: other projects depend on them.
 
+## Releases
+
+- Versions are `2.YYYY.MM`, with `.1` and so on added for later releases in the
+  same month. The tag is the version with a `v` in front. The About box in
+  `Demo/ImgView.cpp` shows the version.
+- Release only an x64 build made with NASM. The About box must say
+  `JPEG decoding: SIMD`.
+- The zip is `ImgView-<version>-x64.zip`, holding `ImgView.exe`, `README.txt`,
+  `LICENSE.txt` and `THIRD_PARTY_NOTICES.txt`.
+
 ## Source files in `img_lib/`
 
 - Start every `.c` and `.h` file with `// (c) Beem Media. All rights reserved.`

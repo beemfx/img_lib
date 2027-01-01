@@ -213,6 +213,7 @@
     <ClCompile Include="..\3rdParty\zlib\trees.c" />
     <ClCompile Include="..\3rdParty\zlib\uncompr.c" />
     <ClCompile Include="..\3rdParty\zlib\zutil.c" />
+    <ClCompile Include="..\3rdParty\config\libjpeg-turbo\jsimd_built.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\3rdParty\libjpeg-turbo\src\jpeglib.h" />
@@ -296,6 +297,7 @@
     <None Include="..\3rdParty\libjpeg-turbo\src\jutils.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="jpeg_simd.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>

@@ -9,10 +9,12 @@ Copyright (c) 2006-2026 Beem Media.
 
 Get ImgView, the viewer in [Demo](Demo), from the
 [latest release](https://github.com/beemfx/img_lib/releases/latest). It needs
-Windows 10 version 1703 or later. Choose the x64 zip, or x86 for 32-bit Windows.
+64-bit Windows 10 version 1703 or later. For 32-bit Windows,
+[ImgView 2.0](https://github.com/beemfx/img_lib/releases/tag/v2.0) was the last
+release with an x86 download.
 
 The latest [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
-must be installed, for the same architecture as the zip.
+for x64 must be installed.
 
 ImgView replaces TexView3, the viewer in releases up to v1.01. TexView3's source
 is kept for reference on the
@@ -37,6 +39,12 @@ Clone with the submodules:
 
 Open `img_lib.slnx` in Visual Studio 2026 and build for x64 (the default) or x86. The projects use
 the v145 toolset. The project files are in `VS/`.
+
+[NASM](https://www.nasm.us) is optional and builds libjpeg-turbo's SIMD code,
+which makes JPGs load faster. Install it with `winget install NASM.NASM`, then
+rebuild. The build looks for it on the `PATH` and where its installer puts it; set
+`NasmDir` to use one somewhere else. Without it the build warns and still works,
+so check for that warning before releasing binaries.
 
 Output goes to `_BUILD/` inside the repository. Binaries and PDBs are in
 `_BUILD/<Configuration>_<Platform>/`, for example `_BUILD/Release_x64/`, and
