@@ -168,7 +168,6 @@ IMG* IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 
 img_bool IMG_FUNC IMG_Delete(IMG* lpImage)
 {
-
 	if(!lpImage)
 		return IMG_FALSE;
 
@@ -185,15 +184,14 @@ img_bool IMG_FUNC IMG_GetPalette(
 	IMG* lpImage,
 	void* lpDataOut)
 {
-
 	if(!lpImage || !lpDataOut || !lpImage->pPalette)
 		return 0;
 
 	memcpy(
-		lpDataOut, 
-		lpImage->pPalette, 
+		lpDataOut,
+		lpImage->pPalette,
 		lpImage->nPaletteSize);
-	
+
 	return 1;
 }
 
@@ -203,9 +201,9 @@ static inline unsigned long IMG_ScaleChannel(unsigned long nValue, float fScale)
 }
 
 static img_bool IMG_ChangePixelFmt(
-	unsigned long* color, 
-	IMGFMT prevdepth, 
-	IMGFMT newdepth, 
+	unsigned long* color,
+	IMGFMT prevdepth,
+	IMGFMT newdepth,
 	img_byte extra)
 {
 	unsigned long r=0, g=0, b=0, a=0;
@@ -363,7 +361,7 @@ static int IMG_GetPixel(
 	{
 		nSourceCMEntry=nSourceColor;
 		nSourceColor=0;
-		memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pPalette+nSourceCMEntry*(lpImage->nPaletteBitDepth/8)), (lpImage->nPaletteBitDepth/8)); 
+		memcpy(&nSourceColor, (void*)((img_byte*)lpImage->pPalette+nSourceCMEntry*(lpImage->nPaletteBitDepth/8)), (lpImage->nPaletteBitDepth/8));
 		nSrcFormat=lpImage->nPaletteFmt;
 	}
 	else
@@ -374,7 +372,6 @@ static int IMG_GetPixel(
 
 	return 1;
 }
-
 
 static img_bool IMG_GetPixelFilter(
 	IMG* lpImage,
@@ -417,7 +414,6 @@ static img_bool IMG_GetPixelFilter(
 	}
 	return 1;
 }
-
 
 img_bool IMG_FUNC IMG_CopyBits(
 	IMG* lpImage,
@@ -463,7 +459,6 @@ img_bool IMG_FUNC IMG_CopyBits(
 	pDest->rcCopy.right=IMG_Clamp(pDest->rcCopy.right, 0, (img_long)pDest->nWidth);
 	pDest->rcCopy.top=IMG_Clamp(pDest->rcCopy.top, 0, (img_long)pDest->nHeight);
 	pDest->rcCopy.bottom=IMG_Clamp(pDest->rcCopy.bottom, 0, (img_long)pDest->nHeight);
-	
 
 	// We need to know the bitdepth of the destination
 	// for copying purposes.
@@ -518,12 +513,11 @@ img_bool IMG_FUNC IMG_CopyBits(
 		nFilterLevel=0;
 	}
 
-
 	// For each pixel for the destination we do the following procedure:
 	for(y=pDest->rcCopy.top; y<pDest->rcCopy.bottom; y++)
 	{
 		for(x=pDest->rcCopy.left; x<pDest->rcCopy.right; x++)
-		{	
+		{
 			// We calculate where the destination pixel will go
 			// based on what the orientation is.
 			switch(pDest->nOrient)
@@ -543,7 +537,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 			default:
 				return 0;
 			}
-			
+
 			nPix=0x00000000l;
 			// Then we calculate where the source pixel would be located.
 			fSrcX=x*fWidthRatio+rcSrc.left;
@@ -556,13 +550,11 @@ img_bool IMG_FUNC IMG_CopyBits(
 		}
 	}
 
-
-	
 	return IMG_TRUE;
 }
 
 img_bool IMG_FUNC IMG_GetDesc(
-	IMG* lpImage, 
+	IMG* lpImage,
 	IMG_DESC* lpDescript)
 {
 	if(!lpImage || !lpDescript)

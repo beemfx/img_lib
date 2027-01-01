@@ -77,7 +77,6 @@ typedef enum IMGFILTER {
 	IMGFILTER_LINEAR,
 } IMGFILTER;
 
-
 // The IMG_RECT structure is used to describe the rectangular area that is being
 // copied from on the source image.
 typedef struct IMG_RECT {

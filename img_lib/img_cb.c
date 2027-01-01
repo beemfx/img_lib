@@ -16,7 +16,7 @@ img_void* img_file_open(img_void* pData, img_dword nSize)
 	img_file* pFile=(img_file*)img_malloc(sizeof(img_file));
 	if(!pFile)
 		return NULL;
-		
+
 	memset(pFile, 0, sizeof(img_file));
 	pFile->nSize=nSize;
 	pFile->pData=pData;
@@ -79,11 +79,11 @@ img_long img_file_tell(img_void* stream)
 img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void* stream)
 {
 	img_dword nBytesToRead=0;
-	
+
 	img_file* pFile=(img_file*)stream;
 	if(!pFile)
 		return 0;
-		
+
 	// Read no further than the end. Checked by division, since count*size
 	// could overflow.
 	nBytesToRead=pFile->nSize-pFile->nPointer;
@@ -93,8 +93,7 @@ img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void
 		nBytesToRead=0;
 
 	memcpy(buffer, (void*)((img_byte*)pFile->pData+pFile->nPointer), nBytesToRead);
-	
+
 	pFile->nPointer+=nBytesToRead;
 	return nBytesToRead;
-		
 }

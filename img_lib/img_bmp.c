@@ -32,7 +32,6 @@ typedef struct bmp_info_s
 	img_dword nStride;        // The same, with the padding.
 }bmp_info_s;
 
-
 // Function prototypes for bitmap files.
 static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_s* pInfo);
 static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage);

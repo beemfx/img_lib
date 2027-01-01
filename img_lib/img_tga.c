@@ -68,7 +68,6 @@ IMG* IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!stream || !lpCB)
 		return NULL;
 
-
 	lpImage=(IMG*)img_malloc(sizeof(IMG));
 	if(!lpImage)
 		return NULL;
@@ -235,8 +234,6 @@ IMG* IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	return lpImage;
 }
 
-
-
 // Private Functions.
 
 // TGA_ReadHeader reads the header of the TGA file. Other than an optional
@@ -347,7 +344,6 @@ static img_bool TGA_ReadHeader(
 	return (nPixels/128+(nPixels%128!=0))*(nBytesPerPixel+1)<=nAvailable;
 }
 
-
 // TGA_ReadRLEData reads RLE data out of the file, decompressing it as it goes
 // along. lpImage->pImage needs to be allocated to lpImage->nDataSize bytes.
 // Returns IMG_FALSE if the data ends early or does not fit in the image.
@@ -393,7 +389,6 @@ static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMG* lpIm
 	return IMG_TRUE;
 }
 
-
 // TGA_ExpandGrayscale replaces the 8 bit grayscale data in lpImage with 24 bit
 // RGB data. Returns IMG_FALSE, leaving the image as it was, if there isn't
 // enough memory.
@@ -419,7 +414,6 @@ static img_bool TGA_ExpandGrayscale(IMG* lpImage)
 
 	return IMG_TRUE;
 }
-
 
 // TGA_FixEmptyAlpha makes a 32 bit image opaque if every alpha value is zero.
 // Some programs write such files, declaring no alpha bits, and they would

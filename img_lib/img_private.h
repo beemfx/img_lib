@@ -42,7 +42,6 @@ IMG* IMG_LoadGIFCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
 IMG* IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
 IMG* IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
 
-
 img_void* img_file_open(img_void* pData, img_dword nSize);
 img_int img_file_close(img_void* stream);
 img_int img_file_seek(img_void* stream, img_long offset, IMGSEEK origin);
