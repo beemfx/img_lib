@@ -1,115 +1,116 @@
-// ShellRegistration.cpp - Adds TexView3 to Explorer for the current user.
-//
-// Everything is written under HKEY_CURRENT_USER, so no elevation is needed.
-// Windows doesn't allow a program to make itself the default for a file type,
-// so that is left to the user.
-#include "stdafx.h"
-#include <shlobj.h>
+// (c) Beem Media. All rights reserved.
+
 #include "ShellRegistration.h"
+
+#include <windows.h>
+#include <shlobj.h>
+
+#include <string>
+
+// Everything is written under HKEY_CURRENT_USER, so no elevation is needed.
+// Windows doesn't allow a program to make itself the default for a file type, so
+// that is left to the user.
 
 namespace
 {
-	const LPCTSTR EXTENSIONS[] = { _T(".tga"), _T(".bmp"), _T(".jpg"), _T(".png"), _T(".gif") };
-	const LPCTSTR PROG_ID = _T("TexView3.Image");
-	const LPCTSTR CLASSES = _T("Software\\Classes\\");
+	constexpr const wchar_t* PROG_ID = L"ImgView.Image";
+	const std::wstring CLASSES = L"Software\\Classes\\";
 
-	CString GetExePath()
+	std::wstring GetExePath()
 	{
-		TCHAR szPath[MAX_PATH] = { 0 };
-		GetModuleFileName(NULL, szPath, MAX_PATH);
-		return szPath;
+		wchar_t path[MAX_PATH] = {};
+		GetModuleFileNameW(nullptr, path, MAX_PATH);
+		return path;
 	}
 
-	CString GetOpenCommand()
+	std::wstring GetOpenCommand()
 	{
-		CString Command;
-		Command.Format(_T("\"%s\" \"%%1\""), (LPCTSTR)GetExePath());
-		return Command;
+		return L"\"" + GetExePath() + L"\" \"%1\"";
 	}
 
-	CString ProgIdKey()
+	std::wstring ProgIdKey()
 	{
-		return CString(CLASSES) + PROG_ID;
+		return CLASSES + PROG_ID;
 	}
 
-	CString OpenWithKey(LPCTSTR szExt)
+	std::wstring OpenWithKey(const wchar_t* extension)
 	{
-		return CString(CLASSES) + szExt + _T("\\OpenWithProgids");
+		return CLASSES + extension + L"\\OpenWithProgids";
 	}
 
-	CString VerbKey(LPCTSTR szExt)
+	std::wstring VerbKey(const wchar_t* extension)
 	{
-		return CString(CLASSES) + _T("SystemFileAssociations\\") + szExt + _T("\\shell\\TexView3");
+		return CLASSES + L"SystemFileAssociations\\" + extension + L"\\shell\\ImgView";
 	}
 
-	bool SetString(const CString& Key, LPCTSTR szValueName, const CString& Value)
+	bool SetString(const std::wstring& key, const wchar_t* name, const std::wstring& value)
 	{
-		const DWORD nSize = (Value.GetLength() + 1) * sizeof(TCHAR);
-		return RegSetKeyValue(HKEY_CURRENT_USER, Key, szValueName, REG_SZ, (LPCTSTR)Value, nSize) == ERROR_SUCCESS;
+		const DWORD size = static_cast<DWORD>((value.size() + 1) * sizeof(wchar_t));
+		return RegSetKeyValueW(HKEY_CURRENT_USER, key.c_str(), name, REG_SZ, value.c_str(), size) == ERROR_SUCCESS;
 	}
 
 	// Removes a key, but only if nothing else is using it.
-	void DeleteKeyIfEmpty(const CString& Key)
+	void DeleteKeyIfEmpty(const std::wstring& key)
 	{
-		HKEY hKey = NULL;
-		if (RegOpenKeyEx(HKEY_CURRENT_USER, Key, 0, KEY_QUERY_VALUE, &hKey) != ERROR_SUCCESS)
+		HKEY handle = nullptr;
+		if (RegOpenKeyExW(HKEY_CURRENT_USER, key.c_str(), 0, KEY_QUERY_VALUE, &handle) != ERROR_SUCCESS)
 			return;
 
-		DWORD nSubKeys = 0, nValues = 0;
-		const LSTATUS Result = RegQueryInfoKey(hKey, NULL, NULL, NULL, &nSubKeys, NULL, NULL, &nValues, NULL, NULL, NULL, NULL);
-		RegCloseKey(hKey);
+		DWORD subKeys = 0, values = 0;
+		const LSTATUS result = RegQueryInfoKeyW(handle, nullptr, nullptr, nullptr, &subKeys, nullptr, nullptr, &values, nullptr, nullptr, nullptr, nullptr);
+		RegCloseKey(handle);
 
-		if (Result == ERROR_SUCCESS && nSubKeys == 0 && nValues == 0)
-			RegDeleteKey(HKEY_CURRENT_USER, Key);
+		if (result == ERROR_SUCCESS && subKeys == 0 && values == 0)
+			RegDeleteKeyW(HKEY_CURRENT_USER, key.c_str());
 	}
 }
 
 bool ShellRegistration::IsRegistered()
 {
-	TCHAR szCommand[MAX_PATH + 16] = { 0 };
-	DWORD nSize = sizeof(szCommand);
-	const CString Key = ProgIdKey() + _T("\\shell\\open\\command");
-	if (RegGetValue(HKEY_CURRENT_USER, Key, NULL, RRF_RT_REG_SZ, NULL, szCommand, &nSize) != ERROR_SUCCESS)
+	wchar_t command[MAX_PATH + 16] = {};
+	DWORD size = sizeof(command);
+	const std::wstring key = ProgIdKey() + L"\\shell\\open\\command";
+	if (RegGetValueW(HKEY_CURRENT_USER, key.c_str(), nullptr, RRF_RT_REG_SZ, nullptr, command, &size) != ERROR_SUCCESS)
 		return false;
 
-	return GetOpenCommand().CompareNoCase(szCommand) == 0;
+	return _wcsicmp(GetOpenCommand().c_str(), command) == 0;
 }
 
 bool ShellRegistration::Register()
 {
-	const CString Command = GetOpenCommand();
+	const std::wstring command = GetOpenCommand();
 
-	bool bOk = SetString(ProgIdKey(), NULL, _T("TexView3 Image"));
-	bOk &= SetString(ProgIdKey() + _T("\\DefaultIcon"), NULL, GetExePath() + _T(",1"));
-	bOk &= SetString(ProgIdKey() + _T("\\shell\\open\\command"), NULL, Command);
+	bool ok = SetString(ProgIdKey(), nullptr, L"ImgView Image");
+	ok &= SetString(ProgIdKey() + L"\\DefaultIcon", nullptr, GetExePath() + L",0");
+	ok &= SetString(ProgIdKey() + L"\\shell\\open\\command", nullptr, command);
 
-	for (LPCTSTR szExt : EXTENSIONS)
+	for (const wchar_t* extension : EXTENSIONS)
 	{
-		bOk &= RegSetKeyValue(HKEY_CURRENT_USER, OpenWithKey(szExt), PROG_ID, REG_NONE, NULL, 0) == ERROR_SUCCESS;
-		bOk &= SetString(VerbKey(szExt), NULL, _T("Open with TexView3"));
-		bOk &= SetString(VerbKey(szExt), _T("Icon"), GetExePath());
-		bOk &= SetString(VerbKey(szExt) + _T("\\command"), NULL, Command);
+		ok &= RegSetKeyValueW(HKEY_CURRENT_USER, OpenWithKey(extension).c_str(), PROG_ID, REG_NONE, nullptr, 0) == ERROR_SUCCESS;
+		ok &= SetString(VerbKey(extension), nullptr, L"Open with ImgView");
+		ok &= SetString(VerbKey(extension), L"Icon", GetExePath());
+		ok &= SetString(VerbKey(extension) + L"\\command", nullptr, command);
 	}
 
-	SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
-	return bOk;
+	SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+	return ok;
 }
 
 void ShellRegistration::Unregister()
 {
-	RegDeleteTree(HKEY_CURRENT_USER, ProgIdKey());
+	RegDeleteTreeW(HKEY_CURRENT_USER, ProgIdKey().c_str());
 
-	for (LPCTSTR szExt : EXTENSIONS)
+	for (const wchar_t* extension : EXTENSIONS)
 	{
-		RegDeleteKeyValue(HKEY_CURRENT_USER, OpenWithKey(szExt), PROG_ID);
-		DeleteKeyIfEmpty(OpenWithKey(szExt));
-		DeleteKeyIfEmpty(CString(CLASSES) + szExt);
+		RegDeleteKeyValueW(HKEY_CURRENT_USER, OpenWithKey(extension).c_str(), PROG_ID);
+		DeleteKeyIfEmpty(OpenWithKey(extension));
+		DeleteKeyIfEmpty(CLASSES + extension);
 
-		RegDeleteTree(HKEY_CURRENT_USER, VerbKey(szExt));
-		const CString Parent = CString(CLASSES) + _T("SystemFileAssociations\\") + szExt;
-		DeleteKeyIfEmpty(Parent + _T("\\shell"));
-		DeleteKeyIfEmpty(Parent);
+		RegDeleteTreeW(HKEY_CURRENT_USER, VerbKey(extension).c_str());
+		const std::wstring parent = CLASSES + L"SystemFileAssociations\\" + extension;
+		DeleteKeyIfEmpty(parent + L"\\shell");
+		DeleteKeyIfEmpty(parent);
 	}
 
-	SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
+	SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
 }

@@ -7,8 +7,10 @@ Copyright (c) 2006-2012 Blaine Myers / Beem Software.
 
 ## Download
 
-Get the TexView3 viewer from the
-[Releases](https://github.com/beemfx/img_lib/releases) page.
+Get the viewer from the
+[Releases](https://github.com/beemfx/img_lib/releases) page. The current release has
+TexView3, the older viewer, whose source is on the
+[TexView3](https://github.com/beemfx/img_lib/tree/TexView3) branch.
 
 To open images from Explorer, turn on **File > Add to Explorer Menus** in the
 viewer. It applies to your user account only, and choosing it again removes it.
@@ -19,7 +21,7 @@ viewer. It applies to your user account only, and choosing it again removes it.
 | --- | --- |
 | [img_lib](img_lib) | The library. Start with `img_lib.h`. |
 | [3rdParty](3rdParty) | zlib, libpng, giflib and libjpeg-turbo, as submodules. |
-| [Demo](Demo) | TexView3, a texture viewer built on the library. |
+| [Demo](Demo) | ImgView, a basic image viewer built on the library. |
 
 ## Building
 
@@ -28,7 +30,7 @@ Clone with the submodules:
     git clone --recursive https://github.com/beemfx/img_lib
 
 Open `img_lib.slnx` in Visual Studio 2026 and build for x64 (the default) or x86. The projects use
-the v145 toolset, and the demo needs MFC. The project files are in `VS/`.
+the v145 toolset. The project files are in `VS/`.
 
 Output goes to `_BUILD/` inside the repository. Binaries and PDBs are in
 `_BUILD/<Configuration>_<Platform>/`, for example `_BUILD/Release_x64/`, and
