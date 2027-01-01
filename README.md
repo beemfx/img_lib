@@ -56,4 +56,6 @@ added from the Beem.Media repository.
 
 The library and demo are MIT licensed. See [LICENSE](LICENSE). There is a copy in
 `img_lib/`, so it goes with the source when you copy that folder. The libraries in
-`3rdParty` are not covered by it; they have their own licenses.
+`3rdParty` are not covered by it; they have their own licenses. Their notices are
+in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), which has to go with any
+binary you distribute. The build copies it next to the viewer.
