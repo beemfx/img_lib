@@ -3,14 +3,20 @@
 A small image loading library written in C. It loads BMP, TGA, PNG, JPG and GIF
 images from a file or from memory.
 
-Copyright (c) 2006-2012 Blaine Myers / Beem Software.
+Copyright (c) 2006-2026 Beem Media.
 
 ## Download
 
-Get the viewer from the
-[Releases](https://github.com/beemfx/img_lib/releases) page. The current release has
-TexView3, the older viewer, whose source is on the
-[TexView3](https://github.com/beemfx/img_lib/tree/TexView3) branch.
+Get ImgView, the viewer in [Demo](Demo), from the
+[latest release](https://github.com/beemfx/img_lib/releases/latest). It needs
+Windows 10 version 1703 or later. Choose the x64 zip, or x86 for 32-bit Windows.
+
+The latest [Microsoft Visual C++ v14 Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
+must be installed, for the same architecture as the zip.
+
+ImgView replaces TexView3, the viewer in releases up to v1.01. TexView3's source
+is kept for reference on the
+[TexView3 branch](https://github.com/beemfx/img_lib/tree/TexView3).
 
 To open images from Explorer, turn on **File > Add to Explorer Menus** in the
 viewer. It applies to your user account only, and choosing it again removes it.

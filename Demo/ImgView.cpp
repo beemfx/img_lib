@@ -574,7 +574,7 @@ namespace
 	void ShowAbout()
 	{
 		TaskDialog(g_viewer.frame, GetModuleHandleW(nullptr), L"About ImgView", APP_NAME,
-			L"A basic image viewer built on img_lib.\n(c) Beem Media. All rights reserved.\n\n"
+			L"Version 2.0\nA basic image viewer built on img_lib.\n(c) 2006-2026 Beem Media. All rights reserved.\n\n"
 			L"Uses zlib, libpng, giflib and libjpeg-turbo.\n"
 			L"This software is based in part on the work of the Independent JPEG Group.", TDCBF_OK_BUTTON, MAKEINTRESOURCEW(ICON_ID), nullptr);
 	}
