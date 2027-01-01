@@ -17,7 +17,7 @@
 #define BMP_ALPHABITFIELDS 6
 
 // The things we need to know about a file, taken from its headers.
-typedef struct _bmp_info_s
+typedef struct bmp_info_s
 {
 	img_dword nWidth;
 	img_dword nHeight;
@@ -35,9 +35,9 @@ typedef struct _bmp_info_s
 
 // Function prototypes for bitmap files.
 static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_s* pInfo);
-static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage);
-static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage);
-static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage);
+static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage);
+static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage);
+static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage);
 
 // Values in the file are little endian.
 static img_dword BMP_Word(const img_byte* p)
@@ -56,9 +56,9 @@ static img_bool BMP_Read(img_void* stream, IMG_CALLBACKS* lpCB, img_void* pBuffe
 }
 
 // The loading function.
-HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
+IMG* IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
-	IMAGE_S* lpImage=IMG_NULL;
+	IMG* lpImage=NULL;
 	bmp_info_s Info;
 	img_dword nBytesPerPixel=0;
 	img_bool bRead=IMG_FALSE;
@@ -73,13 +73,13 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 
 	memset(&Info, 0, sizeof(bmp_info_s));
 	if(!BMP_ReadHeaders(stream, lpCB, &Info))
-		return IMG_NULL;
+		return NULL;
 
-	lpImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
+	lpImage=(IMG*)img_malloc(sizeof(IMG));
 	if(!lpImage)
-		return IMG_NULL;
+		return NULL;
 
-	memset(lpImage, 0, sizeof(IMAGE_S));
+	memset(lpImage, 0, sizeof(IMG));
 	lpImage->nWidth=(img_word)Info.nWidth;
 	lpImage->nHeight=(img_word)Info.nHeight;
 	lpImage->nOrient=Info.bTopDown?IMGORIENT_TOPLEFT:IMGORIENT_BOTTOMLEFT;
@@ -118,7 +118,7 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(Info.nWidth*Info.nHeight>0xFFFFFFFFUL/nBytesPerPixel)
 	{
 		img_free(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 	lpImage->nDataSize=Info.nWidth*Info.nHeight*nBytesPerPixel;
 
@@ -126,13 +126,13 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!lpImage->pImage)
 	{
 		img_free(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 
 	if(Info.nBitCount<=8 && !BMP_ReadPalette(stream, lpCB, &Info, lpImage))
 	{
 		IMG_Delete(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 
 	lpCB->seek(stream, Info.nDataOffset, IMG_SEEK_SET);
@@ -144,10 +144,10 @@ HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!bRead)
 	{
 		IMG_Delete(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 
-	return (HIMG)lpImage;
+	return lpImage;
 }
 
 // BMP_ReadHeaders reads and checks the headers. It returns IMG_FALSE if the
@@ -293,9 +293,9 @@ static img_bool BMP_ReadHeaders(img_void* stream, IMG_CALLBACKS* lpCB, bmp_info_
 	return IMG_TRUE;
 }
 
-static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage)
+static img_bool BMP_ReadPalette(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage)
 {
-	img_byte* pPalette=IMG_NULL;
+	img_byte* pPalette=NULL;
 	img_dword i=0;
 
 	// There is an entry for every value a pixel can have.
@@ -343,7 +343,7 @@ static img_byte BMP_Channel(img_dword nPixel, img_dword nMask)
 }
 
 // BMP_ConvertRow converts a row from the file into a row of the image.
-static void BMP_ConvertRow(const img_byte* pSrc, img_byte* pDest, const bmp_info_s* pInfo, const IMAGE_S* lpImage)
+static void BMP_ConvertRow(const img_byte* pSrc, img_byte* pDest, const bmp_info_s* pInfo, const IMG* lpImage)
 {
 	img_dword x=0;
 	img_dword nPixel=0;
@@ -385,7 +385,7 @@ static void BMP_ConvertRow(const img_byte* pSrc, img_byte* pDest, const bmp_info
 
 // BMP_ReadRows reads uncompressed pixels. The rows are kept in the order they
 // have in the file.
-static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage)
+static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage)
 {
 	img_dword y=0;
 	img_dword nDestRow=pInfo->nWidth*(lpImage->nBitDepth/8);
@@ -413,7 +413,7 @@ static img_bool BMP_ReadRows(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_in
 // BMP_DecodeRLE decodes RLE4 and RLE8 data. Pixels which the data skips over
 // are given the first color. Returns IMG_FALSE if the data ends early or
 // goes outside the image.
-static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMAGE_S* lpImage)
+static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_info_s* pInfo, IMG* lpImage)
 {
 	img_byte* pImage=(img_byte*)lpImage->pImage;
 	img_bool b4Bit=pInfo->nCompression==BMP_RLE4;
@@ -421,7 +421,7 @@ static img_bool BMP_DecodeRLE(img_void* stream, IMG_CALLBACKS* lpCB, const bmp_i
 	img_byte pData[256];
 	img_dword x=0, y=0; // Where the next pixel goes.
 	img_dword nCount=0, nBytes=0, i=0;
-	img_byte* pDest=IMG_NULL;
+	img_byte* pDest=NULL;
 
 	memset(pImage, 0, lpImage->nDataSize);
 

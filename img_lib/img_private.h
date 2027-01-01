@@ -7,7 +7,7 @@
 
 // This is the structure of the image format.
 // All loaders need to fill this data structure in.
-typedef struct _IMAGE_S
+struct IMG
 {
 	img_word  nWidth;          // Image Width
 	img_word  nHeight;         // Image Height
@@ -21,13 +21,13 @@ typedef struct _IMAGE_S
 	IMGFMT    nPaletteFmt;     // Image Palette Format
 	void*     pImage;          // Image Data.
 	void*     pPalette;        // Palette Data.
-}IMAGE_S;
+};
 
 // The structure for the callback functions used when opening the
 // image.
-typedef struct _IMG_CALLBACKS{
+typedef struct IMG_CALLBACKS{
 	img_int (IMG_FUNC *close)(img_void* stream);
-	img_int (IMG_FUNC *seek)(img_void* stream, img_long offset, img_int origin);
+	img_int (IMG_FUNC *seek)(img_void* stream, img_long offset, IMGSEEK origin);
 	img_long (IMG_FUNC *tell)(img_void* stream);
 	img_uint (IMG_FUNC *read)(img_void* buffer, img_uint size, img_uint count, img_void* stream);
 }IMG_CALLBACKS;
@@ -35,18 +35,17 @@ typedef struct _IMG_CALLBACKS{
 // All memory the library allocates goes through these.
 void* img_malloc(size_t nSize);
 void img_free(void* pMemory);
-#define IMG_SAFE_FREE(p) if(p){img_free(p);p=IMG_NULL;}
 
-HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
-HIMG IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
-HIMG IMG_LoadGIFCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
-HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
-HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
+IMG* IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
+IMG* IMG_LoadBMPCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
+IMG* IMG_LoadGIFCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
+IMG* IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
+IMG* IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB);
 
 
 img_void* img_file_open(img_void* pData, img_dword nSize);
 img_int img_file_close(img_void* stream);
-img_int img_file_seek(img_void* stream, img_long offset, img_int origin);
+img_int img_file_seek(img_void* stream, img_long offset, IMGSEEK origin);
 img_long img_file_tell(img_void* stream);
 img_uint img_file_read(img_void* buffer, img_uint size, img_uint count, img_void* stream);
 

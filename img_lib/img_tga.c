@@ -5,10 +5,24 @@
 #include <string.h>
 
 // Definitions and types used by TGAs.
-#define TGA_IMAGE_ORIGIN(p)  (((p)&0x30) >> 4)
+static inline IMGORIENT TGA_ImageOrigin(img_byte nImageDesc)
+{
+	// Bit 4 means right to left and bit 5 means top to bottom.
+	switch(nImageDesc&0x30)
+	{
+	case 0x10:
+		return IMGORIENT_BOTTOMRIGHT;
+	case 0x20:
+		return IMGORIENT_TOPLEFT;
+	case 0x30:
+		return IMGORIENT_TOPRIGHT;
+	default:
+		return IMGORIENT_BOTTOMLEFT;
+	}
+}
 
 // TGA Header
-typedef struct _TGAHEADER{
+typedef struct TGAHEADER{
 	img_byte nIDSize;
 	img_byte nColorMapType;
 	img_byte nImageType;
@@ -34,15 +48,15 @@ static img_bool TGA_ReadHeader(
 static img_bool TGA_ReadRLEData(
 	img_void* stream,
 	IMG_CALLBACKS* lpCB,
-	IMAGE_S* lpImage);
+	IMG* lpImage);
 
-static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage);
+static img_bool TGA_ExpandGrayscale(IMG* lpImage);
 
-static void TGA_FixEmptyAlpha(IMAGE_S* lpImage);
+static void TGA_FixEmptyAlpha(IMG* lpImage);
 
-HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
+IMG* IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
-	IMAGE_S* lpImage=NULL;
+	IMG* lpImage=NULL;
 	TGAHEADER Header;
 	char szImageID[255];
 	img_dword nEntrySize=0;
@@ -55,11 +69,11 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		return NULL;
 
 
-	lpImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
+	lpImage=(IMG*)img_malloc(sizeof(IMG));
 	if(!lpImage)
-		return IMG_NULL;
+		return NULL;
 
-	memset(lpImage, 0, sizeof(IMAGE_S));
+	memset(lpImage, 0, sizeof(IMG));
 	memset(&Header, 0, sizeof(TGAHEADER));
 
 	// Read the header. This function also ensures that we have a
@@ -67,7 +81,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!TGA_ReadHeader(stream, lpCB, &Header))
 	{
 		img_free(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 
 	// Copy the data into our image structure.
@@ -78,14 +92,14 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		Header.nBitsPerPixel=16;
 	bColorMapped=Header.nImageType==1 || Header.nImageType==9;
 	lpImage->nBitDepth=Header.nBitsPerPixel;
-	lpImage->nOrient=(IMGORIENT)TGA_IMAGE_ORIGIN(Header.nImageDesc);
+	lpImage->nOrient=TGA_ImageOrigin(Header.nImageDesc);
 	lpImage->nDataSize=(img_dword)Header.nWidth*Header.nHeight*(Header.nBitsPerPixel/8);
 
 	// The header has been read, so the image ID is next.
 	if(lpCB->read(szImageID, 1, Header.nIDSize, stream)!=Header.nIDSize)
 	{
 		IMG_Delete(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 
 	// Now read the color map data if it exists.
@@ -104,7 +118,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		if(!lpImage->pPalette)
 		{
 			IMG_Delete(lpImage);
-			return IMG_NULL;
+			return NULL;
 		}
 		memset(lpImage->pPalette, 0, lpImage->nPaletteSize);
 
@@ -116,7 +130,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 			stream)!=nFileColors)
 		{
 			IMG_Delete(lpImage);
-			return IMG_NULL;
+			return NULL;
 		}
 	}
 	else if(Header.nColorMapType)
@@ -129,7 +143,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 			if(lpCB->read(szImageID, 1, nChunk, stream)!=nChunk)
 			{
 				IMG_Delete(lpImage);
-				return IMG_NULL;
+				return NULL;
 			}
 			nSkip-=nChunk;
 		}
@@ -140,7 +154,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!lpImage->pImage)
 	{
 		IMG_Delete(lpImage);
-		return IMG_NULL;
+		return NULL;
 	}
 	// Read the data.  If the data is compressed we need to decode.
 	if((Header.nImageType >= 9) && (Header.nImageType <=11))
@@ -148,7 +162,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		if(!TGA_ReadRLEData(stream, lpCB, lpImage))
 		{
 			IMG_Delete(lpImage);
-			return IMG_NULL;
+			return NULL;
 		}
 	}
 	else
@@ -160,7 +174,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 			stream)!=lpImage->nDataSize)
 		{
 			IMG_Delete(lpImage);
-			return IMG_NULL;
+			return NULL;
 		}
 	}
 
@@ -181,7 +195,7 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 			lpImage->nPaletteFmt=IMGFMT_A8R8G8B8;
 			break;
 		default:
-			lpImage->nPaletteFmt=IMGFMT_UNKNOWN;
+			lpImage->nPaletteFmt=IMGFMT_NONE;
 			break;
 		}
 		break;
@@ -199,8 +213,8 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		lpImage->nPaletteFmt=IMGFMT_NONE;
 		break;
 	default:
-		lpImage->nDataFmt=IMGFMT_UNKNOWN;
-		lpImage->nPaletteFmt=IMGFMT_UNKNOWN;
+		lpImage->nDataFmt=IMGFMT_NONE;
+		lpImage->nPaletteFmt=IMGFMT_NONE;
 		break;
 	}
 
@@ -214,11 +228,11 @@ HIMG IMG_LoadTGACallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		if(!TGA_ExpandGrayscale(lpImage))
 		{
 			IMG_Delete(lpImage);
-			return IMG_NULL;
+			return NULL;
 		}
 	}
 
-	return (HIMG)lpImage;
+	return lpImage;
 }
 
 
@@ -337,7 +351,7 @@ static img_bool TGA_ReadHeader(
 // TGA_ReadRLEData reads RLE data out of the file, decompressing it as it goes
 // along. lpImage->pImage needs to be allocated to lpImage->nDataSize bytes.
 // Returns IMG_FALSE if the data ends early or does not fit in the image.
-static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* lpImage)
+static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMG* lpImage)
 {
 	img_byte* pDest=(img_byte*)lpImage->pImage;
 	img_byte pPixel[4];
@@ -383,7 +397,7 @@ static img_bool TGA_ReadRLEData(img_void* stream, IMG_CALLBACKS* lpCB, IMAGE_S* 
 // TGA_ExpandGrayscale replaces the 8 bit grayscale data in lpImage with 24 bit
 // RGB data. Returns IMG_FALSE, leaving the image as it was, if there isn't
 // enough memory.
-static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
+static img_bool TGA_ExpandGrayscale(IMG* lpImage)
 {
 	const img_byte* pGray=(const img_byte*)lpImage->pImage;
 	img_dword nPixels=lpImage->nDataSize;
@@ -411,7 +425,7 @@ static img_bool TGA_ExpandGrayscale(IMAGE_S* lpImage)
 // Some programs write such files, declaring no alpha bits, and they would
 // otherwise be completely transparent. Only call this when the header declares
 // no alpha bits.
-static void TGA_FixEmptyAlpha(IMAGE_S* lpImage)
+static void TGA_FixEmptyAlpha(IMG* lpImage)
 {
 	img_byte* pData=(img_byte*)lpImage->pImage;
 	img_dword i=0;

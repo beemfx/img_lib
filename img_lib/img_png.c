@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct _png_io
+typedef struct png_io
 {
 	img_void* file;
 	IMG_CALLBACKS* pCB;
@@ -44,17 +44,17 @@ static void user_read_data(png_structp png_ptr, png_bytep data, png_size_t lengt
 }
 
 
-HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
+IMG* IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
-	png_structp png_ptr=IMG_NULL;
-	png_infop info_ptr=IMG_NULL;
-	png_io io_ptr={IMG_NULL, IMG_NULL};
+	png_structp png_ptr=NULL;
+	png_infop info_ptr=NULL;
+	png_io io_ptr={NULL, NULL};
 	
 	img_dword i=0;
 	img_byte signature[8];
 	// The img_lib stuff:
 	// Volatile, since it changes after setjmp and is used if longjmp is called.
-	IMAGE_S* volatile pImage=IMG_NULL;
+	IMG* volatile pImage=NULL;
 	png_uint_32 nWidth=0, nHeight=0;
 	img_dword nBytesPerPixel=0;
 
@@ -62,21 +62,21 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	// Check the signature first, so libpng only sees PNG files.
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 	if(lpCB->read(signature, 1, sizeof(signature), stream)!=sizeof(signature) || png_sig_cmp(signature, 0, sizeof(signature)))
-		return IMG_NULL;
+		return NULL;
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 
 	// Create the png_struct.
 	png_ptr = png_create_read_struct_2(
 		PNG_LIBPNG_VER_STRING, 
-		IMG_NULL,
+		NULL,
 		user_error_fn, 
 		user_warning_fn,
-		IMG_NULL,
+		NULL,
 		user_malloc,
 		user_free);
 		
 	if (!png_ptr)
-		return IMG_NULL;
+		return NULL;
 		
 	info_ptr = png_create_info_struct(png_ptr);
 	if (!info_ptr)
@@ -86,7 +86,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 			(png_infopp)NULL, 
 			(png_infopp)NULL);
 
-		return IMG_NULL;
+		return NULL;
 	}
 	// If the png reading functions fail at
 	// some point we have this error catching.
@@ -100,10 +100,10 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		// If the image has been allocated, we'll free any memory.
 		if(pImage)
 		{
-			IMG_SAFE_FREE(pImage->pImage);
-			IMG_SAFE_FREE(pImage);
+			img_free(pImage->pImage);
+			img_free(pImage);
 		}
-		return IMG_NULL;	
+		return NULL;	
 	}
 	
 	
@@ -121,7 +121,7 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	// We won't support 64 bit images and we'll reverse the color components.
 	// We also make sure we don't get a paletted image, and that grayscale
 	// is expanded to RGB since there is no gray pixel format.
-	png_read_png(png_ptr, info_ptr, PNG_TRANSFORM_STRIP_16|PNG_TRANSFORM_BGR|PNG_TRANSFORM_EXPAND|PNG_TRANSFORM_GRAY_TO_RGB, IMG_NULL);
+	png_read_png(png_ptr, info_ptr, PNG_TRANSFORM_STRIP_16|PNG_TRANSFORM_BGR|PNG_TRANSFORM_EXPAND|PNG_TRANSFORM_GRAY_TO_RGB, NULL);
 	
 	
 	
@@ -134,10 +134,10 @@ HIMG IMG_LoadPNGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 		longjmp(png_jmpbuf(png_ptr), 1);
 
 	// Allocate memory for the image:
-	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
+	pImage=(IMG*)img_malloc(sizeof(IMG));
 	if(!pImage)
 		longjmp(png_jmpbuf(png_ptr), 1);
-	memset(pImage, 0, sizeof(IMAGE_S));	
+	memset(pImage, 0, sizeof(IMG));	
 	pImage->nWidth=(img_word)nWidth;
 	pImage->nHeight=(img_word)nHeight;
 	pImage->nBitDepth=(img_byte)png_get_bit_depth(png_ptr, info_ptr)*png_get_channels(png_ptr, info_ptr);

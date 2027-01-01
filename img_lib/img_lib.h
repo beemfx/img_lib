@@ -9,7 +9,7 @@
 extern "C" {
 #endif // __cplusplus
 
-// Replaces malloc and free for the library. Pass IMG_NULL for both to go back to
+// Replaces malloc and free for the library. Pass NULL for both to go back to
 // them. Returns IMG_FALSE, changing nothing, if only one function is given.
 //
 // Call this before opening any images, since memory must be freed by the
@@ -28,28 +28,28 @@ img_bool IMG_FUNC IMG_SetAllocator(IMG_MALLOC_PROC pMalloc, IMG_FREE_PROC pFree)
 // the library was built with libpng, giflib and libjpeg. Only the first image of
 // an animated GIF is loaded.
 //
-// Returns IMG_NULL if pData is null, nSize is zero, the format is not supported,
+// Returns NULL if pData is null, nSize is zero, the format is not supported,
 // the data is damaged or truncated, or there is not enough memory. Otherwise the
 // returned image must be freed with IMG_Delete.
-HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize);
+IMG* IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize);
 
 // Opens an image file, as IMG_OpenMemory does. The whole file is read into
 // temporary memory and closed before this returns, so the file is not held open.
 //
-// Returns IMG_NULL if the file can't be read, is empty, or is too large for
+// Returns NULL if the file can't be read, is empty, or is too large for
 // ftell (2 GB or more on Windows), or for any reason IMG_OpenMemory would.
 // Otherwise the returned image must be freed with IMG_Delete.
-HIMG IMG_FUNC IMG_OpenA(const img_char* szFilename);
+IMG* IMG_FUNC IMG_OpenA(const img_char* szFilename);
 
 // IMG_OpenA with a wide character file name. Only available when building with
 // the Microsoft runtime.
 #if defined(_MSC_VER)
-HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename);
+IMG* IMG_FUNC IMG_OpenW(const img_wchar* szFilename);
 #endif
 
 // Frees an image. The handle must not be used afterwards. Returns IMG_FALSE if
-// hImage is null.
-img_bool IMG_FUNC IMG_Delete(HIMG hImage);
+// lpImage is null.
+img_bool IMG_FUNC IMG_Delete(IMG* lpImage);
 
 // Describes an image as it is stored, which may differ from how it was stored in
 // its file. Returns IMG_FALSE if either argument is null.
@@ -58,9 +58,7 @@ img_bool IMG_FUNC IMG_Delete(HIMG hImage);
 // is an 8 bit index, and PaletteFormat and PaletteBitDepth describe the palette.
 // NumPaletteEntries may be more than the number of colors in the file. Images
 // without a palette have no palette entries.
-img_bool IMG_FUNC IMG_GetDesc(
-	HIMG hImage,
-	IMG_DESC* lpDescript);
+img_bool IMG_FUNC IMG_GetDesc(IMG* lpImage, IMG_DESC* lpDescript);
 
 // Copies an image into a buffer you provide, converting it to another pixel
 // format and stretching or shrinking it to fit.
@@ -78,7 +76,7 @@ img_bool IMG_FUNC IMG_GetDesc(
 //   pImage: The buffer, at least nPitch*nHeight bytes.
 //
 // rcSrc is the part of the image to copy, measured from the top left, whatever
-// order the rows are stored in. IMG_NULL copies the whole image.
+// order the rows are stored in. NULL copies the whole image.
 //
 // IMGFILTER_LINEAR averages pixels when shrinking to half size or less.
 // Otherwise, and when stretching, the nearest pixel is used.
@@ -88,10 +86,9 @@ img_bool IMG_FUNC IMG_GetDesc(
 // IMGFMT_PALETTE copies palette indices without filtering, and is only allowed
 // for images with a palette; get the colors with IMG_GetPalette.
 //
-// Returns IMG_FALSE if hImage, pDest or pDest->pImage is null, or the format or
+// Returns IMG_FALSE if lpImage, pDest or pDest->pImage is null, or the format or
 // orientation is not valid.
-img_bool IMG_FUNC IMG_CopyBits(
-	HIMG hImage,
+img_bool IMG_FUNC IMG_CopyBits(IMG* lpImage,
 	IMG_DEST_RECT* pDest,
 	IMGFILTER Filter,
 	IMG_RECT* rcSrc,
@@ -101,9 +98,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 // NumPaletteEntries*PaletteBitDepth/8 bytes, as given by IMG_GetDesc. The
 // entries are in PaletteFormat. Returns IMG_FALSE if the image has no palette or
 // either argument is null.
-img_bool IMG_FUNC IMG_GetPalette(
-	HIMG hImage,
-	img_void* lpDataOut);
+img_bool IMG_FUNC IMG_GetPalette(IMG* lpImage, img_void* lpDataOut);
 
 #ifdef __cplusplus
 }

@@ -8,13 +8,18 @@
 #include <stdlib.h>
 #include <string.h>
 
-// The allocator given to IMG_SetAllocator, or IMG_NULL to use the CRT.
-static IMG_MALLOC_PROC s_pMalloc=IMG_NULL;
-static IMG_FREE_PROC s_pFree=IMG_NULL;
+// The allocator given to IMG_SetAllocator, or NULL to use the CRT.
+static IMG_MALLOC_PROC s_pMalloc=NULL;
+static IMG_FREE_PROC s_pFree=NULL;
+
+static inline img_long IMG_Clamp(img_long nValue, img_long nMin, img_long nMax)
+{
+	return nValue>nMax?nMax:nValue<nMin?nMin:nValue;
+}
 
 img_bool IMG_FUNC IMG_SetAllocator(IMG_MALLOC_PROC pMalloc, IMG_FREE_PROC pFree)
 {
-	if((pMalloc==IMG_NULL)!=(pFree==IMG_NULL))
+	if((pMalloc==NULL)!=(pFree==NULL))
 		return IMG_FALSE;
 
 	s_pMalloc=pMalloc;
@@ -38,9 +43,9 @@ void img_free(void* pMemory)
 		free(pMemory);
 }
 
-static HIMG IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
+static IMG* IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
-	HIMG hImage=IMG_NULL;
+	IMG* lpImage=NULL;
 	img_byte pSignature[8]={0};
 
 	// The first bytes of a file tell us which loader to use.
@@ -51,47 +56,47 @@ static HIMG IMG_OpenCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	if(!memcmp(pSignature, "\x89PNG\r\n\x1a\n", 8))
 	{
 #if IMG_HAS_PNG
-		hImage=IMG_LoadPNGCallbacks(stream, lpCB);
+		lpImage=IMG_LoadPNGCallbacks(stream, lpCB);
 #endif
 	}
 	else if(!memcmp(pSignature, "BM", 2))
 	{
-		hImage=IMG_LoadBMPCallbacks(stream, lpCB);
+		lpImage=IMG_LoadBMPCallbacks(stream, lpCB);
 	}
 	else if(!memcmp(pSignature, "GIF87a", 6) || !memcmp(pSignature, "GIF89a", 6))
 	{
 #if IMG_HAS_GIF
-		hImage=IMG_LoadGIFCallbacks(stream, lpCB);
+		lpImage=IMG_LoadGIFCallbacks(stream, lpCB);
 #endif
 	}
 	else if(!memcmp(pSignature, "\xFF\xD8\xFF", 3))
 	{
 #if IMG_HAS_JPG
-		hImage=IMG_LoadJPGCallbacks(stream, lpCB);
+		lpImage=IMG_LoadJPGCallbacks(stream, lpCB);
 #endif
 	}
 	else
 	{
 		// TGA has no signature.
-		hImage=IMG_LoadTGACallbacks(stream, lpCB);
+		lpImage=IMG_LoadTGACallbacks(stream, lpCB);
 	}
 
 	lpCB->close(stream);
-	return hImage;
+	return lpImage;
 }
 
-HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
+IMG* IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
 {
-	img_void* pFile=IMG_NULL;
+	img_void* pFile=NULL;
 	IMG_CALLBACKS cb;
 
 	if(!pData || !nSize)
-		return IMG_NULL;
+		return NULL;
 
 	pFile=img_file_open(pData, nSize);
 
 	if(!pFile)
-		return IMG_NULL;
+		return NULL;
 
 	cb.close=img_file_close;
 	cb.read=img_file_read;
@@ -103,12 +108,12 @@ HIMG IMG_FUNC IMG_OpenMemory(img_void* pData, img_dword nSize)
 
 // IMG_OpenFile reads all of an open file and opens the image in it. The file
 // is closed.
-static HIMG IMG_OpenFile(FILE* fin)
+static IMG* IMG_OpenFile(FILE* fin)
 {
 	long nSize=0;
 	size_t nRead=0;
-	img_void* buffer=IMG_NULL;
-	HIMG hTemp=IMG_NULL;
+	img_void* buffer=NULL;
+	IMG* hTemp=NULL;
 
 	// Get the size. This fails for files too big for a long.
 	if(!fseek(fin, 0, SEEK_END))
@@ -118,7 +123,7 @@ static HIMG IMG_OpenFile(FILE* fin)
 	if(!buffer)
 	{
 		fclose(fin);
-		return IMG_NULL;
+		return NULL;
 	}
 
 	// Read the whole file into a buffer.
@@ -133,55 +138,53 @@ static HIMG IMG_OpenFile(FILE* fin)
 	return hTemp;
 }
 
-HIMG IMG_FUNC IMG_OpenA(const char* szFilename)
+IMG* IMG_FUNC IMG_OpenA(const char* szFilename)
 {
-	FILE* fin=IMG_NULL;
+	FILE* fin=NULL;
 
 	if(!szFilename)
-		return IMG_NULL;
+		return NULL;
 
 #if defined(_MSC_VER)
 	fopen_s(&fin, szFilename, "rb");
 #else
 	fin=fopen(szFilename, "rb");
 #endif
-	return fin?IMG_OpenFile(fin):IMG_NULL;
+	return fin?IMG_OpenFile(fin):NULL;
 }
 
 #if defined(_MSC_VER)
-HIMG IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
+IMG* IMG_FUNC IMG_OpenW(const img_wchar* szFilename)
 {
-	FILE* fin=IMG_NULL;
+	FILE* fin=NULL;
 
 	if(!szFilename)
-		return IMG_NULL;
+		return NULL;
 
 	_wfopen_s(&fin, szFilename, L"rb");
-	return fin?IMG_OpenFile(fin):IMG_NULL;
+	return fin?IMG_OpenFile(fin):NULL;
 }
 #endif // _MSC_VER
 
-img_bool IMG_FUNC IMG_Delete(HIMG hImage)
+img_bool IMG_FUNC IMG_Delete(IMG* lpImage)
 {
-	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 
 	if(!lpImage)
 		return IMG_FALSE;
 
 	// Delete the image data and palette.
-	IMG_SAFE_FREE(lpImage->pImage);
-	IMG_SAFE_FREE(lpImage->pPalette);
+	img_free(lpImage->pImage);
+	img_free(lpImage->pPalette);
 
 	// Delete the structure.
-	img_free(hImage);
+	img_free(lpImage);
 	return IMG_TRUE;
 }
 
 img_bool IMG_FUNC IMG_GetPalette(
-	HIMG hImage,
+	IMG* lpImage,
 	void* lpDataOut)
 {
-	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 
 	if(!lpImage || !lpDataOut || !lpImage->pPalette)
 		return 0;
@@ -194,7 +197,10 @@ img_bool IMG_FUNC IMG_GetPalette(
 	return 1;
 }
 
-#define IMG_scale_float(value, scale) (long)(((float)value)*(scale))
+static inline unsigned long IMG_ScaleChannel(unsigned long nValue, float fScale)
+{
+	return (unsigned long)((float)nValue*fScale);
+}
 
 static img_bool IMG_ChangePixelFmt(
 	unsigned long* color, 
@@ -223,9 +229,9 @@ static img_bool IMG_ChangePixelFmt(
 		b=((*color)&0x001F)>>0;
 
 		a=extra;
-		r=IMG_scale_float(r, 255.0f/31.0f);
-		g=IMG_scale_float(g, 255.0f/31.0f);
-		b=IMG_scale_float(b, 255.0f/31.0f);
+		r=IMG_ScaleChannel(r, 255.0f/31.0f);
+		g=IMG_ScaleChannel(g, 255.0f/31.0f);
+		b=IMG_ScaleChannel(b, 255.0f/31.0f);
 		break;
 	case IMGFMT_R5G6B5:
 		a = extra;
@@ -233,9 +239,9 @@ static img_bool IMG_ChangePixelFmt(
 		g = ((*color)&0x07E0)>>5;
 		b = ((*color)&0x001F)>>0;
 
-		r=IMG_scale_float(r, 255.0f/31.0f);
+		r=IMG_ScaleChannel(r, 255.0f/31.0f);
 		g=(g*255)/63; // As a float this truncates full green to 254.
-		b=IMG_scale_float(b, 255.0f/31.0f);
+		b=IMG_ScaleChannel(b, 255.0f/31.0f);
 		break;
 	case IMGFMT_A8R8G8B8:
 		// Not 100% sure this is getting the right value.
@@ -267,16 +273,16 @@ static img_bool IMG_ChangePixelFmt(
 	switch(newdepth)
 	{
 		case IMGFMT_X1R5G5B5:
-			r=IMG_scale_float(r, 31.0f/255.0f);
-			g=IMG_scale_float(g, 31.0f/255.0f);
-			b=IMG_scale_float(b, 31.0f/255.0f);
+			r=IMG_ScaleChannel(r, 31.0f/255.0f);
+			g=IMG_ScaleChannel(g, 31.0f/255.0f);
+			b=IMG_ScaleChannel(b, 31.0f/255.0f);
 			*color=0;
 			*color=((a>0?1:0)<<15)|(r<<10)|(g<<5)|(b<<0);
 			break;
 		case IMGFMT_R5G6B5:
-			r=IMG_scale_float(r, 31.0f/255.0f);
-			g=IMG_scale_float(g, 63.0f/255.0f);
-			b=IMG_scale_float(b, 31.0f/255.0f);
+			r=IMG_ScaleChannel(r, 31.0f/255.0f);
+			g=IMG_ScaleChannel(g, 63.0f/255.0f);
+			b=IMG_ScaleChannel(b, 31.0f/255.0f);
 			*color=0;
 			*color=(r<<11)|(g<<5)|(b<<0);
 			break;
@@ -295,16 +301,15 @@ static img_bool IMG_ChangePixelFmt(
 }
 
 static int IMG_GetPixel(
-	HIMG hImage,
+	IMG* lpImage,
 	unsigned long* lpPix,
 	img_long x,
 	img_long y,
 	IMGFMT Format,
 	unsigned char nExtra)
 {
-	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 	IMGORIENT nSrcOrient=lpImage->nOrient;
-	IMGFMT nSrcFormat=IMGFMT_UNKNOWN;
+	IMGFMT nSrcFormat=IMGFMT_NONE;
 	img_long iHeight=0, iWidth=0;
 	unsigned long nSource=0;
 	unsigned long nSourceColor=0, nSourceCMEntry=0;
@@ -372,7 +377,7 @@ static int IMG_GetPixel(
 
 
 static img_bool IMG_GetPixelFilter(
-	HIMG hImage,
+	IMG* lpImage,
 	unsigned short nSampleLevel,
 	unsigned long* lpPix,
 	img_long x,
@@ -386,7 +391,7 @@ static img_bool IMG_GetPixelFilter(
 	unsigned long nNumPix=0;
 
 	if(nSampleLevel==0)
-		return IMG_GetPixel(hImage, lpPix, x, y, Format, nExtra);
+		return IMG_GetPixel(lpImage, lpPix, x, y, Format, nExtra);
 
 	// Average a square block, no more than 32 pixels on a side.
 	nSide=1L<<(nSampleLevel<5?nSampleLevel:5);
@@ -397,7 +402,7 @@ static img_bool IMG_GetPixelFilter(
 		for(over=0; over<nSide; over++)
 		{
 			nPixel=0;
-			IMG_GetPixel(hImage, &nPixel, x+over, y+under, IMGFMT_A8R8G8B8, nExtra);
+			IMG_GetPixel(lpImage, &nPixel, x+over, y+under, IMGFMT_A8R8G8B8, nExtra);
 			nCTA+=(0xFF000000&nPixel)>>24;
 			nCTR+=(0x00FF0000&nPixel)>>16;
 			nCTG+=(0x0000FF00&nPixel)>>8;
@@ -415,13 +420,12 @@ static img_bool IMG_GetPixelFilter(
 
 
 img_bool IMG_FUNC IMG_CopyBits(
-	HIMG hImage,
+	IMG* lpImage,
 	IMG_DEST_RECT* pDest,
 	IMGFILTER Filter,
 	IMG_RECT* prcSrc,
 	img_byte nExtra)
 {
-	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 	img_byte nDestBitDepth=0;
 	img_long nSrcWidth=0, nSrcHeight=0;
 	float fWidthRatio=0.0f, fHeightRatio=0.0f;
@@ -450,15 +454,15 @@ img_bool IMG_FUNC IMG_CopyBits(
 		rcSrc=*prcSrc;
 
 	// Make sure the source rectangle is valid.
-	rcSrc.left=IMG_CLAMP(rcSrc.left, 0, lpImage->nWidth);
-	rcSrc.right=IMG_CLAMP(rcSrc.right, 0, lpImage->nWidth);
-	rcSrc.top=IMG_CLAMP(rcSrc.top, 0, lpImage->nHeight);
-	rcSrc.bottom=IMG_CLAMP(rcSrc.bottom, 0, lpImage->nHeight);
+	rcSrc.left=IMG_Clamp(rcSrc.left, 0, lpImage->nWidth);
+	rcSrc.right=IMG_Clamp(rcSrc.right, 0, lpImage->nWidth);
+	rcSrc.top=IMG_Clamp(rcSrc.top, 0, lpImage->nHeight);
+	rcSrc.bottom=IMG_Clamp(rcSrc.bottom, 0, lpImage->nHeight);
 	// Make sure the dest rectangle is valid.
-	pDest->rcCopy.left=IMG_CLAMP(pDest->rcCopy.left, 0, (img_long)pDest->nWidth);
-	pDest->rcCopy.right=IMG_CLAMP(pDest->rcCopy.right, 0, (img_long)pDest->nWidth);
-	pDest->rcCopy.top=IMG_CLAMP(pDest->rcCopy.top, 0, (img_long)pDest->nHeight);
-	pDest->rcCopy.bottom=IMG_CLAMP(pDest->rcCopy.bottom, 0, (img_long)pDest->nHeight);
+	pDest->rcCopy.left=IMG_Clamp(pDest->rcCopy.left, 0, (img_long)pDest->nWidth);
+	pDest->rcCopy.right=IMG_Clamp(pDest->rcCopy.right, 0, (img_long)pDest->nWidth);
+	pDest->rcCopy.top=IMG_Clamp(pDest->rcCopy.top, 0, (img_long)pDest->nHeight);
+	pDest->rcCopy.bottom=IMG_Clamp(pDest->rcCopy.bottom, 0, (img_long)pDest->nHeight);
 	
 
 	// We need to know the bitdepth of the destination
@@ -547,7 +551,7 @@ img_bool IMG_FUNC IMG_CopyBits(
 
 			// We get that pixel (the function converts it to the format we want).
 			// Then we copy it to the destination.
-			IMG_GetPixelFilter(hImage, nFilterLevel, &nPix, (img_long)fSrcX, (img_long)fSrcY, pDest->nFormat, nExtra);
+			IMG_GetPixelFilter(lpImage, nFilterLevel, &nPix, (img_long)fSrcX, (img_long)fSrcY, pDest->nFormat, nExtra);
 			memcpy((void*)((img_byte*)pDest->pImage+nDest), &nPix, nDestBitDepth/8);
 		}
 	}
@@ -558,10 +562,9 @@ img_bool IMG_FUNC IMG_CopyBits(
 }
 
 img_bool IMG_FUNC IMG_GetDesc(
-	HIMG hImage, 
+	IMG* lpImage, 
 	IMG_DESC* lpDescript)
 {
-	IMAGE_S* lpImage=(IMAGE_S*)hImage;
 	if(!lpImage || !lpDescript)
 		return 0;
 

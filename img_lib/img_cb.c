@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct _img_file{
+typedef struct img_file{
 	img_dword nSize;
 	img_dword nPointer;
 	img_void* pData;
@@ -15,7 +15,7 @@ img_void* img_file_open(img_void* pData, img_dword nSize)
 {
 	img_file* pFile=(img_file*)img_malloc(sizeof(img_file));
 	if(!pFile)
-		return IMG_NULL;
+		return NULL;
 		
 	memset(pFile, 0, sizeof(img_file));
 	pFile->nSize=nSize;
@@ -32,7 +32,7 @@ img_int img_file_close(img_void* stream)
 	return 0;
 }
 
-img_int img_file_seek(img_void* stream, img_long offset, img_int origin)
+img_int img_file_seek(img_void* stream, img_long offset, IMGSEEK origin)
 {
 	img_file* pFile=(img_file*)stream;
 	img_dword nBase=0, nDistance=0;

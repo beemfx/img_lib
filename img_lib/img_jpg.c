@@ -16,13 +16,13 @@
 #define JPG_BUFFER_SIZE 4096
 
 // libjpeg reports fatal errors through a callback which must not return.
-typedef struct _jpg_error{
+typedef struct jpg_error{
 	struct jpeg_error_mgr pub;
 	jmp_buf mark;
 }jpg_error;
 
 // A libjpeg data source which reads through the img_lib callbacks.
-typedef struct _jpg_source{
+typedef struct jpg_source{
 	struct jpeg_source_mgr pub;
 	img_void* stream;
 	IMG_CALLBACKS* lpCB;
@@ -88,22 +88,22 @@ static void jpg_term_source(j_decompress_ptr cinfo)
 	(void)cinfo;
 }
 
-HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
+IMG* IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 {
 	struct jpeg_decompress_struct cinfo;
 	jpg_error err;
 	jpg_source src;
-	IMAGE_S* pImage=IMG_NULL;
+	IMG* pImage=NULL;
 
 	// Only the public libjpeg API is used, so this works with an unmodified library.
 
 	// Seek to the beginning of the file.
 	lpCB->seek(stream, 0, IMG_SEEK_SET);
 
-	pImage=(IMAGE_S*)img_malloc(sizeof(IMAGE_S));
+	pImage=(IMG*)img_malloc(sizeof(IMG));
 	if(!pImage)
-		return IMG_NULL;
-	memset(pImage, 0, sizeof(IMAGE_S));
+		return NULL;
+	memset(pImage, 0, sizeof(IMG));
 
 	memset(&cinfo, 0, sizeof(cinfo));
 	cinfo.err=jpeg_std_error(&err.pub);
@@ -116,7 +116,7 @@ HIMG IMG_LoadJPGCallbacks(img_void* stream, IMG_CALLBACKS* lpCB)
 	{
 		jpeg_destroy_decompress(&cinfo);
 		IMG_Delete(pImage);
-		return IMG_NULL;
+		return NULL;
 	}
 
 	jpeg_create_decompress(&cinfo);
